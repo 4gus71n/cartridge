@@ -72,6 +72,7 @@ func idle() -> bool:
 func _run() -> void:
 	await process_frame
 	settings = root.get_node("Settings")
+	check(settings.PATH == "user://tafl.cfg", "save file is ours: user:// is shared between games")
 	CartridgeStore.remove(TEST_PATH)
 	settings.load_from(TEST_PATH)
 	settings.set_language("en")

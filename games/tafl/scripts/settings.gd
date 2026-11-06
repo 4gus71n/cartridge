@@ -3,7 +3,9 @@ extends Node
 ## (stored as its move list; replaying it rebuilds the board and undo history).
 ## Saved via CartridgeStore (app storage bridge; user:// fallback).
 
-const PATH := "user://settings.cfg"
+## Not settings.cfg: every game in the app shares one origin, so user:// is shared
+## too, and other games keep their own [game] saved in that file.
+const PATH := "user://tafl.cfg"
 
 var language := "en"
 var variant := "brandubh"

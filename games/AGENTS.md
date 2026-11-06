@@ -35,6 +35,8 @@ a zip and must work **fully offline**.
   the `Settings` autoload (language toggle in the menu, defaults to the device
   locale; persist settings/records in `user://` with `ConfigFile`).
 - **Persistence**: best scores/times/progress in `user://` (IndexedDB on web).
+  Use a file name unique to the game (`user://<slug>.cfg`): in the app every game
+  shares one origin, so `user://settings.cfg` is the same file for all of them.
   Resume an in-progress game where it makes sense (puzzles, roguelike).
 - **Licensing** (see `../roadmap.md` §3): all code original. Content/assets must
   be original, CC0/public domain, or permissive (MIT/BSD/Apache/CC-BY-4.0 with

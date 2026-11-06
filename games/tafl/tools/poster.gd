@@ -41,6 +41,12 @@ func _run() -> void:
 		await main._ai_turn()
 	await process_frame
 	main._view._select(main.game.king)
+	# The feed crops the sides and puts Play dead centre: keep the board inside the
+	# central 80 % and lift the king above the button.
+	var box: Node = main._view.get_parent()
+	box.get_child(0).modulate.a = 0.0
+	box.get_child(1).visible = false
+	main._view.custom_minimum_size.y = 590
 	if mode == "result":
 		main.game.result = Tafl.DEFENDERS
 		main.game.reason = "king_escaped"
