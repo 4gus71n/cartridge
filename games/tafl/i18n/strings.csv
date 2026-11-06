@@ -1,0 +1,53 @@
+keys,en,es
+TITLE,TAFL,TAFL
+SUBTITLE,The Viking game of kings,El juego de reyes vikingo
+BOARD,Board,Tablero
+BRANDUBH,Brandubh 7×7,Brandubh 7×7
+TABLUT,Tablut 9×9,Tablut 9×9
+BRANDUBH_INFO,Quick · The king flees to a corner,Rápida · El rey huye a una esquina
+TABLUT_INFO,Long · The king flees to any edge,Larga · El rey huye a cualquier borde
+SIDE,Play as,Jugar como
+ATTACKERS,Attackers,Atacantes
+DEFENDERS,Defenders,Defensores
+TWO_PLAYERS,2 players,2 jugadores
+LEVEL,Opponent,Rival
+EASY,Easy,Fácil
+MEDIUM,Medium,Medio
+HARD,Hard,Difícil
+PLAY,Play,Jugar
+CONTINUE,Continue,Continuar
+RULES,How to play,Cómo se juega
+RECORD,Wins %d · Losses %d · Draws %d,Victorias %d · Derrotas %d · Empates %d
+LANGUAGE,Español,English
+MENU,Menu,Menú
+UNDO,Undo,Deshacer
+HINT,Hint,Pista
+NEW_GAME,New game,Nueva partida
+OK,Got it,Entendido
+YOUR_TURN_ATT,Your turn: trap the king,Tu turno: atrapa al rey
+YOUR_TURN_DEF,Your turn: get the king out,Tu turno: saca al rey
+TURN_ATTACKERS,Attackers to move,Mueven los atacantes
+TURN_DEFENDERS,Defenders to move,Mueven los defensores
+THINKING,Opponent is thinking…,El rival está pensando…
+KING_OPEN,The king has a clear run. Block it!,¡El rey tiene vía libre! ¡Bloquéala!
+YOU_WIN,Victory,Victoria
+YOU_LOSE,Defeat,Derrota
+DRAW,Draw,Empate
+ATTACKERS_WIN,Attackers win,Ganan los atacantes
+DEFENDERS_WIN,Defenders win,Ganan los defensores
+WHY_KING_ESCAPED,The king escaped.,El rey escapó.
+WHY_KING_CAPTURED,The king was captured.,El rey fue capturado.
+WHY_NO_MOVES,One side has no moves left.,Un bando se quedó sin movimientos.
+WHY_REPETITION,The same position came up three times.,La misma posición se repitió tres veces.
+WHY_QUIET,Forty moves each with no capture.,Cuarenta jugadas por bando sin capturas.
+RULES_TITLE,How to play,Cómo se juega
+RULES_GOAL_H,The goal,El objetivo
+RULES_GOAL,"Two unequal armies. The defenders (light) must get the king out. The attackers (red) outnumber them two to one and must catch him before he flees. Attackers move first.","Dos ejércitos desiguales. Los defensores (claros) deben sacar al rey. Los atacantes (rojos) son el doble y deben atraparlo antes de que huya. Empiezan los atacantes."
+RULES_MOVE_H,Moving,Mover
+RULES_MOVE,"Every piece moves like a rook: any distance in a straight line, no jumping. Tap a piece, then a dot, or drag it. Only the king may stop on the throne (centre) or on a corner; others may pass over the empty throne.","Todas las piezas mueven como la torre: en línea recta, sin saltar. Toca una pieza y luego un punto, o arrástrala. Solo el rey puede detenerse en el trono (centro) o en una esquina; las demás pueden cruzar el trono vacío."
+RULES_CAPTURE_H,Capturing,Capturar
+RULES_CAPTURE,"Sandwich an enemy between two of yours on a line, by moving to complete the pair. Moving between two enemies is safe. Corners and the empty throne count as an enemy. The king cannot capture. Red dots mark capturing moves.","Encierra a un enemigo entre dos piezas tuyas en línea, moviendo para completar la pareja. Meterse entre dos enemigos es seguro. Las esquinas y el trono vacío cuentan como enemigos. El rey no puede capturar. Los puntos rojos marcan las capturas."
+RULES_KING_H,Catching the king,Atrapar al rey
+RULES_KING,"Brandubh: sandwich him like any piece, or surround all four sides while he sits on the throne. Tablut: he must always be surrounded on all four sides (the empty throne counts as one).","Brandubh: enciérralo como a cualquier pieza, o rodéalo por los cuatro lados si está en el trono. Tablut: siempre hay que rodearlo por los cuatro lados (el trono vacío cuenta como uno)."
+RULES_END_H,Ending,Final
+RULES_END,"Brandubh: the king wins on a corner. Tablut: on any edge square. A side with no legal moves loses. The same position three times, or 40 moves each without a capture, is a draw.","Brandubh: el rey gana en una esquina. Tablut: en cualquier casilla del borde. Quien no puede mover pierde. La misma posición tres veces, o 40 jugadas por bando sin capturas, es empate."

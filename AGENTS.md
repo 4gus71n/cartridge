@@ -50,6 +50,7 @@ Android app on the emulator (feed poster renders, game boots, real play works):
 | `delve` | Delve | Godot | roguelike, 12 floors, 17 monsters |
 | `pinpoint` | Pinpoint | Godot | 194 CC0/PD/CC-BY Wikimedia photos, 24 MB package |
 | `babel-ear` | Babel Ear | Godot | 23 languages, 225 LibriVox PD clips |
+| `tafl` | Tafl | Godot | Brandubh 7×7 + Tablut 9×9, either side vs 3-level AI or 2 players; unarmed king chosen by self-play balance |
 
 Each game's README lists features, tests and open review points. Common gaps:
 no sound effects (except Babel Ear audio), no tablet screenshots.
@@ -100,6 +101,7 @@ Pipeline notes:
 - iOS runtime (M6), SQLDelight local state (see `roadmap.md`).
 
 ## Pitfalls learned
+- To try an unpublished game in the real app: open a catalog game once, then overwrite `files/games/<slug>/` with `run-as` (the sha marker stays, so it plays the local copy). Clearing the WebView cache makes the next boot slow (~90 s seen).
 - Emulator WebView wasm is slow: time-budget any heavy work per frame.
 - Emulator `Pixel_7_Pro` ran with 2 GB RAM and gave ANRs ("isn't responding" for every app)
   after days of uptime; now 4 GB + `hw.gpu.mode=host`. Cold boot

@@ -1,0 +1,15 @@
+{
+ "boot_wait_ms": 2500,
+ "locale": "es-ES",
+ "steps": [
+  {"wait": 500, "shot": "2-rules"},
+  {"tap": [0.5, 0.936], "wait": 700, "shot": "3-menu"},
+  {"tap": [0.5, 0.88], "wait": 2500, "shot": "4-ai-opened"},
+  {"tap": [0.367, 0.518], "wait": 500, "shot": "5-selected"},
+  {"tap": [0.367, 0.398], "wait": 3000, "shot": "6-moved-ai-replied"},
+  {"tap": [0.25, 0.94], "wait": 700, "shot": "7-undone"},
+  {"tap": [0.75, 0.94], "wait": 2500, "shot": "8-hint"},
+  {"swipe": [0.633, 0.518, 0.633, 0.398], "wait": 3000, "shot": "9-dragged"},
+  {"tap": [0.13, 0.05], "wait": 800, "shot": "10-menu-continue"}
+ ]
+}
