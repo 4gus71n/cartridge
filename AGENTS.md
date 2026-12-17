@@ -5,7 +5,13 @@ Cold-start file for any agent session. Read this first, then `roadmap.md`
 `games/AGENTS.md` (rules for building a game).
 
 ## Repo map
-- `composeApp/` — KMP + Compose Multiplatform app (Android working; iOS = M6).
+- `composeApp/` — KMP + Compose Multiplatform app (Android + iOS).
+- `iosApp/` — Xcode wrapper (bundle `app.cartridge`). iOS runtime (2026-12-17): games unzip to
+  Application Support/games and are served from `cartridge://games/<slug>/` by a WKURLSchemeHandler; the save
+  bridge is synchronous through `prompt()` (`GameHost.ios.kt`). Run: open `iosApp/iosApp.xcodeproj`, or
+  `xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -destination 'platform=iOS Simulator,name=…' build`.
+  Simulator taps: `idb ui tap/swipe` (Compose has no accessibility tree there). Debug builds also try the
+  backend on 127.0.0.1:8123. Store release: `tools/ios_release.sh [upload]`, listing in `docs/store/app-store.md`.
 - `backend/` — FastAPI + SQLite (`backend/cartridge.db`, git-ignored). **Public run: `tools/run_server.sh`**
   (API on :8123 plus a free Cloudflare quick tunnel; it writes the tunnel URL to Pages `config.json`,
   which the app reads on start).
@@ -98,7 +104,7 @@ Pipeline notes:
   Tagalog, Hindi, Esperanto (cut but failed QA in the last run).
 - Sound effects pass across games; tablet layout screenshots.
 - Shared Godot engine `.wasm` across cartridges (each game re-downloads ~9 MB).
-- iOS runtime (M6), SQLDelight local state (see `roadmap.md`).
+- iOS: universal links (App Review 4.7.4), offline mirror for URL-only games. SQLDelight local state (see `roadmap.md`).
 
 ## Pitfalls learned
 - To try an unpublished game in the real app: open a catalog game once, then overwrite `files/games/<slug>/` with `run-as` (the sha marker stays, so it plays the local copy). Clearing the WebView cache makes the next boot slow (~90 s seen).
