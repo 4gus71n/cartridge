@@ -1,5 +1,5 @@
 [versions]
-agp = "8.7.3"
+agp = "8.9.3"
 kotlin = "2.1.0"
 composeMultiplatform = "1.7.3"
 androidx-activity = "1.9.3"
@@ -8,9 +8,9 @@ androidx-webkit = "1.12.1"
 ktor = "3.0.3"
 coil = "3.0.4"
 kotlinxSerialization = "1.7.3"
-android-compileSdk = "35"
+android-compileSdk = "36"
 android-minSdk = "26"
-android-targetSdk = "35"
+android-targetSdk = "36"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
