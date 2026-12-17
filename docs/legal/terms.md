@@ -1,6 +1,6 @@
 # Terms of use
 
-_Last updated: 2026-10-19_
+_Last updated: 2026-12-17_
 
 Cartridge is a free app for discovering and playing small games, run by
 Agustín Larghi (Uruguay) as an independent project. By using the app or the
@@ -26,6 +26,8 @@ website you agree to these terms.
 - Be respectful. No harassment, hate, spam, sexual content or personal
   information about others.
 - We may remove comments and suspend accounts that break these rules.
+- To report a comment, tap the flag next to it. That also hides every comment from
+  that person for you. We review reports and act on them.
 - If a game is broken or inappropriate, report it from the game's menu. You can
   also report it without an account.
 

@@ -17,6 +17,7 @@ data class SocialCache(
     val saved: List<String> = emptyList(),
     val collections: List<CollectionData> = emptyList(),
     val hidden: List<String> = emptyList(),
+    val blockedAuthors: List<String> = emptyList(),
 )
 
 class LocalStore {

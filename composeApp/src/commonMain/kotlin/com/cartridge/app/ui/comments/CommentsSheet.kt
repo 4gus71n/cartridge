@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -90,7 +91,7 @@ fun CommentsSheet(state: AppState) {
                     verticalArrangement = Arrangement.spacedBy(18.dp),
                 ) {
                     items(state.comments, key = { it.id }) { comment ->
-                        CommentRow(comment)
+                        CommentRow(comment, onReport = { state.reportComment(cartridge, comment) })
                     }
                 }
             }
@@ -146,7 +147,7 @@ fun CommentsSheet(state: AppState) {
 }
 
 @Composable
-private fun CommentRow(comment: Comment) {
+private fun CommentRow(comment: Comment, onReport: () -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Box(
             modifier = Modifier
@@ -161,7 +162,7 @@ private fun CommentRow(comment: Comment) {
                 fontWeight = FontWeight.Bold,
             )
         }
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 text = "@${comment.author}",
                 color = Color.White.copy(alpha = 0.6f),
@@ -172,6 +173,14 @@ private fun CommentRow(comment: Comment) {
                 text = comment.body,
                 color = Color.White,
                 fontSize = 14.sp,
+            )
+        }
+        IconButton(onClick = onReport, modifier = Modifier.size(32.dp)) {
+            Icon(
+                imageVector = Icons.Outlined.Flag,
+                contentDescription = "Report comment and hide this user",
+                tint = Color.White.copy(alpha = 0.4f),
+                modifier = Modifier.size(18.dp),
             )
         }
     }

@@ -65,6 +65,7 @@ class AppState(
         private set
 
     var hiddenIds by mutableStateOf<Set<String>>(emptySet())
+    var blockedAuthors by mutableStateOf<Set<String>>(emptySet())
         private set
 
     var seenIds by mutableStateOf<Set<String>>(emptySet())
@@ -120,6 +121,7 @@ class AppState(
         savedIds = social.saved.toSet()
         collections = social.collections
         hiddenIds = social.hidden.toSet()
+        blockedAuthors = social.blockedAuthors.toSet()
         seenIds = local.loadSeen()
         recomputeFeed()
         refreshCatalog()
@@ -159,6 +161,7 @@ class AppState(
                 saved = savedIds.toList(),
                 collections = collections,
                 hidden = hiddenIds.toList(),
+                blockedAuthors = blockedAuthors.toList(),
             ),
         )
     }
@@ -304,6 +307,7 @@ class AppState(
         savedIds = emptySet()
         collections = emptyList()
         hiddenIds = emptySet()
+        blockedAuthors = emptySet()
         profileVisible = false
     }
 
@@ -482,9 +486,23 @@ class AppState(
             runCatching { api.comments(cartridge.id) }
                 .onSuccess { list ->
                     comments = list.map { Comment(it.id, it.author, it.body) }
+                        .filterNot { it.author in blockedAuthors }
                     commentCounts[cartridge.id] = list.size
                 }
             commentsLoading = false
+        }
+    }
+
+    /** Reports [comment] to moderation and hides everything its author wrote (local block). */
+    fun reportComment(cartridge: Cartridge, comment: Comment) {
+        blockedAuthors = blockedAuthors + comment.author
+        comments = comments.filterNot { it.author == comment.author }
+        persistSocial()
+        showSnackbar("Reported. Comments from @${comment.author} are hidden")
+        scope.launch {
+            runCatching {
+                api.report(cartridge.id, "other", "Comment #${comment.id} by @${comment.author}: ${comment.body}".take(2000))
+            }
         }
     }
 
