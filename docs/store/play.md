@@ -7,7 +7,7 @@ Build: `./gradlew :composeApp:bundleRelease` → `composeApp/build/outputs/bundl
 Assets in this folder:
 - `art/icon-512.png`: app icon, 512×512 (source `art/icon.svg`, from the launcher vectors)
 - `art/feature-1024x500.png`: feature graphic (source `art/feature.svg`)
-- `screenshots/01..05-*.png`: phone screenshots, 1080×2160, release build on the `medium_phone` emulator
+- `screenshots/01..05-*.png`: phone screenshots, 1080×1920 (9:16, Play's required ratio; 1080×2160 captures from the release build on `medium_phone`, scaled and padded)
 
 ## App details
 
