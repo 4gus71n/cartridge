@@ -50,6 +50,10 @@ kotlin {
             implementation(libs.androidx.webkit)
             implementation(libs.ktor.client.okhttp)
         }
+        iosMain.dependencies {
+            implementation(libs.ktor.client.darwin)
+            implementation(libs.okio)
+        }
     }
 }
 

@@ -1,3 +1,5 @@
+@file:OptIn(kotlin.experimental.ExperimentalNativeApi::class)
+
 package com.cartridge.app.platform
 
 import platform.Foundation.NSUserDefaults
@@ -16,7 +18,7 @@ actual object KeyValueStore {
     }
 }
 
-actual fun apiBaseUrls(): List<String> = listOf(
-    "http://192.168.1.26:8123",
-    "http://127.0.0.1:8123",
-)
+// Store builds only use the API URL published in Pages config.json. The Simulator shares
+// the Mac's network, so debug builds also try the local backend.
+actual fun apiBaseUrls(): List<String> =
+    if (kotlin.native.Platform.isDebugBinary) listOf("http://127.0.0.1:8123") else emptyList()
