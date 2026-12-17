@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 from pydantic import BaseModel, Field, field_validator
 
 from . import config
-from .licensing import ALLOWED_LICENSES, canonical_spdx
+from .licensing import ACCEPTED, canonical_spdx
 
 
 def _check_email(value: str) -> str:
@@ -220,8 +220,8 @@ class VersionIn(BaseModel):
     @classmethod
     def _license(cls, value: str) -> str:
         spdx = canonical_spdx(value)
-        if spdx not in ALLOWED_LICENSES:
-            raise ValueError(f"License must be one of: {', '.join(ALLOWED_LICENSES)}")
+        if spdx not in ACCEPTED:
+            raise ValueError(f"License must be one of: {', '.join(ACCEPTED)}")
         return spdx
 
     @field_validator("orientation")

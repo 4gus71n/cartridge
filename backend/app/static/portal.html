@@ -113,10 +113,11 @@
       <div class="hint">Where your game runs in a browser, e.g. GitHub Pages or itch.io's HTML page. We copy the files it loads so players can play offline, and they get exactly the version we approved.</div>
       <label for="f-license">License</label>
       <select id="f-license">
+        <option value="All rights reserved">Keep all rights (Cartridge may only distribute it)</option>
         <option>MIT</option><option>Apache-2.0</option><option>BSD-3-Clause</option><option>BSD-2-Clause</option>
         <option>ISC</option><option>MPL-2.0</option><option>Unlicense</option><option>CC0-1.0</option><option>CC-BY-4.0</option>
       </select>
-      <div class="hint">Must match the LICENSE file in your zip. GPL and share-alike licenses can't be accepted.</div>
+      <div class="hint">Keeping all rights needs nothing extra. An open license needs a matching LICENSE file next to your index.html. GPL and share-alike licenses can't be accepted.</div>
       <label for="f-orientation">Orientation</label>
       <select id="f-orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option><option value="any">Any</option></select>
       <label for="f-source">Source code URL (optional)</label>

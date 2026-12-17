@@ -33,7 +33,7 @@ from urllib.parse import unquote, urljoin, urlparse
 import httpx
 
 from . import config
-from .licensing import ALLOWED_LICENSES, canonical_spdx, detect_spdx, is_allowed
+from .licensing import ACCEPTED, ALL_RIGHTS_RESERVED, canonical_spdx, detect_spdx, is_allowed
 
 log = logging.getLogger("cartridge.checks")
 
@@ -244,12 +244,14 @@ def check_declared_license(declared: str) -> dict:
     return line(
         "license_declared",
         "fail",
-        f"'{declared or 'none'}' is not allowed (allowed: {', '.join(ALLOWED_LICENSES)})",
+        f"'{declared or 'none'}' is not allowed (allowed: {', '.join(ACCEPTED)})",
     )
 
 
 def check_license_file(site: Path, declared: str) -> dict:
     declared = canonical_spdx(declared)
+    if declared == ALL_RIGHTS_RESERVED:
+        return line("license_file", "pass", "not needed: you keep all rights")
     found = sorted(p for p in site.iterdir() if p.is_file() and LICENSE_FILE_RE.match(p.name))
     if not found:
         return line("license_file", "fail", "no LICENSE or COPYING file at the root of the package")

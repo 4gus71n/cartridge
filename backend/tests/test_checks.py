@@ -220,3 +220,12 @@ def test_snapshot_of_a_dead_url_fails(file_server, tmp_path):
     )
     assert result["status"] == "failed_checks"
     assert any(r["check"] == "snapshot" and r["status"] == "fail" for r in result["report"])
+
+
+def test_all_rights_reserved_needs_no_license_file(file_server, tmp_path):
+    files = good_files()
+    del files["LICENSE"]
+    result, by = run(file_server, tmp_path, "arr.zip", files, license_spdx="all rights reserved")
+    assert result["status"] == "needs_review", result["report"]
+    assert by["license_declared"]["status"] == "pass"
+    assert by["license_file"]["detail"] == "not needed: you keep all rights"

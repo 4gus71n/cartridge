@@ -28,7 +28,7 @@ def signup(client, email):
 
 def test_pages_and_submit_redirect(client):
     assert "Creator" in client.get("/portal").text
-    assert "GitHub Pages" in client.get("/portal/guide").text
+    assert "Put your game on Cartridge" in client.get("/portal/guide").text
     redirect = client.get("/submit", follow_redirects=False)
     assert redirect.status_code in (302, 307) and redirect.headers["location"] == "/portal"
     terms = client.get("/creator/terms").json()

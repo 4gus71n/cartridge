@@ -14,7 +14,11 @@ ALLOWED_LICENSES = (
     "CC0-1.0",
     "CC-BY-4.0",
 )
-_CANONICAL = {spdx.lower(): spdx for spdx in ALLOWED_LICENSES}
+# Not a license: the creator keeps every right and only lets Cartridge distribute
+# the game (creator terms, clause 2). Same wording our own games use.
+ALL_RIGHTS_RESERVED = "All rights reserved"
+ACCEPTED = (ALL_RIGHTS_RESERVED, *ALLOWED_LICENSES)
+_CANONICAL = {spdx.lower(): spdx for spdx in ACCEPTED}
 
 
 def canonical_spdx(value: str) -> str:
@@ -24,7 +28,7 @@ def canonical_spdx(value: str) -> str:
 
 
 def is_allowed(spdx: str) -> bool:
-    return canonical_spdx(spdx) in ALLOWED_LICENSES
+    return canonical_spdx(spdx) in ACCEPTED
 
 
 def detect_spdx(text: str) -> str | None:
