@@ -69,7 +69,7 @@ Pipeline notes:
   So `import_hosted.py` is no longer needed. The app works with the backend off; the API only
   adds live likes/comments. Installed games with a changed sha update in the background.
 - **Product plan `docs/plans/portal-and-hosting.md`: all 4 phases DONE (2026-10-19).**
-  - Creator portal v2: `/portal` (signup → terms → submit play URL + package zip URL),
+  - Creator portal v2: `/portal` (stable link to share: https://4gus71n.github.io/cartridge-games/portal/, forwards to the current tunnel) (signup → terms → submit play URL + package zip URL),
     automatic checks (`app/checks.py`: zip safety, license, headless Chromium boot,
     offline), admin queue `/admin` (approve/reject/recheck/takedown) → auto-publish to Pages.
     Agustin's account is admin (`ADMIN_EMAILS` in `backend/.env`).
