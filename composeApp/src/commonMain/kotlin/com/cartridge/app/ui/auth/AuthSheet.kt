@@ -2,6 +2,7 @@ package com.cartridge.app.ui.auth
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -27,11 +28,13 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.cartridge.app.platform.rememberUrlOpener
 import com.cartridge.app.state.AppState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AuthSheet(state: AppState) {
+    val openUrl = rememberUrlOpener()
     if (!state.authVisible) return
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var signupMode by remember { mutableStateOf(true) }
@@ -83,6 +86,19 @@ fun AuthSheet(state: AppState) {
 
             state.authError?.let { error ->
                 Text(text = error, color = Color(0xFFF87171), fontSize = 13.sp)
+            }
+
+            if (signupMode) {
+                // Play UGC policy: users accept the terms before they can comment.
+                Text(
+                    text = "By signing up you agree to the Terms (including the comment rules) and the Privacy Policy.",
+                    color = Color.White.copy(alpha = 0.6f),
+                    fontSize = 12.sp,
+                )
+                Row {
+                    TextButton(onClick = { openUrl(state.legalUrl("terms")) }) { Text("Terms", color = Color(0xFF7CB8FF)) }
+                    TextButton(onClick = { openUrl(state.legalUrl("privacy")) }) { Text("Privacy Policy", color = Color(0xFF7CB8FF)) }
+                }
             }
 
             Button(
