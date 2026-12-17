@@ -160,6 +160,10 @@ def _legacy_packages(catalog: dict) -> list[pathlib.Path]:
         if g["package_url"] != f"{pages_url()}/packages/{g['slug']}.zip":
             continue
         src = STATIC_PACKAGES / f"{g['slug']}.zip"
+        if not src.exists():  # community game packaged by the checks (versions._host_snapshot)
+            from . import config
+
+            src = config.CHECKS_DIR / "packages" / f"{g['slug']}.zip"
         dst = hosting_dir() / "packages" / f"{g['slug']}.zip"
         if src.exists() and (not dst.exists() or dst.read_bytes() != src.read_bytes()):
             dst.parent.mkdir(parents=True, exist_ok=True)

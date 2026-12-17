@@ -189,3 +189,34 @@ def test_guard_url_blocks_private_and_plain_http(monkeypatch):
         checks.guard_url("https://10.0.0.8/x.zip")
     with pytest.raises(checks.CheckError):
         checks.guard_url("ftp://example.com/x.zip")
+
+
+def test_snapshot_packages_a_hosted_game(file_server, tmp_path):
+    base, root = file_server
+    for name, data in good_files().items():
+        (root / "hosted" / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / "hosted" / name).write_text(data)
+    (root / "hosted" / "unused.png").write_text("never loaded")
+    result = checks.check_package(
+        package_url="", play_url=f"{base}/hosted/", license_spdx="MIT", workdir=tmp_path / "work"
+    )
+    assert result["status"] == "needs_review", result["report"]
+    assert set(result["manifest"]) == {"index.html", "game.js", "LICENSE"}
+    by = {r["check"]: r for r in result["report"]}
+    assert by["snapshot"]["status"] == "pass" and "copied 3 files" in by["snapshot"]["detail"]
+    assert by["boot"]["status"] == "pass"
+    kept = tmp_path / "work" / "package.zip"  # the snapshot is the package: kept for approval
+    assert kept.is_file() and len(result["sha256"]) == 64
+    again = checks.check_package(
+        package_url="", play_url=f"{base}/hosted/", license_spdx="MIT", workdir=tmp_path / "again"
+    )
+    assert again["sha256"] == result["sha256"]  # deterministic zip
+
+
+def test_snapshot_of_a_dead_url_fails(file_server, tmp_path):
+    base, _ = file_server
+    result = checks.check_package(
+        package_url="", play_url=f"{base}/nothing-here/", license_spdx="MIT", workdir=tmp_path / "w"
+    )
+    assert result["status"] == "failed_checks"
+    assert any(r["check"] == "snapshot" and r["status"] == "fail" for r in result["report"])

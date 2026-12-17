@@ -102,7 +102,7 @@
   <!-- New game / update form -->
   <section id="v-form" class="hidden">
     <h1 id="formTitle">New game</h1>
-    <p class="sub" id="formSub">Both URLs must be public https links. See the <a href="/portal/guide">guide</a>.</p>
+    <p class="sub" id="formSub">Paste the public https link where your game runs. See the <a href="/portal/guide">guide</a>.</p>
     <form id="gameForm">
       <label for="f-title">Title</label>
       <input id="f-title" required maxlength="200">
@@ -110,10 +110,7 @@
       <textarea id="f-description" maxlength="4000"></textarea>
       <label for="f-play">Play URL</label>
       <input id="f-play" type="url" required maxlength="500" placeholder="https://you.github.io/my-game/">
-      <div class="hint">Where the game runs in a browser, e.g. GitHub Pages.</div>
-      <label for="f-package">Package URL (.zip)</label>
-      <input id="f-package" type="url" required maxlength="500" placeholder="https://github.com/you/my-game/releases/download/v1/my-game.zip">
-      <div class="hint">A zip with index.html and LICENSE at its root, e.g. a GitHub Release asset. Players download this exact file (we pin its checksum).</div>
+      <div class="hint">Where your game runs in a browser, e.g. GitHub Pages or itch.io's HTML page. We copy the files it loads so players can play offline, and they get exactly the version we approved.</div>
       <label for="f-license">License</label>
       <select id="f-license">
         <option>MIT</option><option>Apache-2.0</option><option>BSD-3-Clause</option><option>BSD-2-Clause</option>
@@ -127,6 +124,12 @@
       <label for="f-poster">Poster image URL (optional)</label>
       <input id="f-poster" type="url" maxlength="500" placeholder="https://you.github.io/my-game/poster.png">
       <div class="hint">Portrait image, about 9:16. If empty we use a screenshot from the checks.</div>
+      <details>
+        <summary>Advanced: give us a zip instead (optional)</summary>
+        <label for="f-package">Package URL (.zip)</label>
+        <input id="f-package" type="url" maxlength="500" placeholder="https://github.com/you/my-game/releases/download/v1/my-game.zip">
+        <div class="hint">Only if your game loads files later in play (new levels, music) that a copy of the start-up wouldn't include. A zip with index.html and LICENSE at its root.</div>
+      </details>
       <details>
         <summary>Spanish title and description (optional)</summary>
         <label for="f-title-es">Title (ES)</label>
@@ -263,10 +266,10 @@
       const v = g.versions[0];
       for (const [key, id] of Object.entries(FIELDS)) $(id).value = v[key] ?? '';
       $('formTitle').textContent = `Update ${g.title} (v${v.version + 1})`;
-      $('formSub').textContent = 'Upload the new build to a NEW package URL (for example a new GitHub Release) and submit. Players keep the live version until this one is approved.';
+      $('formSub').textContent = 'Publish the new build at your play URL, then submit. Players keep the live version until this one is approved.';
     } else {
       $('formTitle').textContent = 'New game';
-      $('formSub').innerHTML = 'Both URLs must be public https links. See the <a href="/portal/guide">guide</a>.';
+      $('formSub').innerHTML = 'Paste the public https link where your game runs. See the <a href="/portal/guide">guide</a>.';
     }
     flash();
     show('form');

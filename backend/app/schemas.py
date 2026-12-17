@@ -194,7 +194,7 @@ class VersionIn(BaseModel):
     title_es: str = Field(default="", max_length=200)
     description_es: str = Field(default="", max_length=4000)
     play_url: str = Field(max_length=500)
-    package_url: str = Field(max_length=500)
+    package_url: str = Field(default="", max_length=500)
     source_url: str = Field(default="", max_length=500)
     poster_url: str = Field(default="", max_length=500)
     license_spdx: str = Field(max_length=50)
@@ -205,12 +205,13 @@ class VersionIn(BaseModel):
     def _strip(cls, value: str) -> str:
         return value.strip()
 
-    @field_validator("play_url", "package_url")
+    @field_validator("play_url")
     @classmethod
     def _required_url(cls, value: str) -> str:
         return _https_url(value, required=True)
 
-    @field_validator("source_url", "poster_url")
+    # package_url empty = the checks package the game from play_url (checks.snapshot)
+    @field_validator("package_url", "source_url", "poster_url")
     @classmethod
     def _optional_url(cls, value: str) -> str:
         return _https_url(value, required=False)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Host your game on GitHub Pages + Releases — Cartridge</title>
+<title>Put your game on Cartridge</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -24,26 +24,20 @@
 <body>
 <div class="wrap">
   <div class="brand"><span class="dot"></span> Cartridge Creators</div>
-  <h1>Host your game on GitHub Pages + Releases</h1>
-  <p>Cartridge doesn't host your files. You give us two links, and both can be free on GitHub:</p>
-  <ul>
-    <li><strong>Play URL</strong>: where the game runs in a browser (GitHub Pages).</li>
-    <li><strong>Package URL</strong>: a <code>.zip</code> of the same build that the app downloads so people can play offline (a GitHub Release asset).</li>
-  </ul>
-  <p class="note">When we approve a version we pin the zip's SHA-256 checksum. If the file behind the URL changes later, the app refuses it and keeps the approved copy. To ship changes, publish a <strong>new release</strong> and press <em>Submit update</em> in the <a href="/portal">portal</a>.</p>
+  <h1>Put your game on Cartridge</h1>
+  <p>Give us one link: the page where your game runs in a browser. When you submit, we load it like a player would and copy the files it uses, so people can play offline. Players get exactly the version we approved. Changing your page later doesn't change their copy, so press <em>Submit update</em> in the <a href="/portal">portal</a> to ship changes.</p>
 
   <h2>1. Prepare the build</h2>
   <ul>
-    <li><code>index.html</code> must be at the root of the build (or inside one top-level folder of the zip, which we flatten).</li>
-    <li>Add a <code>LICENSE</code> file (or <code>COPYING</code>) at the root. Allowed licenses: MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0, Unlicense, CC0-1.0, CC-BY-4.0. GPL-family, CC-BY-SA, non-commercial and unlicensed games can't be accepted. The license you pick in the form must match the file.</li>
-    <li>Use only relative paths (<code>./game.js</code>, <code>assets/hero.png</code>), no absolute <code>/...</code> paths, no symlinks.</li>
-    <li>Limits: zip up to 50 MB, up to 100 MB unpacked, up to 5,000 files.</li>
+    <li>Put a <code>LICENSE</code> file (or <code>COPYING</code>) next to your <code>index.html</code>. Allowed licenses: MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, MPL-2.0, Unlicense, CC0-1.0, CC-BY-4.0. GPL-family, CC-BY-SA, non-commercial and unlicensed games can't be accepted. The license you pick in the form must match the file.</li>
+    <li>Keep every file in the game's folder and use relative paths (<code>./game.js</code>, <code>assets/hero.png</code>).</li>
+    <li>Limits: up to 100 MB and 5,000 files.</li>
   </ul>
 
   <h2>2. Make it work offline</h2>
-  <p>Players often open games on the subway. Our checks load your game in a phone-sized headless browser <strong>with the internet turned off</strong>.</p>
+  <p>Our checks open the copy in a phone-sized browser <strong>with the internet turned off</strong>.</p>
   <ul>
-    <li>Bundle every library, font and asset in the zip. Don't load scripts from CDNs (jsDelivr, unpkg, cdnjs, Google Fonts…). Copy them into your project instead.</li>
+    <li>Bundle every library, font and asset. Don't load scripts from CDNs (jsDelivr, unpkg, cdnjs, Google Fonts…); copy them into your project.</li>
     <li>No analytics, trackers, ads or remote calls. Store saves in <code>localStorage</code>.</li>
     <li>Uncaught JavaScript errors while booting fail the checks.</li>
   </ul>
@@ -51,31 +45,19 @@
   <h2>3. Make it phone-friendly</h2>
   <ul>
     <li>Add <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>.</li>
-    <li>Everything must be playable with touch. No keyboard or mouse should be required. Use pointer or touch events and on-screen buttons.</li>
+    <li>Everything must be playable with touch: no keyboard or mouse required.</li>
     <li>Scale to the screen (we test at 412×915). Pick portrait or landscape in the form.</li>
-    <li>Start fast: show something within a few seconds and avoid huge initial downloads.</li>
   </ul>
 
-  <h2>4. Publish the Play URL on GitHub Pages</h2>
-  <ol>
-    <li>Push your build to a public GitHub repository (for example <code>you/my-game</code>).</li>
-    <li>Open <em>Settings → Pages</em>, choose <em>Deploy from a branch</em>, pick <code>main</code> and the folder that has <code>index.html</code> (<code>/</code> or <code>/docs</code>).</li>
-    <li>After a minute the game is live at <code>https://you.github.io/my-game/</code>. That's your <strong>Play URL</strong>.</li>
-  </ol>
+  <h2>4. Put it online</h2>
+  <p>Any public https page works. Free and simple: push the build to a public GitHub repository, open <em>Settings → Pages</em>, choose <em>Deploy from a branch</em> and the folder with <code>index.html</code>. A minute later it's live at <code>https://you.github.io/my-game/</code>. That's your link.</p>
+  <p class="note">Godot and plain HTML5 games load everything at start-up, so the link is enough. If your game loads files later in play (new levels, music), zip the build and give us its link under <em>Advanced</em> in the form.</p>
 
-  <h2>5. Attach the zip to a GitHub Release (Package URL)</h2>
-  <pre>cd my-game-build          # the folder with index.html and LICENSE
-zip -r ../my-game-v1.zip . -x '.*'
-gh release create v1 ../my-game-v1.zip --title "v1" --notes "First Cartridge build"</pre>
-  <p>Or use the website: <em>Releases → Draft a new release</em>, add a tag such as <code>v1</code>, drop the zip into <em>Attach binaries</em> and publish. Right-click the asset to copy its link. It looks like this:</p>
-  <pre>https://github.com/you/my-game/releases/download/v1/my-game-v1.zip</pre>
-  <p>That's your <strong>Package URL</strong>. For updates, create <code>v2</code> with a new zip and submit the new link.</p>
-
-  <h2>6. Submit and wait for review</h2>
+  <h2>5. Submit and wait for review</h2>
   <ol>
     <li>Log in at <a href="/portal">/portal</a>, accept the creator terms and press <em>New game</em>.</li>
-    <li>Automated checks run in a minute or two: download, zip safety, license, external hosts, an offline boot at phone size with a screenshot, and whether the play URL is reachable. You'll see each result in <em>My games</em>.</li>
-    <li>If something fails, fix it, publish a new release and submit an update. If everything passes, a person reviews the game. Approved games show up in the Cartridge feed.</li>
+    <li>Checks take about a minute: copy the game, license, an offline boot at phone size with a screenshot. You'll see each result in <em>My games</em>.</li>
+    <li>If something fails, fix it, publish again and press <em>Submit update</em>. If everything passes, a person reviews the game, and approved games show up in the Cartridge feed.</li>
   </ol>
   <p><a href="/portal">← Back to the portal</a></p>
 </div>

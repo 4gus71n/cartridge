@@ -6,6 +6,7 @@ States:  checking ──► failed_checks
                                    └─► superseded   (a newer version was submitted)
 """
 
+import hashlib
 import json
 import re
 import shutil
@@ -48,9 +49,7 @@ PALETTES = [
 def slugify(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")[:80] or "game"
 
-
 def derive_poster(seed: str) -> tuple[str, str, str]:
-    import hashlib
 
     digest = int(hashlib.sha256(seed.encode()).hexdigest(), 16)
     style = POSTER_STYLES[digest % len(POSTER_STYLES)]
@@ -175,6 +174,17 @@ def _publish_screenshot(v: GameVersion) -> str:
     return f"{config.PUBLIC_BASE_URL}/shots/{name}"
 
 
+def _host_snapshot(v: GameVersion) -> str:
+    """Stage a snapshot package for Pages (catalog.write_files copies it there)."""
+    src = config.CHECKS_DIR / f"v{v.id}" / "package.zip"
+    if not src.is_file() or hashlib.sha256(src.read_bytes()).hexdigest() != v.sha256:
+        raise HTTPException(status_code=409, detail="Snapshot package missing; re-run the checks")
+    dst = config.CHECKS_DIR / "packages" / f"{v.slug}.zip"
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dst)
+    return f"{catalog.pages_url()}/packages/{v.slug}.zip"
+
+
 def approve(db: Session, v: GameVersion, note: str = "", force: bool = False) -> Game:
     if v.status != NEEDS_REVIEW and not (force and v.status == FAILED):
         raise HTTPException(status_code=400, detail=f"Version is {v.status}, not needs_review")
@@ -217,7 +227,8 @@ def approve(db: Session, v: GameVersion, note: str = "", force: bool = False) ->
     game.license_spdx = v.license_spdx
     game.source_url = v.source_url or v.play_url
     game.play_url = v.play_url
-    game.package_url = v.package_url
+    # Legacy (pre-portal) submissions were never packaged: they stay play-URL only.
+    game.package_url = v.package_url or ("" if v.legacy_submission_id else _host_snapshot(v))
     game.package_sha256 = v.sha256
     game.orientation = v.orientation or "any"
     game.version = v.version

@@ -70,7 +70,6 @@ def test_validation(client, creator_headers):
     for bad in (
         {"play_url": "http://example.com/"},
         {"package_url": "ftp://example.com/g.zip"},
-        {"package_url": ""},
         {"source_url": "javascript:alert(1)"},
         {"license_spdx": "GPL-3.0"},
         {"license_spdx": "Other / not sure"},
@@ -303,3 +302,27 @@ def test_legacy_routes_keep_versions_in_sync(client, admin_headers, game_slug):
     assert v.status == "approved" and v.game_id == game.id and v.slug == game_slug
     db.close()
     assert client.get("/admin/versions", headers=admin_headers).json() == []
+
+
+def test_link_only_submission_is_hosted_on_approval(client, creator_headers, admin_headers, file_server, publish_calls):
+    from app import catalog, config
+    from app.db import SessionLocal
+    from app.models import Game
+
+    base, root = file_server
+    for name, data in good_files().items():
+        (root / "linkonly" / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / "linkonly" / name).write_text(data)
+    v = client.post(
+        "/creator/games",
+        json=payload(base, "", play_url=f"{base}/linkonly/", package_url=""),
+        headers=creator_headers,
+    ).json()
+    checks.process_pending()
+    assert client.get(f"/admin/versions/{v['id']}", headers=admin_headers).json()["status"] == "needs_review"
+    assert client.post(f"/admin/versions/{v['id']}/approve", headers=admin_headers).status_code == 200
+    db = SessionLocal()
+    game = db.query(Game).filter(Game.slug == v["slug"]).one()
+    assert game.package_url == f"{catalog.pages_url()}/packages/{v['slug']}.zip"
+    db.close()
+    assert (config.CHECKS_DIR / "packages" / f"{v['slug']}.zip").is_file()

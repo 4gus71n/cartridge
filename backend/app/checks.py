@@ -28,7 +28,7 @@ from contextlib import contextmanager
 from datetime import datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path, PurePosixPath
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 
 import httpx
 
@@ -390,6 +390,109 @@ def boot_check(site: Path, screenshot: Path) -> list[dict]:
     return lines
 
 
+# --------------------------------------------------------------------------- snapshot
+
+LICENSE_NAMES = ("LICENSE", "LICENSE.txt", "LICENSE.md", "COPYING")
+ZIP_DATE = (2026, 1, 1, 0, 0, 0)  # fixed, so the same files always give the same sha256
+
+
+def snapshot(play_url: str, zip_path: Path) -> tuple[str, int, str]:
+    """Package a hosted game by loading its play URL the way a player would.
+
+    Saves every file the page loads from its own folder while starting up, plus a
+    LICENSE file next to it. Files a game only fetches later in play are missed;
+    creators with such games give a zip URL instead. The offline boot check that
+    runs on the result proves the copy can start on its own.
+    """
+    from playwright.sync_api import Error as PlaywrightError
+    from playwright.sync_api import TimeoutError as PlaywrightTimeout
+    from playwright.sync_api import sync_playwright
+
+    guard_url(play_url)
+    host = urlparse(play_url).netloc
+    files: dict[str, bytes] = {}
+    outside = 0
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        try:
+            context = browser.new_context(
+                viewport=VIEWPORT, is_mobile=True, has_touch=True,
+                user_agent=MOBILE_UA, service_workers="block",
+            )
+            # Only the game's own host: other hosts wouldn't be in the copy anyway, and
+            # this keeps the browser off private networks (the host passed guard_url).
+            context.route(
+                "**/*",
+                lambda r: r.continue_() if urlparse(r.request.url).netloc == host
+                else r.abort("blockedbyclient"),
+            )
+            page = context.new_page()
+            responses = []
+            page.on("response", lambda response: responses.append(response))
+            page.on("dialog", lambda dialog: dialog.dismiss())
+            try:
+                page.goto(play_url, wait_until="load", timeout=BOOT_TIMEOUT_MS)
+                page.wait_for_load_state("networkidle", timeout=BOOT_TIMEOUT_MS)
+            except PlaywrightTimeout:
+                if not responses:
+                    raise CheckError(f"play URL did not load within {BOOT_TIMEOUT_MS // 1000} s") from None
+            except PlaywrightError as exc:
+                raise CheckError(f"play URL did not load: {str(exc).splitlines()[0][:200]}") from None
+            page.wait_for_timeout(config.CHECKS_SETTLE_MS)
+            base = urlparse(page.url).path.rsplit("/", 1)[0] + "/"
+            total = 0
+            for response in responses:
+                url = urlparse(response.url)
+                if url.netloc != host or response.request.method != "GET" or not response.ok:
+                    continue
+                if response.request.is_navigation_request() and response.frame == page.main_frame:
+                    rel = "index.html"  # the entry page, whatever its name
+                elif url.path.startswith(base):
+                    rel = unquote(url.path[len(base):])
+                    rel = rel + "index.html" if rel.endswith("/") or not rel else rel
+                else:
+                    outside += 1
+                    continue
+                try:
+                    body = response.body()
+                except PlaywrightError:  # big bodies (a 38 MB .wasm) get evicted: fetch again
+                    again = context.request.get(response.url, max_redirects=0)
+                    if not again.ok:
+                        continue
+                    body = again.body()
+                total += len(body)
+                if total > MAX_UNPACKED_BYTES:
+                    raise CheckError(f"the game loads more than {_mb(MAX_UNPACKED_BYTES)}")
+                files.setdefault(rel, body)
+            # ponytail: Godot web exports load their audio worklets on the first tap, after
+            # the snapshot is taken. Fetch them by name; other engines' late files need a zip.
+            for name in [n[:-5] for n in files if n.endswith(".wasm")]:
+                for extra in (f"{name}.audio.worklet.js", f"{name}.audio.position.worklet.js"):
+                    got = context.request.get(urljoin(page.url, extra), max_redirects=0)
+                    if extra not in files and got.ok:
+                        files[extra] = got.body()
+                        total += len(files[extra])
+            if "index.html" not in files:
+                raise CheckError("the play URL did not return a page")
+            for name in LICENSE_NAMES:
+                got = context.request.get(urljoin(page.url, name), max_redirects=0)
+                if got.ok:
+                    files.setdefault(name, got.body())
+                    break
+        finally:
+            browser.close()
+
+    zip_path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        for name in sorted(files):
+            zf.writestr(zipfile.ZipInfo(name, ZIP_DATE), files[name])
+    data = zip_path.read_bytes()
+    detail = f"copied {len(files)} files ({_mb(total)}) from the play URL"
+    if outside:
+        detail += f"; skipped {outside} file(s) outside the game's folder"
+    return hashlib.sha256(data).hexdigest(), len(data), detail
+
+
 # --------------------------------------------------------------------------- orchestration
 
 
@@ -407,23 +510,24 @@ def check_package(
     report = [check_declared_license(license_spdx)]
     unpacked = False
     try:
-        if not package_url:
-            report.append(line("download", "fail", "no package URL"))
+        try:
+            if package_url:
+                sha, size = download(package_url, zip_path)
+                report.append(line("download", "pass", f"{_mb(size)}, sha256 {sha[:12]}…"))
+            else:
+                sha, size, detail = snapshot(play_url, zip_path)
+                report.append(line("snapshot", "pass", detail))
+            facts.update(sha256=sha, size_bytes=size)
+        except CheckError as exc:
+            report.append(line("download" if package_url else "snapshot", "fail", str(exc)))
         else:
             try:
-                sha, size = download(package_url, zip_path)
-                facts.update(sha256=sha, size_bytes=size)
-                report.append(line("download", "pass", f"{_mb(size)}, sha256 {sha[:12]}…"))
+                manifest, detail = unpack(zip_path, site)
+                facts["manifest"] = manifest
+                report.append(line("zip_safety", "pass", detail))
+                unpacked = True
             except CheckError as exc:
-                report.append(line("download", "fail", str(exc)))
-            else:
-                try:
-                    manifest, detail = unpack(zip_path, site)
-                    facts["manifest"] = manifest
-                    report.append(line("zip_safety", "pass", detail))
-                    unpacked = True
-                except CheckError as exc:
-                    report.append(line("zip_safety", "fail", str(exc)))
+                report.append(line("zip_safety", "fail", str(exc)))
         if unpacked:
             report.append(check_license_file(site, license_spdx))
             report.append(check_external_refs(site))
@@ -433,7 +537,8 @@ def check_package(
         report.append(check_play_url(play_url))
     finally:
         shutil.rmtree(site, ignore_errors=True)
-        zip_path.unlink(missing_ok=True)
+        if package_url:  # a snapshot is the package itself: kept until approval
+            zip_path.unlink(missing_ok=True)
     status = "failed_checks" if any(r["status"] == "fail" for r in report) else "needs_review"
     return {"report": report, "status": status, **facts}
 
