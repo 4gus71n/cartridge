@@ -61,8 +61,8 @@ android {
         applicationId = "com.cartridge.app"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 2
-        versionName = "0.7.0"
+        versionCode = 3
+        versionName = "0.8.0"
     }
 
     // Release signing: keystore + passwords live OUTSIDE the repo, in
