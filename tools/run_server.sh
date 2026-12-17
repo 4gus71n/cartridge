@@ -40,7 +40,17 @@ for _ in $(seq 1 60); do
   [ -n "$URL" ] && break; sleep 1
 done
 [ -z "$URL" ] && { echo "tunnel failed, see $LOGS/tunnel.log"; exit 1; }
-for _ in $(seq 1 30); do curl -sf "$URL/health" >/dev/null && break; sleep 2; done
+# A new hostname needs 2-10 min to get its DNS record. Ask the authoritative server: resolvers
+# (macOS, 1.1.1.1) cache the early "no such host".
+echo "waiting for $URL to get its DNS record (up to 15 min)"
+ok=""; HOST="${URL#https://}"
+for _ in $(seq 1 180); do
+  IP=$(dig +short @kevin.ns.cloudflare.com "$HOST" A | grep -E '^[0-9.]+$' | head -1)
+  [ -n "$IP" ] && curl -sf -m 5 --resolve "$HOST:443:$IP" "$URL/health" >/dev/null && { ok=1; break; }
+  sleep 5
+done
+# Never publish a dead URL.
+[ -z "$ok" ] && { echo "$URL is not reachable, config.json not touched; run this again"; exit 1; }
 echo "public API: $URL"
 
 python3 - "$HOSTING/config.json" "$URL" <<'EOF'
