@@ -1,6 +1,7 @@
 package com.cartridge.app.platform
 
 import android.app.Activity
+import com.cartridge.app.BuildConfig
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
@@ -18,7 +19,8 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 
-actual fun apiBaseUrls(): List<String> = listOf(
+// Release builds only use the API URL published in Pages config.json.
+actual fun apiBaseUrls(): List<String> = if (!BuildConfig.DEBUG) emptyList() else listOf(
     "http://127.0.0.1:8123", // adb reverse (USB dev)
     "http://192.168.1.24:8123", // Mac on local Wi-Fi (cable-free)
     "http://agustins-macbook-pro.local:8123", // Bonjour name (resolves even if the IP changes)

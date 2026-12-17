@@ -137,7 +137,7 @@ class ApiClient(
     }
 
     @Volatile
-    private var activeBase: String = bases.first()
+    private var activeBase: String = bases.firstOrNull().orEmpty()
 
     /** Try [url] first from now on (e.g. the tunnel URL published in config.json). */
     fun preferBase(url: String) {
