@@ -1,7 +1,7 @@
 # App Store listing: Cartridge (iOS)
 
 Bundle id `app.cartridge` · version 1.0.0 (build 2) · iPhone only · iOS 16.4+ · team 83HPK2Q69V.
-App Store Connect app id 6849408608. 2026-12-18: build 2 on TestFlight (group "Internal"), listing filled, App Privacy published, available everywhere except EU + China mainland; NOT submitted for review.
+App Store Connect app id 6849408608. 2026-12-18: build 2 on TestFlight (group "Internal"), listing filled, App Privacy published, available everywhere except EU + China mainland; submitted for review 2026-12-19 (submission 9056fb70-08f0-4424-8403-b79a04749be0, auto-release on approval).
 Age rating extras: Social Media Yes, weapons Infrequent (Delve).
 Build + upload: `tools/ios_release.sh` (archive + sign + export) / `tools/ios_release.sh upload`.
 Screenshots: `ios-screenshots/01..05-*.png`, 1320×2868 (6.9" iPhone, the only size App Store Connect requires),
