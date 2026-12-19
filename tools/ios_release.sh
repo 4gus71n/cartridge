@@ -5,12 +5,12 @@
 #   tools/ios_release.sh upload   -> same, then uploads the build to App Store Connect / TestFlight
 #
 # Manual signing (the ASC API key can't cloud-sign): "Apple Distribution: Agustin Larghi (83HPK2Q69V)"
-# from the login keychain + the App Store profile "Cartridge AppStore" for app.cartridge, installed in
+# from the login keychain + the App Store profile "Cartridge AppStore Links" for app.cartridge, installed in
 # ~/Library/MobileDevice/Provisioning Profiles. Bump CURRENT_PROJECT_VERSION in
 # iosApp/Configuration/Config.xcconfig before every upload.
 set -e
 cd "$(dirname "$0")/../iosApp"
-PROFILE="Cartridge AppStore"
+PROFILE="Cartridge AppStore Links"
 KEY_ID=DQZDK4GM9Z
 ISSUER=93a91230-5f85-4fd4-9f2b-3f90c1d02ae1
 OUT=build

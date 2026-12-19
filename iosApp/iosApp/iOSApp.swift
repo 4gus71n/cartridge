@@ -9,6 +9,7 @@ struct iOSApp: App {
     var body: some Scene {
         WindowGroup {
             ComposeView().ignoresSafeArea() // Compose draws edge to edge and handles insets itself
+                .onOpenURL { DeepLink.shared.open(url: $0.absoluteString) } // universal links
         }
     }
 }

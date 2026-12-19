@@ -5,6 +5,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import com.cartridge.app.DeepLink
 import com.cartridge.app.model.Cartridge
 import com.cartridge.app.state.AppState
 
@@ -18,6 +19,13 @@ fun FeedScreen(
 
     LaunchedEffect(pagerState.settledPage, catalog) {
         catalog.getOrNull(pagerState.settledPage)?.let(state::markSeen)
+    }
+
+    LaunchedEffect(DeepLink.pendingSlug) {
+        val slug = DeepLink.pendingSlug ?: return@LaunchedEffect
+        state.openLinked(slug)
+        pagerState.scrollToPage(0)
+        DeepLink.pendingSlug = null
     }
 
     VerticalPager(

@@ -1,6 +1,8 @@
 # App Store listing: Cartridge (iOS)
 
-Bundle id `app.cartridge` · version 1.0.0 (build 1) · iPhone only · iOS 16.4+ · team 83HPK2Q69V.
+Bundle id `app.cartridge` · version 1.0.0 (build 2) · iPhone only · iOS 16.4+ · team 83HPK2Q69V.
+App Store Connect app id 6849408608. 2026-12-18: build 2 on TestFlight (group "Internal"), listing filled, App Privacy published, available everywhere except EU + China mainland; NOT submitted for review.
+Age rating extras: Social Media Yes, weapons Infrequent (Delve).
 Build + upload: `tools/ios_release.sh` (archive + sign + export) / `tools/ios_release.sh upload`.
 Screenshots: `ios-screenshots/01..05-*.png`, 1320×2868 (6.9" iPhone, the only size App Store Connect requires),
 taken in the iPhone 17 Pro Max Simulator on a debug build with a clean status bar.
@@ -117,6 +119,7 @@ Cartridge is a vertical feed of HTML5 mini games (guideline 4.7). Tap Play on an
 
 Where the games come from
 - Every game in the feed is listed in our public catalog (https://4gus71n.github.io/cartridge-games/catalog.json). Each entry has title, author, license, description, age-appropriate tags and a SHA-256 of its package.
+- Every game has a universal link, https://4gus71n.github.io/cartridge-games/<slug>/ (for example https://4gus71n.github.io/cartridge-games/tafl/), that opens its card in the app.
 - The current catalog contains only games made by our own studio (Cartridge Studio). Third-party creators can submit HTML5 games through our creator portal; a submission only reaches the app after automatic checks (zip safety, license, offline headless boot) AND a manual approval by us. We can take any game down remotely; the app drops it on the next catalog refresh.
 - Games are plain HTML5/JavaScript/WebAssembly. The app downloads a game's zip, verifies its SHA-256, and runs it in a WKWebView from the app's own container. Games cannot change the app's features, cannot reach native APIs (camera, location, contacts, etc.), and receive no user data. The only bridge is a per-game key/value store so a game can keep its own save progress.
 
@@ -148,8 +151,8 @@ Our server for likes/comments is sometimes offline; the feed and every game keep
 - *4.7.3 no data or permission sharing*: games get no account data, tokens or permissions; each game's save
   store is namespaced to its slug.
 - *4.7.4 index + universal links*: the feed and `catalog.json` index every game with its metadata, and each
-  game has a public web page (`https://4gus71n.github.io/cartridge-games/<slug>/`). **Gap**: no universal links
-  into the app yet (see Risks).
+  game has a public web page (`https://4gus71n.github.io/cartridge-games/<slug>/`). Those pages are universal
+  links that open the game's card (`DeepLink.kt`; AASA in the public repo `4gus71n/4gus71n.github.io`).
 - *4.7.5 software above the app's age rating*: every game is reviewed to fit the app's 13+ rating, so none
   exceeds it; nothing to label or age-gate today. If we ever accept mature games, they need a rating field in
   the catalog and a declared-age gate.
@@ -166,15 +169,10 @@ Simulator: the account and its rows are removed from the server.
 
 ## Risks
 
-1. **4.7.4 universal links.** Apple asks for "universal links to all of it". We have the index (catalog +
-   public game pages) but no universal links. Fix (about 2 hours): add an `applinks:4gus71n.github.io`
-   Associated Domain, host `/.well-known/apple-app-site-association` in the `4gus71n/4gus71n.github.io` repo
-   (it must sit at the domain root, not under `/cartridge-games`), and open `/cartridge-games/<slug>/` links
-   on the right card in the app. Or move Pages to a custom domain.
-2. **API offline during review.** Likes/comments/sign-up fail when the Mac or the quick tunnel is down. The
+1. **API offline during review.** Likes/comments/sign-up fail when the Mac or the quick tunnel is down. The
    reviewer then can't test sign-up or account deletion, which is a common 5.1.1(v) rejection. Keep
    `tools/run_server.sh` up during review, or use a fixed host.
-3. **2.5.2 reading.** A reviewer may see "downloads games" as downloaded code. The notes above cite 4.7 and
+2. **2.5.2 reading.** A reviewer may see "downloads games" as downloaded code. The notes above cite 4.7 and
    explain that only HTML5 runs in WebKit.
-4. **4.2 minimum functionality** is low risk: 11 complete original games, offline play, social features.
-5. **Name collision**: "Cartridge" may already be taken on the App Store; the full name above is distinct.
+3. **4.2 minimum functionality** is low risk: 11 complete original games, offline play, social features.
+4. **Name collision**: "Cartridge" may already be taken on the App Store; the full name above is distinct.

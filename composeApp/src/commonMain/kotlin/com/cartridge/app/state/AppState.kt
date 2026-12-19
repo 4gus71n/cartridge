@@ -128,6 +128,20 @@ class AppState(
         if (user != null) syncFromServer()
     }
 
+    /** Game opened from a link: stays on top of the feed, also after a catalog refresh. */
+    private var linkedSlug: String? = null
+
+    fun openLinked(slug: String) {
+        linkedSlug = slug
+        closePlayer()
+        closeComments()
+        closeCredits()
+        closeReport()
+        closeSaveSheet()
+        closeProfile()
+        recomputeFeed()
+    }
+
     /** Unseen games first, then newest additions; snapshot so the feed does not
      * reshuffle while the user is scrolling. */
     private fun recomputeFeed() {
@@ -135,7 +149,8 @@ class AppState(
             .filterNot { hiddenIds.contains(it.id) }
             .withIndex()
             .sortedWith(
-                compareBy<IndexedValue<Cartridge>> { seenIds.contains(it.value.id) }
+                compareBy<IndexedValue<Cartridge>> { it.value.id != linkedSlug }
+                    .thenBy { seenIds.contains(it.value.id) }
                     .thenByDescending { it.value.updatedAt }
                     .thenBy { it.index },
             )
