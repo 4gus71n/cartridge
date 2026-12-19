@@ -5,7 +5,10 @@ extends RefCounted
 const PATH := "res://data/puzzles_%s.json"
 ## Tiers that ship today. 9x9 ("big") is authored but not shipped yet: see
 ## tools/wip/README.md.
-const TIERS := ["mini", "midi"]
+const TIERS := ["mini", "midi", "classic"]
+## Hand-made newspaper-style puzzles (tier "classic"). A separate file, because
+## tools/build.py rewrites puzzles_<lang>.json. Optional per language.
+const CLASSIC_PATH := "res://data/classic_%s.json"
 ## Which tier the daily puzzle uses, by ISO weekday (1 = Monday): the week
 ## starts easy and the weekend is the harder grid.
 const DAILY_TIER := {1: "mini", 2: "mini", 3: "mini", 4: "midi", 5: "midi",
@@ -14,13 +17,14 @@ const DAILY_TIER := {1: "mini", 2: "mini", 3: "mini", 4: "midi", 5: "midi",
 
 static func load_pack(lang: String) -> Array[Puzzle]:
 	var out: Array[Puzzle] = []
-	var f := FileAccess.open(PATH % lang, FileAccess.READ)
-	if f == null:
-		return out
-	var data = JSON.parse_string(f.get_as_text())
-	if data is Array:
-		for d in data:
-			out.append(Puzzle.from_dict(d))
+	for path in [PATH % lang, CLASSIC_PATH % lang]:
+		var f := FileAccess.open(path, FileAccess.READ)
+		if f == null:
+			continue
+		var data = JSON.parse_string(f.get_as_text())
+		if data is Array:
+			for d in data:
+				out.append(Puzzle.from_dict(d))
 	return out
 
 

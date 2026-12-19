@@ -7,7 +7,7 @@ const ACROSS := 0
 const DOWN := 1
 
 var id := ""
-## Difficulty tier this puzzle belongs to: "mini", "midi" or "big".
+## Difficulty tier this puzzle belongs to: "mini", "midi" or "classic".
 var tier := "mini"
 var width := 0
 var height := 0

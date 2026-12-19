@@ -31,7 +31,7 @@ func _initialize() -> void:
 	for lang in ["en", "es"]:
 		var raw = JSON.parse_string(FileAccess.get_file_as_string("res://data/puzzles_%s.json" % lang))
 		check(raw is Array, "%s pack parses" % lang)
-		var pack := Pack.load_pack(lang)
+		var pack: Array = Pack.load_pack(lang).filter(func(p): return p.tier != "classic")
 		check(pack.size() >= 40, "%s has >= 40 puzzles (%d)" % [lang, pack.size()])
 		var fives := 0
 		var sevens := 0
@@ -46,7 +46,7 @@ func _initialize() -> void:
 		var total := 0
 		var letters := "ABCDEFGHIJKLMNOPQRSTUVWXYZ" + ("Ñ" if lang == "es" else "")
 		for k in pack.size():
-			var p := pack[k]
+			var p: Puzzle = pack[k]
 			var d: Dictionary = raw[k]
 			var tag := p.id
 			check(not ids.has(p.id), "%s id unique" % tag)
@@ -124,6 +124,7 @@ func _initialize() -> void:
 		print("%s: %d puzzles (%d 5x5, %d 7x7), %d entries, %d distinct answers%s"
 			% [lang, pack.size(), fives, sevens, total, distinct,
 				"" if rebuilt else "  [v1 pack, rebuild pending]"])
+	_check_classic()
 	# Spanish uses Ñ somewhere; no accents anywhere in grids.
 	var es := Pack.load_pack("es")
 	var has_n := false
@@ -138,7 +139,7 @@ func _initialize() -> void:
 		var pack := Pack.load_pack(lang)
 		for t in Pack.TIERS:
 			var idx := Pack.tier_indices(pack, t)
-			if idx.is_empty():
+			if idx.is_empty() or t == "classic":
 				continue
 			var seen := {}
 			var day := 20000
@@ -152,6 +153,37 @@ func _initialize() -> void:
 	check(Pack.format_time(75.4) == "1:15", "format_time")
 	print("data_check: %d passed, %d failed" % [_pass, _fail])
 	quit(1 if _fail > 0 else 0)
+
+
+## The hand-made pack: big grids where answers may recur between puzzles, so
+## only structure is checked. The "(5,2)" in each clue must add up to the
+## answer length, which catches both a wrong grid letter count and a shifted clue.
+func _check_classic() -> void:
+	var raw: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/classic_en.json"))
+	var pack: Array = Pack.load_pack("en").filter(func(p): return p.tier == "classic")
+	check(pack.size() == raw.size() and pack.size() >= 100, "classic pack loads (%d)" % pack.size())
+	var ids := {}
+	var re := RegEx.create_from_string("\\(([\\d,-]+)\\)$")
+	for k in pack.size():
+		var p: Puzzle = pack[k]
+		check(not ids.has(p.id), "%s id unique" % p.id)
+		ids[p.id] = true
+		check(p.solution.size() == p.width * p.height, "%s rectangular" % p.id)
+		for i in p.cell_count():
+			check(p.is_block(i) or "ABCDEFGHIJKLMNOPQRSTUVWXYZ".contains(p.solution[i]), "%s cell %d is a letter" % [p.id, i])
+			check(p.is_block(i) or p.across_of[i] >= 0 or p.down_of[i] >= 0, "%s cell %d in some entry" % [p.id, i])
+		check(p.entries.size() == raw[k].across.size() + raw[k].down.size(), "%s one clue per entry" % p.id)
+		for e in p.entries:
+			var tag := "%s %d%s %s / %s" % [p.id, e.number, "A" if e.dir == Puzzle.ACROSS else "D", e.answer, e.clue]
+			var m := re.search(e.clue)
+			check(m != null, tag + ": clue ends with its length")
+			if m != null:
+				var n := 0
+				for part in m.get_string(1).replace("-", ",").split(","):
+					n += int(part)
+				check(n == e.answer.length(), tag + ": length matches")
+			check(e.clue.length() <= 80, tag + ": clue fits the bar")
+			check(not _words(e.clue).has(e.answer), tag + ": clue does not contain the answer")
 
 
 func _words(clue: String) -> Array:

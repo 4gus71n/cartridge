@@ -182,6 +182,17 @@ func _run(settings) -> void:
 		main.assist(true, true)
 	check(main.board.solved, "reveal-all solves")
 	check(settings.is_solved(id) and settings.best_time(id) < 0.0, "assisted solve: checkmark, no best time")
+	# tallest grid scrolls: first and last cell are both tappable once selected
+	for i in main.pack.size():
+		if main.pack[i].height > main._grid.MAX_FIT_ROWS:
+			main.open_puzzle(i)
+			await _frames(2)
+			var tall: Puzzle = main.board.puzzle
+			for c in [tall.white_cells()[0], tall.white_cells()[-1]]:
+				main.board.cursor = c
+				main.refresh()
+				check(Rect2(Vector2.ZERO, main._grid.size).has_point(main._grid.cell_center(c)), "%s cell %d scrolls into view" % [tall.id, c])
+				check(main._grid.cell_at(main._grid.cell_center(c)) == c, "%s tap maps to the cell" % tall.id)
 	# how-to + language
 	main.show_menu()
 	await _frames(2)

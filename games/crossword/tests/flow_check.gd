@@ -53,7 +53,7 @@ func _initialize() -> void:
 				check(pack[i].tier == t, "%s tier_indices only returns %s" % [lang, t])
 
 		# --- the daily walks the whole tier before repeating --------------
-		for t in tiers:
+		for t in tiers.filter(func(x): return x != "classic"):
 			var idx := Pack.tier_indices(pack, t)
 			var seen := {}
 			var day := 20000

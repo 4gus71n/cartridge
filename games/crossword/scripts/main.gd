@@ -485,6 +485,7 @@ func refresh() -> void:
 	var e := board.current_clue()
 	_clue_dir.text = "%d %s" % [e.number, tr("ACROSS") if e.dir == Puzzle.ACROSS else tr("DOWN")]
 	_clue_text.text = e.clue
+	_clue_text.add_theme_font_size_override("font_size", 28 if e.clue.length() <= 48 else 22)
 	_update_timer(true)
 
 

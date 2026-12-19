@@ -14,10 +14,13 @@ const NUM := Color("4a5168")
 const WRONG := Color("d9363e")
 const REVEAL := Color("2f6fd6")
 const SOLVED := Color("a5ecc0")
+## Grids with more rows than this scroll vertically, following the cursor.
+const MAX_FIT_ROWS := 15
 
 var board: Board:
 	set(v):
 		board = v
+		clip_contents = v != null and v.puzzle.height > MAX_FIT_ROWS
 		queue_redraw()
 ## Draw the active entry / cursor highlight.
 var show_cursor := true
@@ -36,15 +39,22 @@ func _ready() -> void:
 func cell_size() -> float:
 	if board == null:
 		return 0.0
-	var n := maxi(board.puzzle.width, board.puzzle.height)
-	return floorf(minf(size.x, size.y) / n)
+	var p := board.puzzle
+	# Very tall grids keep a tappable cell and scroll with the cursor instead.
+	if p.height > MAX_FIT_ROWS:
+		return floorf(size.x / p.width)
+	return floorf(minf(size.x / p.width, size.y / p.height))
 
 
 func grid_rect() -> Rect2:
 	var cs := cell_size()
 	var w := cs * board.puzzle.width
 	var h := cs * board.puzzle.height
-	return Rect2(((size - Vector2(w, h)) * 0.5).floor(), Vector2(w, h))
+	var pos := ((size - Vector2(w, h)) * 0.5).floor()
+	if h > size.y:
+		var row := board.cursor / board.puzzle.width
+		pos.y = floorf(clampf(size.y * 0.5 - (row + 0.5) * cs, size.y - h, 0.0))
+	return Rect2(pos, Vector2(w, h))
 
 
 ## Centre of cell `i` in local coordinates.

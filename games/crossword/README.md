@@ -2,7 +2,7 @@
 
 Bite-size crosswords for the Cartridge feed: English ships two difficulty
 tiers (40 Mini 5×5 + 7 Midi 7×7, 47 puzzles total, original grids/clues, no
-repeated answer in the pack), Spanish ships 42 original 5×5-mostly minis
+repeated answer in the pack) plus 109 hand-made Classic puzzles (9×9 to 19×29). Spanish ships 42 original 5×5-mostly minis
 (v1, single tier — the Midi/Big tier rebuild is still in progress, see
 `tools/wip/README.md`). Daily puzzle, custom on-screen keyboard (the phone's
 soft keyboard never pops up). The pack follows the language setting. Every
@@ -44,6 +44,11 @@ own letter. The how-to explains this.
   answers across the whole pack, and writes `data/puzzles_en.json`. Rerun
   with `tools/build.py en --report` to check vocabulary supply vs. template
   demand, and `--reset` to discard cached fills and start over.
+- English Classic tier: `data/classic_en.json`, 109 hand-made puzzles by
+  Agustin, imported from his PDF (ids keep the PDF numbering). Kept apart from
+  `puzzles_en.json` because `tools/build.py` rewrites that file. Not imported:
+  4 (no printed solution), 87 (Pieceword has no Down clues) and the unnumbered
+  cover puzzle (no solution). Classic puzzles are never the daily.
 - Spanish (v1, still the hand-built single-tier pipeline):
   `tools/content/words_es.txt` / `ban_es.txt` (fill word lists), `tools/fill.py`
   (offline filler → `fills_es.json`), `tools/content/clues_es.txt`
@@ -86,6 +91,8 @@ No third-party content is bundled. The font is Godot's default.
   with taps on the custom keyboard.
 
 ## Limitations / v2 ideas
+- Classic cells are about 52 px wide (36 px on the 19×29). The three grids
+  taller than 15 rows scroll with the cursor; there is no drag or zoom.
 - Keyboard keys are 98 px tall but only about 62 px wide (10 per row on a
   720 px screen).
 - One clue per answer word. An answer used in several puzzles gets the same
