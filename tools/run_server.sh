@@ -63,4 +63,12 @@ EOF
 (cd "$HOSTING" && git add config.json && git commit -qm "config: api_base_url → $URL" && git push -q) \
   && echo "config.json published (Pages refreshes in ~1 min)" || echo "config.json unchanged / push failed"
 echo "running; Ctrl-C to stop"
-wait
+# Cloudflare drops quick tunnels without notice: after ~5 min unreachable, start over with a new URL.
+# Only when the Mac itself is online. An API started by this script restarts too.
+fails=0
+while sleep 60; do
+  IP=$(dig +short @kevin.ns.cloudflare.com "$HOST" A | grep -E '^[0-9.]+$' | head -1)
+  if [ -n "$IP" ] && curl -sf -m 10 --resolve "$HOST:443:$IP" "$URL/health" >/dev/null; then fails=0
+  elif curl -sf -m 10 -o /dev/null https://www.cloudflare.com/cdn-cgi/trace; then fails=$((fails + 1)); fi
+  [ "$fails" -ge 5 ] && { echo "$(date) tunnel dead, restarting"; cleanup; sleep 3; exec "$ROOT/tools/run_server.sh"; }
+done
