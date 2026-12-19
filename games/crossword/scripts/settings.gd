@@ -13,8 +13,6 @@ var best := {}
 var progress := {}
 ## language -> id of the last puzzle opened.
 var last := {}
-## "<lang>/<tier>" -> best clean solve time in that tier, in seconds.
-var tier_best := {}
 var _cfg := ConfigFile.new()
 
 
@@ -27,7 +25,6 @@ func load_settings() -> void:
 	best = {}
 	progress = {}
 	last = {}
-	tier_best = {}
 	if CartridgeStore.load_cfg(_cfg, path) == OK:
 		# Every field is validated: a save written by an older build, or a
 		# corrupted one, must load as empty rather than crash the game.
@@ -36,7 +33,6 @@ func load_settings() -> void:
 		best = _dict(_cfg.get_value("records", "best", {}))
 		progress = _dict(_cfg.get_value("records", "progress", {}))
 		last = _dict(_cfg.get_value("records", "last", {}))
-		tier_best = _dict(_cfg.get_value("records", "tier_best", {}))
 	else:
 		language = _default_language()
 	TranslationServer.set_locale(language)
@@ -65,15 +61,8 @@ func best_time(id: String) -> float:
 	return float(best.get(id, -1))
 
 
-## Best clean time for a whole tier, or -1 when none yet.
-func tier_best_time(lang: String, tier: String) -> float:
-	return float(tier_best.get("%s/%s" % [lang, tier], -1))
-
-
 ## Stores a finished puzzle. Returns true when it is a new best clean time.
-## `lang`/`tier` are optional: when given, the tier record is kept too.
-func record_solve(id: String, seconds: float, assisted: bool,
-		lang := "", tier := "") -> bool:
+func record_solve(id: String, seconds: float, assisted: bool) -> bool:
 	progress.erase(id)
 	var old := float(best.get(id, -1))
 	var record := false
@@ -83,11 +72,6 @@ func record_solve(id: String, seconds: float, assisted: bool,
 	elif old < 0 or seconds < old:
 		best[id] = snappedf(seconds, 0.1)
 		record = true
-	if not assisted and lang != "" and tier != "":
-		var key := "%s/%s" % [lang, tier]
-		var prev := float(tier_best.get(key, -1))
-		if prev < 0 or seconds < prev:
-			tier_best[key] = snappedf(seconds, 0.1)
 	save()
 	return record
 
@@ -115,5 +99,4 @@ func save() -> void:
 	_cfg.set_value("records", "best", best)
 	_cfg.set_value("records", "progress", progress)
 	_cfg.set_value("records", "last", last)
-	_cfg.set_value("records", "tier_best", tier_best)
 	CartridgeStore.save_cfg(_cfg, path)

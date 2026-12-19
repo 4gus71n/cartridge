@@ -1,9 +1,9 @@
 {
   "slug": "crossword",
-  "version": 3,
-  "title": "Mini Crossword",
+  "version": 4,
+  "title": "Classic Crossword",
   "title_es": "Minicrucigrama",
-  "description": "Bite-size 5×5 and 7×7 crosswords, 109 bigger classics, and a daily puzzle.",
+  "description": "109 classic crosswords, from quick 9×9s to a 19×29 giant, plus a daily puzzle.",
   "description_es": "Crucigramas de bolsillo de 5×5 y 7×7 con pistas originales y uno nuevo cada día.",
   "author": "Cartridge Studio",
   "license": "All rights reserved",

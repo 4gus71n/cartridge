@@ -1,3 +1,6 @@
+> **v4:** the game dropped the English Mini/Midi packs and all tier code. This
+> file describes the generator as it was for v2/v3.
+
 # Crossword v2 — work in progress (English shipped, Spanish not yet)
 
 English now ships v2: 40 Mini 5×5 + 7 Midi 7×7 (47 puzzles), tiers,

@@ -3,6 +3,7 @@ config_version=5
 
 [application]
 
+; Keep the old name: Godot derives the user:// save folder from it.
 config/name="Mini Crossword"
 config/description="Original mini crosswords for Cartridge"
 run/main_scene="res://scenes/main.tscn"

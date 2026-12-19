@@ -1,12 +1,9 @@
-# Mini Crossword / Minicrucigrama
+# Classic Crossword / Minicrucigrama
 
-Bite-size crosswords for the Cartridge feed: English ships two difficulty
-tiers (40 Mini 5×5 + 7 Midi 7×7, 47 puzzles total, original grids/clues, no
-repeated answer in the pack) plus 109 hand-made Classic puzzles (9×9 to 19×29). Spanish ships 42 original 5×5-mostly minis
-(v1, single tier — the Midi/Big tier rebuild is still in progress, see
-`tools/wip/README.md`). Daily puzzle, custom on-screen keyboard (the phone's
-soft keyboard never pops up). The pack follows the language setting. Every
-grid and clue was made by Cartridge Studio for this game.
+Crosswords for the Cartridge feed: English ships 109 hand-made Classic puzzles
+(9×9 to 19×29), Spanish ships 42 original 5×5 and 7×7 minis. Daily puzzle,
+custom on-screen keyboard (the phone's soft keyboard never pops up). The pack
+follows the language setting.
 
 ## Controls
 - **Tap a square** to select it. **Tap it again** to switch Across ↔ Down.
@@ -26,8 +23,8 @@ checkmark but no time. A full but wrong grid shows "Not quite". Solving plays a
 green wave across the grid and opens the result card (time, best, counters,
 Next puzzle).
 
-**Daily puzzle**: `(day * 17 + 5) % pack_size` on the local calendar day, so
-the daily pick goes through the whole pack before it repeats. **Progress**
+**Daily puzzle**: `Pack.daily_index`, by local calendar day. It goes through the
+whole pack before it repeats. **Progress**
 (letters, marks, cursor, time, counters) is saved per puzzle in `user://`
 (IndexedDB on the web), 1.2 s after the last edit and on leaving. The menu
 offers **Continue**. The list shows checkmarks, best times and puzzles in
@@ -37,18 +34,12 @@ progress.
 own letter. The how-to explains this.
 
 ## Content
-- English (rebuilt, v2 tiered pipeline — see `tools/wip/README.md` for how it
-  works): `tools/content/vocab/en_<tier>_*.txt` (`ANSWER = clue` lines, hand
-  written, split by tier), `tools/build.py en` fills symmetric templates
-  (`tools/content/templates.json`) under a per-puzzle time budget, dedupes
-  answers across the whole pack, and writes `data/puzzles_en.json`. Rerun
-  with `tools/build.py en --report` to check vocabulary supply vs. template
-  demand, and `--reset` to discard cached fills and start over.
-- English Classic tier: `data/classic_en.json`, 109 hand-made puzzles by
-  Agustin, imported from his PDF (ids keep the PDF numbering). Kept apart from
-  `puzzles_en.json` because `tools/build.py` rewrites that file. Not imported:
-  4 (no printed solution), 87 (Pieceword has no Down clues) and the unnumbered
-  cover puzzle (no solution). Classic puzzles are never the daily.
+- English: `data/classic_en.json`, 109 hand-made puzzles by Agustin, imported
+  from his PDF (ids keep the PDF numbering). Not imported: 4 and the cover
+  puzzle (no printed solution), 87 (Pieceword has no Down clues).
+- The 47 English Mini/Midi puzzles were removed in v4 (they are in git history
+  before that). `tools/build.py en` still generates `data/puzzles_en.json`, but
+  the game no longer loads it: delete the file before exporting.
 - Spanish (v1, still the hand-built single-tier pipeline):
   `tools/content/words_es.txt` / `ban_es.txt` (fill word lists), `tools/fill.py`
   (offline filler → `fills_es.json`), `tools/content/clues_es.txt`

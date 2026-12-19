@@ -78,7 +78,7 @@ func _run(settings) -> void:
 	check(main.screen == "game" and main.is_daily and main.index == main.daily_index(), "daily opens")
 	var b: Board = main.board
 	var p := b.puzzle
-	check(main._grid.size.y > 400 and main._grid.cell_size() >= 80.0, "grid is big (cell %.0f)" % main._grid.cell_size())
+	check(main._grid.size.y > 400 and main._grid.cell_size() >= 35.0, "grid is big (cell %.0f)" % main._grid.cell_size())
 	check(main._keys.size() == 27 and not main._keys.has("Ñ"), "EN keyboard: 26 letters + backspace")
 	for k in main._keys.values():
 		check(k.size.y >= 88.0 and k.get_global_rect().end.x <= main.size.x + 0.5, "key tall enough and on screen")
@@ -105,8 +105,13 @@ func _run(settings) -> void:
 		if e.dir == Puzzle.ACROSS:
 			b.go_entry(p.entries.find(e))
 			_type(e.answer)
+	for i in p.white_cells():
+		if b.letters[i] == "":
+			b.cursor = i
+			b.dir = Puzzle.DOWN
+			_type(p.solution[i])
 	await _frames(2)
-	check(b.solved, "typing every across answer on the keyboard solves the puzzle")
+	check(b.solved, "typing every answer on the keyboard solves the puzzle")
 	var t0 := Time.get_ticks_msec()
 	while main._overlay == null and Time.get_ticks_msec() - t0 < 4000:
 		await process_frame
@@ -123,6 +128,7 @@ func _run(settings) -> void:
 	check(tiles[main.daily_index()].get_meta("solved"), "solved tile marked")
 	for tile in tiles:
 		check(tile.size.y >= 88.0 and tile.size.x >= 88.0, "tile hit target")
+		check(tile.mouse_filter == Control.MOUSE_FILTER_PASS, "tile lets a drag scroll the list")
 	# resume: open another puzzle, type, leave, come back
 	var other: int = (main.daily_index() + 1) % main.pack.size()
 	tiles[other].pressed.emit()

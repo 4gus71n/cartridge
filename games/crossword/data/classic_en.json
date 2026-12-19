@@ -1,7 +1,6 @@
 [
 {
 "id": "en-classic-011",
-"tier": "classic",
 "grid": [
 "BASICALLY",
 "#N#V#N#O#",
@@ -36,7 +35,6 @@
 },
 {
 "id": "en-classic-012",
-"tier": "classic",
 "grid": [
 "CORNDOLLY",
 "O#U#U#O#A",
@@ -73,7 +71,6 @@
 },
 {
 "id": "en-classic-013",
-"tier": "classic",
 "grid": [
 "#E#R#O#A#",
 "SCRAPING#",
@@ -105,7 +102,6 @@
 },
 {
 "id": "en-classic-033",
-"tier": "classic",
 "grid": [
 "#S#I#D#E#",
 "MAINROAD#",
@@ -137,7 +133,6 @@
 },
 {
 "id": "en-classic-034",
-"tier": "classic",
 "grid": [
 "TOO#COMMA",
 "A#F#A#A#W",
@@ -176,7 +171,6 @@
 },
 {
 "id": "en-classic-035",
-"tier": "classic",
 "grid": [
 "FLEXITIME",
 "U#R#D#N#G",
@@ -213,7 +207,6 @@
 },
 {
 "id": "en-classic-052",
-"tier": "classic",
 "grid": [
 "MAGIC###S",
 "O#A#HOIST",
@@ -248,7 +241,6 @@
 },
 {
 "id": "en-classic-053",
-"tier": "classic",
 "grid": [
 "OAK#FILED",
 "F#E#I#A#O",
@@ -283,7 +275,6 @@
 },
 {
 "id": "en-classic-054",
-"tier": "classic",
 "grid": [
 "#LAGGING#",
 "J#N#A#I#A",
@@ -316,7 +307,6 @@
 },
 {
 "id": "en-classic-074",
-"tier": "classic",
 "grid": [
 "PESSIMIST",
 "#V#A#I#P#",
@@ -351,7 +341,6 @@
 },
 {
 "id": "en-classic-075",
-"tier": "classic",
 "grid": [
 "CARTWHEEL",
 "A#I#E#X#A",
@@ -388,7 +377,6 @@
 },
 {
 "id": "en-classic-076",
-"tier": "classic",
 "grid": [
 "#S#H#I#O#",
 "REMAINED#",
@@ -420,7 +408,6 @@
 },
 {
 "id": "en-classic-094",
-"tier": "classic",
 "grid": [
 "LOT#CHINA",
 "O#A#O#R#S",
@@ -455,7 +442,6 @@
 },
 {
 "id": "en-classic-095",
-"tier": "classic",
 "grid": [
 "PRONG###T",
 "A#M#OTHER",
@@ -490,7 +476,6 @@
 },
 {
 "id": "en-classic-096",
-"tier": "classic",
 "grid": [
 "#INSPIRE#",
 "U#A#U#E#A",
@@ -523,7 +508,6 @@
 },
 {
 "id": "en-classic-001",
-"tier": "classic",
 "grid": [
 "#WELLBEHAVED",
 "#A#A#A#E#A#I",
@@ -569,7 +553,6 @@
 },
 {
 "id": "en-classic-002",
-"tier": "classic",
 "grid": [
 "SHEAR#OARSMAN",
 "T#A#O#U#E#U#E",
@@ -620,7 +603,6 @@
 },
 {
 "id": "en-classic-003",
-"tier": "classic",
 "grid": [
 "#EDITION#FLEW",
 "S#U#R#N#A#O#R",
@@ -671,7 +653,6 @@
 },
 {
 "id": "en-classic-005",
-"tier": "classic",
 "grid": [
 "BACKSEAT#KNOW",
 "I#L#K#B#Q#Y#A",
@@ -722,7 +703,6 @@
 },
 {
 "id": "en-classic-006",
-"tier": "classic",
 "grid": [
 "#M#P#DVD#M#M#",
 "FILLER#EYELID",
@@ -773,7 +753,6 @@
 },
 {
 "id": "en-classic-007",
-"tier": "classic",
 "grid": [
 "#UNDERCHARGE#",
 "S#I#U#H#T#R#A",
@@ -820,7 +799,6 @@
 },
 {
 "id": "en-classic-008",
-"tier": "classic",
 "grid": [
 "#PLATEGLASS##",
 "##A#O#U#L#C#H",
@@ -867,7 +845,6 @@
 },
 {
 "id": "en-classic-009",
-"tier": "classic",
 "grid": [
 "#B#D#F#U#L#S#",
 "ARCADE#STOOPS",
@@ -918,7 +895,6 @@
 },
 {
 "id": "en-classic-010",
-"tier": "classic",
 "grid": [
 "#B#S#P#A#U#Z#",
 "TRAUMA#BANGER",
@@ -967,7 +943,6 @@
 },
 {
 "id": "en-classic-014",
-"tier": "classic",
 "grid": [
 "#I#C#ARM#G#E#",
 "INVAIN#ENIGMA",
@@ -1018,7 +993,6 @@
 },
 {
 "id": "en-classic-015",
-"tier": "classic",
 "grid": [
 "FORETELL#SCAM",
 "A#Y#E#E#M#A#I",
@@ -1073,7 +1047,6 @@
 },
 {
 "id": "en-classic-016",
-"tier": "classic",
 "grid": [
 "#E#P#R#E#B#H#",
 "AVERSE#STOREY",
@@ -1122,7 +1095,6 @@
 },
 {
 "id": "en-classic-017",
-"tier": "classic",
 "grid": [
 "#POLTERGEIST#",
 "S#V#A#E#Y#E#A",
@@ -1169,7 +1141,6 @@
 },
 {
 "id": "en-classic-018",
-"tier": "classic",
 "grid": [
 "BEACHED#SWISH",
 "A#M#E#E#I#S#U",
@@ -1220,7 +1191,6 @@
 },
 {
 "id": "en-classic-019",
-"tier": "classic",
 "grid": [
 "A#G#S#G#O#T#K",
 "BLAST#OFFSIDE",
@@ -1269,7 +1239,6 @@
 },
 {
 "id": "en-classic-020",
-"tier": "classic",
 "grid": [
 "TIDINESS#LAVA",
 "R#R#U#A#S#I#R",
@@ -1320,7 +1289,6 @@
 },
 {
 "id": "en-classic-021",
-"tier": "classic",
 "grid": [
 "###M#A###S###",
 "##DIFFICULT##",
@@ -1365,7 +1333,6 @@
 },
 {
 "id": "en-classic-022",
-"tier": "classic",
 "grid": [
 "WALRUS#ACCEPT",
 "#B#I#U#T#H#I#",
@@ -1415,7 +1382,6 @@
 },
 {
 "id": "en-classic-023",
-"tier": "classic",
 "grid": [
 "SUBWAY#TITTER",
 "M#R#G#M#N#R#I",
@@ -1466,7 +1432,6 @@
 },
 {
 "id": "en-classic-024",
-"tier": "classic",
 "grid": [
 "SELFIMAGE#C#D",
 "#I#O#O#R#MAGI",
@@ -1519,7 +1484,6 @@
 },
 {
 "id": "en-classic-025",
-"tier": "classic",
 "grid": [
 "BLUSHED#SPICE",
 "#U#C#P#O#A#U#",
@@ -1565,7 +1529,6 @@
 },
 {
 "id": "en-classic-026",
-"tier": "classic",
 "grid": [
 "ISLE#DRAGSTER",
 "#O#M#E#R#L#S#",
@@ -1613,7 +1576,6 @@
 },
 {
 "id": "en-classic-027",
-"tier": "classic",
 "grid": [
 "#G#J#BAR#S#N#",
 "MUTUAL#ARABIA",
@@ -1664,7 +1626,6 @@
 },
 {
 "id": "en-classic-029",
-"tier": "classic",
 "grid": [
 "TOUT#CHARISMA",
 "I#N#S#E#O#U#M",
@@ -1715,7 +1676,6 @@
 },
 {
 "id": "en-classic-030",
-"tier": "classic",
 "grid": [
 "STRICT#BIGTOP",
 "K#U#R#S#M#O#L",
@@ -1766,7 +1726,6 @@
 },
 {
 "id": "en-classic-031",
-"tier": "classic",
 "grid": [
 "##S#A#C#L#P##",
 "FRANC#AGEGAP#",
@@ -1816,7 +1775,6 @@
 },
 {
 "id": "en-classic-032",
-"tier": "classic",
 "grid": [
 "T#E#B###C#I#A",
 "RUTLAND#RUNTS",
@@ -1864,7 +1822,6 @@
 },
 {
 "id": "en-classic-036",
-"tier": "classic",
 "grid": [
 "#B#H#S#S#B#C#",
 "AUFAIT#MILDLY",
@@ -1915,7 +1872,6 @@
 },
 {
 "id": "en-classic-037",
-"tier": "classic",
 "grid": [
 "#ECCLESCAKES#",
 "L#O#A#P#F#M#G",
@@ -1962,7 +1918,6 @@
 },
 {
 "id": "en-classic-038",
-"tier": "classic",
 "grid": [
 "#T#C#S#T#D#K#",
 "COHORT#ELIXIR",
@@ -2019,7 +1974,6 @@
 },
 {
 "id": "en-classic-039",
-"tier": "classic",
 "grid": [
 "##E#A#D#C#K##",
 "#PROBLEMATIC#",
@@ -2074,7 +2028,6 @@
 },
 {
 "id": "en-classic-040",
-"tier": "classic",
 "grid": [
 "DISTURB#MUSES",
 "E#A#G#O#A#C#I",
@@ -2125,7 +2078,6 @@
 },
 {
 "id": "en-classic-041",
-"tier": "classic",
 "grid": [
 "FEDERAL#CODES",
 "I#R#A#O#A#R#A",
@@ -2176,7 +2128,6 @@
 },
 {
 "id": "en-classic-042",
-"tier": "classic",
 "grid": [
 "REDISTRIBUTE#",
 "I#E#O#O#R#E#A",
@@ -2225,7 +2176,6 @@
 },
 {
 "id": "en-classic-043",
-"tier": "classic",
 "grid": [
 "DODGED#TARMAC",
 "O#A#A#F#I#O#O",
@@ -2276,7 +2226,6 @@
 },
 {
 "id": "en-classic-044",
-"tier": "classic",
 "grid": [
 "PERFUMERY#P#S",
 "#Y#O#O#I#TUTU",
@@ -2329,7 +2278,6 @@
 },
 {
 "id": "en-classic-045",
-"tier": "classic",
 "grid": [
 "#VIEWING#ALSO",
 "M#N#A#O##I#H#",
@@ -2380,7 +2328,6 @@
 },
 {
 "id": "en-classic-046",
-"tier": "classic",
 "grid": [
 "#ADMIRAL#EMMA",
 "P#R#N#I###A#P",
@@ -2429,7 +2376,6 @@
 },
 {
 "id": "en-classic-047",
-"tier": "classic",
 "grid": [
 "#T#D#ALL#M#B#",
 "SUREST#EMIGRE",
@@ -2480,7 +2426,6 @@
 },
 {
 "id": "en-classic-048",
-"tier": "classic",
 "grid": [
 "#PRESUPPOSED#",
 "A#E#P#R#V#A#I",
@@ -2525,7 +2470,6 @@
 },
 {
 "id": "en-classic-049",
-"tier": "classic",
 "grid": [
 "JAPE#PROPOSER",
 "O#R#P#E#A#T#E",
@@ -2576,7 +2520,6 @@
 },
 {
 "id": "en-classic-050",
-"tier": "classic",
 "grid": [
 "#BUSBY#OVERLY",
 "R#N#A#B#I#I#E",
@@ -2625,7 +2568,6 @@
 },
 {
 "id": "en-classic-051",
-"tier": "classic",
 "grid": [
 "AMULET#OUNCES",
 "#I#E#U#V#U#A#",
@@ -2672,7 +2614,6 @@
 },
 {
 "id": "en-classic-055",
-"tier": "classic",
 "grid": [
 "#T#S#S#D#S#W#",
 "TROUGH#RETAIN",
@@ -2723,7 +2664,6 @@
 },
 {
 "id": "en-classic-056",
-"tier": "classic",
 "grid": [
 "#SPECULATION#",
 "I#R#L#I#R#D#S",
@@ -2768,7 +2708,6 @@
 },
 {
 "id": "en-classic-057",
-"tier": "classic",
 "grid": [
 "#P#M#E#S#M#S#",
 "VOTING#CHEEKY",
@@ -2813,7 +2752,6 @@
 },
 {
 "id": "en-classic-058",
-"tier": "classic",
 "grid": [
 "ALBACORE#TURF",
 "S#U#O#A#Z#N#I",
@@ -2868,7 +2806,6 @@
 },
 {
 "id": "en-classic-059",
-"tier": "classic",
 "grid": [
 "SWIPECARD#G#R",
 "#E#A#O#I#TRUE",
@@ -2921,7 +2858,6 @@
 },
 {
 "id": "en-classic-060",
-"tier": "classic",
 "grid": [
 "#M#S#S#C#T#E#",
 "MUNICH#ALIGNS",
@@ -2968,7 +2904,6 @@
 },
 {
 "id": "en-classic-061",
-"tier": "classic",
 "grid": [
 "SHOWCASE#OSLO",
 "C#B#U#T#E#P#R",
@@ -3023,7 +2958,6 @@
 },
 {
 "id": "en-classic-062",
-"tier": "classic",
 "grid": [
 "#APOSTROPHES#",
 "S#A#T#E#A#L#G",
@@ -3070,7 +3004,6 @@
 },
 {
 "id": "en-classic-064",
-"tier": "classic",
 "grid": [
 "#Q#E#B#H#M#G#",
 "KUNGFU#ORACLE",
@@ -3115,7 +3048,6 @@
 },
 {
 "id": "en-classic-065",
-"tier": "classic",
 "grid": [
 "POSERS#GANDHI",
 "R#W#O###B#O#N",
@@ -3164,7 +3096,6 @@
 },
 {
 "id": "en-classic-066",
-"tier": "classic",
 "grid": [
 "#CHARGRILLED#",
 "I#I#E#E#I#D#W",
@@ -3211,7 +3142,6 @@
 },
 {
 "id": "en-classic-067",
-"tier": "classic",
 "grid": [
 "#A#S#PIT#G#R#",
 "STACKS#INARUT",
@@ -3262,7 +3192,6 @@
 },
 {
 "id": "en-classic-068",
-"tier": "classic",
 "grid": [
 "CASUAL#DRAMAS",
 "A#T#V#A#E#A#T",
@@ -3313,7 +3242,6 @@
 },
 {
 "id": "en-classic-069",
-"tier": "classic",
 "grid": [
 "R#O#T###E#M#S",
 "HOPPER#EXTENT",
@@ -3361,7 +3289,6 @@
 },
 {
 "id": "en-classic-070",
-"tier": "classic",
 "grid": [
 "DEBITS#VOICES",
 "I#O#I#S#A#O#I",
@@ -3412,7 +3339,6 @@
 },
 {
 "id": "en-classic-071",
-"tier": "classic",
 "grid": [
 "##K#A#O#R#T##",
 "CRIED#FRUGAL#",
@@ -3462,7 +3388,6 @@
 },
 {
 "id": "en-classic-072",
-"tier": "classic",
 "grid": [
 "#TEXTMESSAGE#",
 "H#A#O#L#A#U##",
@@ -3511,7 +3436,6 @@
 },
 {
 "id": "en-classic-073",
-"tier": "classic",
 "grid": [
 "PALATIAL#CORE",
 "O#E#A#S#I#B#N",
@@ -3566,7 +3490,6 @@
 },
 {
 "id": "en-classic-077",
-"tier": "classic",
 "grid": [
 "#R#M#A#S#T#P#",
 "CAVORT#HEATED",
@@ -3617,7 +3540,6 @@
 },
 {
 "id": "en-classic-078",
-"tier": "classic",
 "grid": [
 "#GOSSIPS#OTIS",
 "T#U#A#R#G#A#T",
@@ -3666,7 +3588,6 @@
 },
 {
 "id": "en-classic-079",
-"tier": "classic",
 "grid": [
 "BOMBSITE#WISP",
 "I#O#E#H#T#N#U",
@@ -3721,7 +3642,6 @@
 },
 {
 "id": "en-classic-080",
-"tier": "classic",
 "grid": [
 "A#P#U#P#A#S#E",
 "BULBS#REBUKED",
@@ -3770,7 +3690,6 @@
 },
 {
 "id": "en-classic-081",
-"tier": "classic",
 "grid": [
 "#ASSASSINATE#",
 "H#P#S#A#O#R#A",
@@ -3817,7 +3736,6 @@
 },
 {
 "id": "en-classic-082",
-"tier": "classic",
 "grid": [
 "#ISLEOFWIGHT#",
 "P#O#N#R#N#O#C",
@@ -3862,7 +3780,6 @@
 },
 {
 "id": "en-classic-083",
-"tier": "classic",
 "grid": [
 "SATISFY#ALERT",
 "U#H#O#E#S#G#E",
@@ -3913,7 +3830,6 @@
 },
 {
 "id": "en-classic-084",
-"tier": "classic",
 "grid": [
 "ELKS#SCOURING",
 "M#H#S#A#N#M#O",
@@ -3960,7 +3876,6 @@
 },
 {
 "id": "en-classic-085",
-"tier": "classic",
 "grid": [
 "SPINAL#JIGSAW",
 "T#N#N#S#S#U#E",
@@ -4011,7 +3926,6 @@
 },
 {
 "id": "en-classic-086",
-"tier": "classic",
 "grid": [
 "#C#T#A#L#C#B#",
 "QUEENBEE#REID",
@@ -4058,7 +3972,6 @@
 },
 {
 "id": "en-classic-088",
-"tier": "classic",
 "grid": [
 "##B#R#A#U#S##",
 "CELLO#DENNIS#",
@@ -4108,7 +4021,6 @@
 },
 {
 "id": "en-classic-089",
-"tier": "classic",
 "grid": [
 "#R#H#RAC#G#M#",
 "CAMERA#AERIAL",
@@ -4159,7 +4071,6 @@
 },
 {
 "id": "en-classic-090",
-"tier": "classic",
 "grid": [
 "RISE#ABNORMAL",
 "O#C#F#O#N#E#A",
@@ -4210,7 +4121,6 @@
 },
 {
 "id": "en-classic-091",
-"tier": "classic",
 "grid": [
 "#P#E#A#M#G#G#",
 "CRIMES#AFLOAT",
@@ -4261,7 +4171,6 @@
 },
 {
 "id": "en-classic-092",
-"tier": "classic",
 "grid": [
 "LISPING#DANCE",
 "#N#A#E#S#P#I#",
@@ -4307,7 +4216,6 @@
 },
 {
 "id": "en-classic-093",
-"tier": "classic",
 "grid": [
 "CASTOFF#PUTON",
 "O#K#N#U#A#H#E",
@@ -4358,7 +4266,6 @@
 },
 {
 "id": "en-classic-097",
-"tier": "classic",
 "grid": [
 "BATHCUBE#SPOT",
 "E#U#A#I#R#E#U",
@@ -4413,7 +4320,6 @@
 },
 {
 "id": "en-classic-098",
-"tier": "classic",
 "grid": [
 "SWIG#TACITURN",
 "#A#L#R#U#H#O#",
@@ -4461,7 +4367,6 @@
 },
 {
 "id": "en-classic-100",
-"tier": "classic",
 "grid": [
 "DISUSE#ARTFUL",
 "I#T#T#T#A#L#O",
@@ -4512,7 +4417,6 @@
 },
 {
 "id": "en-classic-101",
-"tier": "classic",
 "grid": [
 "APPLIES#CLOUD",
 "U#A#N#Q#O#N#O",
@@ -4563,7 +4467,6 @@
 },
 {
 "id": "en-classic-102",
-"tier": "classic",
 "grid": [
 "R#S#G###H#A#E",
 "HONOURS#INBOX",
@@ -4611,7 +4514,6 @@
 },
 {
 "id": "en-classic-103",
-"tier": "classic",
 "grid": [
 "PERMED#JACKAL",
 "R#O#L#S#N#E#O",
@@ -4662,7 +4564,6 @@
 },
 {
 "id": "en-classic-104",
-"tier": "classic",
 "grid": [
 "#F#E#PAL#A#K#",
 "NORMAL#ACIDIC",
@@ -4718,7 +4619,6 @@
 },
 {
 "id": "en-classic-105",
-"tier": "classic",
 "grid": [
 "CHAFFINCH#ELF",
 "L#N#O###A#Q#R",
@@ -4767,7 +4667,6 @@
 },
 {
 "id": "en-classic-106",
-"tier": "classic",
 "grid": [
 "ELOPEMENT#F#S",
 "#O#E#A#E#WIMP",
@@ -4820,7 +4719,6 @@
 },
 {
 "id": "en-classic-107",
-"tier": "classic",
 "grid": [
 "COSTARS#SCRUB",
 "O#Q#D#O#O#E#R",
@@ -4871,7 +4769,6 @@
 },
 {
 "id": "en-classic-108",
-"tier": "classic",
 "grid": [
 "BACKBREAKING#",
 "U#O#U#D#I#I#S",
@@ -4920,7 +4817,6 @@
 },
 {
 "id": "en-classic-109",
-"tier": "classic",
 "grid": [
 "#C#A#SAP#A#M#",
 "SHADOW#IGLOOS",
@@ -4971,7 +4867,6 @@
 },
 {
 "id": "en-classic-110",
-"tier": "classic",
 "grid": [
 "#OPPRESS#GUST",
 "P#R#A#P##E#T#",
@@ -5022,7 +4917,6 @@
 },
 {
 "id": "en-classic-111",
-"tier": "classic",
 "grid": [
 "GERM#FROSTING",
 "A#O#M#E#C#M#O",
@@ -5073,7 +4967,6 @@
 },
 {
 "id": "en-classic-028",
-"tier": "classic",
 "grid": [
 "DOGGER#SCALES",
 "Y#O#D###R#A#T",
@@ -5160,7 +5053,6 @@
 },
 {
 "id": "en-classic-099",
-"tier": "classic",
 "grid": [
 "EXEMPLIGRATIA",
 "U#M#A###O#H#U",
@@ -5245,7 +5137,6 @@
 },
 {
 "id": "en-classic-063",
-"tier": "classic",
 "grid": [
 "BAFFLES#E#R##NORMAN",
 "U#O#A#TALLEST#B#A#E",

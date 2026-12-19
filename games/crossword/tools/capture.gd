@@ -118,6 +118,11 @@ func _all() -> void:
 			b.go_entry(b.puzzle.entries.find(e))
 			for ch in e.answer:
 				main.press_key(ch)
+	for i in b.puzzle.white_cells():
+		if b.letters[i] == "":
+			b.cursor = i
+			b.dir = Puzzle.DOWN
+			main.press_key(b.puzzle.solution[i])
 	await _wait(0.45)
 	await _shot("5-wave")
 	await _wait(1.0)

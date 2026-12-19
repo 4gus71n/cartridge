@@ -28,10 +28,10 @@ func _gives_away(clue: String, answer: String) -> bool:
 
 func _initialize() -> void:
 	var ids := {}
-	for lang in ["en", "es"]:
+	for lang in ["es"]:
 		var raw = JSON.parse_string(FileAccess.get_file_as_string("res://data/puzzles_%s.json" % lang))
 		check(raw is Array, "%s pack parses" % lang)
-		var pack: Array = Pack.load_pack(lang).filter(func(p): return p.tier != "classic")
+		var pack: Array = Pack.load_pack(lang)
 		check(pack.size() >= 40, "%s has >= 40 puzzles (%d)" % [lang, pack.size()])
 		var fives := 0
 		var sevens := 0
@@ -115,11 +115,6 @@ func _initialize() -> void:
 				repeats.append("%s x%d" % [a, answer_uses[a]])
 		repeats.sort()
 		check(repeats.is_empty(), "%s has no over-used answers (%s)" % [lang, ", ".join(repeats)])
-		var shipped := 0
-		for t in Pack.TIERS:
-			if Pack.tier_indices(pack, t).size() > 0:
-				shipped += 1
-		check(shipped > 0, "%s ships at least one tier" % lang)
 		var distinct := answer_uses.size()
 		print("%s: %d puzzles (%d 5x5, %d 7x7), %d entries, %d distinct answers%s"
 			% [lang, pack.size(), fives, sevens, total, distinct,
@@ -133,23 +128,6 @@ func _initialize() -> void:
 			has_n = has_n or s == "Ñ"
 			check(not "ÁÉÍÓÚÜ".contains(s) or s == "", "no accented letters in ES grids")
 	check(has_n, "some ES puzzle uses Ñ")
-	# daily pick covers each shipped tier (see flow_check.gd for the full
-	# tier/weekday/cycling coverage); this is just a smoke check here.
-	for lang in ["en", "es"]:
-		var pack := Pack.load_pack(lang)
-		for t in Pack.TIERS:
-			var idx := Pack.tier_indices(pack, t)
-			if idx.is_empty() or t == "classic":
-				continue
-			var seen := {}
-			var day := 20000
-			var guard := 0
-			while seen.size() < idx.size() and guard < 20000:
-				if Pack.daily_tier(day) == t:
-					seen[Pack.daily_index(pack, day)] = true
-				day += 1
-				guard += 1
-			check(seen.size() == idx.size(), "%s %s daily pick cycles through every puzzle" % [lang, t])
 	check(Pack.format_time(75.4) == "1:15", "format_time")
 	print("data_check: %d passed, %d failed" % [_pass, _fail])
 	quit(1 if _fail > 0 else 0)
@@ -160,7 +138,7 @@ func _initialize() -> void:
 ## answer length, which catches both a wrong grid letter count and a shifted clue.
 func _check_classic() -> void:
 	var raw: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/classic_en.json"))
-	var pack: Array = Pack.load_pack("en").filter(func(p): return p.tier == "classic")
+	var pack: Array = Pack.load_pack("en")
 	check(pack.size() == raw.size() and pack.size() >= 100, "classic pack loads (%d)" % pack.size())
 	var ids := {}
 	var re := RegEx.create_from_string("\\(([\\d,-]+)\\)$")

@@ -53,7 +53,7 @@ Android app on the emulator (feed poster renders, game boots, real play works):
 | `colossal-cave` | Colossal Cave | HTML/JS + wasm | Open Adventure 1.22 (BSD-2), touch shell |
 | `right-of-way` | Right of Way | Godot | 58 code-drawn Vienna-convention signs |
 | `sudoku` | Sudoku | Godot | 900 graded unique puzzles, daily |
-| `crossword` | Mini Crossword | Godot | 43 EN + 42 ES original minis |
+| `crossword` | Classic Crossword (ES: Minicrucigrama) | Godot | 109 EN classics (9×9 to 19×29) + 42 ES minis |
 | `delve` | Delve | Godot | roguelike, 12 floors, 17 monsters |
 | `pinpoint` | Pinpoint | Godot | 194 CC0/PD/CC-BY Wikimedia photos, 24 MB package |
 | `babel-ear` | Babel Ear | Godot | 23 languages, 225 LibriVox PD clips |
@@ -62,13 +62,11 @@ Android app on the emulator (feed poster renders, game boots, real play works):
 Each game's README lists features, tests and open review points. Common gaps:
 no sound effects (except Babel Ear audio), no tablet screenshots.
 
-**Crossword v2 (2026-10-23):** English now ships a two-tier rebuild (40
-Mini 5×5 + 7 Midi 7×7 = 47 puzzles, no repeated answers, daily-by-weekday,
-resumable per-tier progress); Spanish still ships the old v1 single-tier
-pack (42 puzzles) — its v2 rebuild stalls short of the old pack (25/30 Mini,
-0/14 Midi) and was NOT shipped. See `games/crossword/tools/wip/README.md`
-for exactly why and what unblocks it (more crossing-friendly vocab, not more
-raw word count).
+**Crossword v4 (2026-12-19):** renamed Classic Crossword. English ships only
+the 109 hand-made classics (`data/classic_en.json`); the Mini/Midi packs and
+tier code are gone. Spanish still ships its 42 minis. Touch scrolling of the
+list is custom (`_touch_scroll` in `main.gd`): Godot's own runs at double speed
+on the web, and Buttons need `MOUSE_FILTER_PASS` to let a drag through.
 
 Pipeline notes:
 - **The feed comes from Pages `catalog.json`** (written and pushed by `backend/app/catalog.py`; the

@@ -12,6 +12,8 @@ const TEXT := Color("e8ebf5")
 const MUTED := Color("8d94ab")
 const GOOD := Color("5fd38d")
 const SAVE_DELAY := 1.2
+## How far a flick carries the list: release speed (px/s) times this.
+const FLING_SECONDS := 0.32
 
 var pack: Array[Puzzle] = []
 var lang := ""
@@ -60,15 +62,6 @@ func _load_pack() -> void:
 
 func daily_index() -> int:
 	return Pack.daily_index(pack, Pack.today())
-
-
-## Puzzles of `tier` that have been solved.
-func tier_solved(tier: String) -> int:
-	var n := 0
-	for i in Pack.tier_indices(pack, tier):
-		if _settings().is_solved(pack[i].id):
-			n += 1
-	return n
 
 
 # --- shared widgets --------------------------------------------------------
@@ -255,39 +248,68 @@ func show_list() -> void:
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	# Finger jitter during a tap must not count as a scroll.
+	scroll.scroll_deadzone = 16
 	v.add_child(scroll)
-	# One section per tier, so the jump from a 5x5 to a 7x7 is explicit and each
-	# tier carries its own progress count.
-	var col := VBoxContainer.new()
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_theme_constant_override("separation", 10)
-	scroll.add_child(col)
+	_touch_scroll(scroll)
+	var g := GridContainer.new()
+	g.columns = 4
+	g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	g.add_theme_constant_override("h_separation", 14)
+	g.add_theme_constant_override("v_separation", 14)
+	scroll.add_child(g)
 	var d := daily_index()
-	for tier in Pack.TIERS:
-		var idx := Pack.tier_indices(pack, tier)
-		if idx.is_empty():
-			continue
-		var head := HBoxContainer.new()
-		var name := _label(tr("TIER_" + tier.to_upper()), 26, TEXT, HORIZONTAL_ALIGNMENT_LEFT)
-		name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		head.add_child(name)
-		head.add_child(_label(tr("SOLVED_COUNT") % [tier_solved(tier), idx.size()],
-			20, MUTED, HORIZONTAL_ALIGNMENT_RIGHT))
-		col.add_child(head)
-		var g := GridContainer.new()
-		g.columns = 4
-		g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		g.add_theme_constant_override("h_separation", 14)
-		g.add_theme_constant_override("v_separation", 14)
-		col.add_child(g)
-		for n in idx.size():
-			g.add_child(_tile(idx[n], idx[n] == d, n + 1))
+	for i in pack.size():
+		g.add_child(_tile(i, i == d))
 
 
-func _tile(i: int, daily: bool, shown := 0) -> Button:
+## Touch scrolling that tracks the finger. On the web every touch move reaches
+## ScrollContainer twice (browser touch + emulated mouse), so its own drag runs
+## at double speed and its fling crosses the whole list. Positions are absolute
+## here, so duplicates are harmless, and writing scroll_vertical (deferred, after
+## the built-in handler) cancels the built-in drag and inertia.
+func _touch_scroll(scroll: ScrollContainer) -> void:
+	if not DisplayServer.is_touchscreen_available():
+		return
+	var st := {"y0": 0.0, "s0": 0, "y": 0.0, "t": 0, "v": 0.0, "moved": false, "tween": null}
+	scroll.gui_input.connect(func(ev: InputEvent) -> void:
+		var now := Time.get_ticks_msec()
+		if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
+			if ev.pressed:
+				if st.tween:
+					st.tween.kill()
+				st.merge({"y0": ev.position.y, "s0": scroll.scroll_vertical, "y": ev.position.y,
+						"t": now, "v": 0.0, "moved": false, "tween": null}, true)
+			elif st.moved:
+				st.moved = false
+				var glide: float = st.v * FLING_SECONDS if now - st.t < 100 else 0.0
+				_glide.call_deferred(scroll, st.s0 + st.y0 - st.y, glide, st)
+		elif ev is InputEventMouseMotion and ev.button_mask & MOUSE_BUTTON_MASK_LEFT:
+			if absf(ev.position.y - st.y0) > scroll.scroll_deadzone:
+				st.moved = true
+			if ev.position.y != st.y and now > st.t:
+				st.v = lerpf(st.v, (st.y - ev.position.y) * 1000.0 / (now - st.t), 0.5)
+				st.y = ev.position.y
+				st.t = now
+			if st.moved:
+				scroll.set_deferred("scroll_vertical", int(st.s0 + st.y0 - st.y)))
+
+
+func _glide(scroll: ScrollContainer, from: float, distance: float, st: Dictionary) -> void:
+	scroll.scroll_vertical = int(from)
+	if absf(distance) > 20.0:
+		st.tween = scroll.create_tween()
+		st.tween.tween_property(scroll, "scroll_vertical", int(from + distance), 0.9) \
+				.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+
+
+func _tile(i: int, daily: bool) -> Button:
 	var p := pack[i]
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(0, 150)
+	# PASS lets a drag that starts on a tile reach the ScrollContainer; STOP (the
+	# Button default) only allowed scrolling from the gaps between tiles.
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var solved: bool = _settings().is_solved(p.id)
 	var started: bool = _settings().progress.has(p.id)
@@ -301,7 +323,7 @@ func _tile(i: int, daily: bool, shown := 0) -> Button:
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_theme_constant_override("separation", 2)
 	b.add_child(v)
-	var num := _label(str(shown if shown > 0 else i + 1), 40, ACCENT if daily else TEXT)
+	var num := _label(str(i + 1), 40, ACCENT if daily else TEXT)
 	num.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(num)
 	var info := tr("SIZE") % [p.width, p.height]
