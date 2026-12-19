@@ -11,7 +11,7 @@ Cold-start file for any agent session. Read this first, then `roadmap.md`
   bridge is synchronous through `prompt()` (`GameHost.ios.kt`). Run: open `iosApp/iosApp.xcodeproj`, or
   `xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -destination 'platform=iOS Simulator,name=…' build`.
   Simulator taps: `idb ui tap/swipe` (Compose has no accessibility tree there). Debug builds also try the
-  backend on 127.0.0.1:8123. Store release: `tools/ios_release.sh [upload]`, listing in `docs/store/app-store.md`.
+  backend on 127.0.0.1:8123. Store release: `tools/release.sh android|ios|all` (bumps build number, uploads, commits; never submits for review), listing in `docs/store/app-store.md`.
 - `backend/` — FastAPI + SQLite (`backend/cartridge.db`, git-ignored). **Public run: `tools/run_server.sh`**
   (API on :8123 plus a free Cloudflare quick tunnel; it writes the tunnel URL to Pages `config.json`,
   which the app reads on start).
