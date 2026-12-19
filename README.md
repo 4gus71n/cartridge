@@ -12,7 +12,7 @@ hosted on GitHub Pages).
 Quick run (Android emulator):
 
 ```bash
-cd backend && .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8123   # API
+cd backend && .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8123   # API
 ./gradlew :composeApp:installDebug                                        # app
 tools/open_game.sh Minefield                                               # open a game
 ```

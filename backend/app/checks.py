@@ -18,6 +18,7 @@ import hashlib
 import ipaddress
 import json
 import logging
+import os
 import re
 import shutil
 import socket
@@ -50,6 +51,9 @@ MOBILE_UA = (
     "(KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36 CartridgeChecks/1.0"
 )
 POLL_INTERVAL_S = 5
+# Submitted games are untrusted code and Playwright turns Chromium's sandbox off by default.
+# Chromium refuses to sandbox as root, which only happens in Docker (the container isolates it).
+CHROMIUM_SANDBOX = os.geteuid() != 0
 
 SCANNED_SUFFIXES = {".html", ".htm", ".js", ".mjs", ".css"}
 URL_HOST_RE = re.compile(r"https?://([A-Za-z0-9.-]+\.[A-Za-z]{2,})")
@@ -327,6 +331,7 @@ def boot_check(site: Path, screenshot: Path) -> list[dict]:
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(
+                chromium_sandbox=CHROMIUM_SANDBOX,
                 args=["--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"]
             )
             try:
@@ -415,7 +420,7 @@ def snapshot(play_url: str, zip_path: Path) -> tuple[str, int, str]:
     files: dict[str, bytes] = {}
     outside = 0
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(chromium_sandbox=CHROMIUM_SANDBOX)
         try:
             context = browser.new_context(
                 viewport=VIEWPORT, is_mobile=True, has_touch=True,

@@ -15,8 +15,9 @@ Cold-start file for any agent session. Read this first, then `roadmap.md`
 - `backend/` — FastAPI + SQLite (`backend/cartridge.db`, git-ignored). **Public run: `tools/run_server.sh`**
   (API on :8123 plus a free Cloudflare quick tunnel; it writes the tunnel URL to Pages `config.json`,
   which the app reads on start).
-  Run: `cd backend && .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8123`
-  (the app tries 127.0.0.1 / LAN IP / `agustins-macbook-pro.local` / 10.0.2.2 on :8123).
+  Run: `cd backend && .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8123`
+  (loopback only, so the Wi-Fi can't reach it: emulators work as is, a USB phone needs
+  `adb reverse tcp:8123 tcp:8123`, otherwise the app uses the tunnel).
 - `games/<slug>/` — our own games (Godot 4.7.2, web no-threads export).
   `games/AGENTS.md` = build rules + verification loop for each game.
 - `tools/publish_game.py <slug> [--push]` — test gate → web export (Godot, or

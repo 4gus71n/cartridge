@@ -24,7 +24,7 @@ trap cleanup EXIT INT TERM
 if lsof -iTCP:$PORT -sTCP:LISTEN -P >/dev/null 2>&1; then
   echo "API already listening on :$PORT (reusing it)"
 else
-  (cd "$ROOT/backend" && exec .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port $PORT) >"$LOGS/api.log" 2>&1 &
+  (cd "$ROOT/backend" && exec .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port $PORT) >"$LOGS/api.log" 2>&1 &
   pids+=($!)
   for _ in $(seq 1 30); do curl -sf "localhost:$PORT/health" >/dev/null && break; sleep 1; done
   echo "API up on :$PORT (log $LOGS/api.log)"

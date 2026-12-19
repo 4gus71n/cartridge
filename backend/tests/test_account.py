@@ -49,3 +49,23 @@ def test_delete_creator_keeps_published_games(client, creator_headers):
         assert (game.status, game.creator_id) == ("verified", None)
     finally:
         db.close()
+
+
+def test_login_limits_failures_per_ip_and_email(client, auth_headers):
+    def login(password, ip, email="player@test.local"):
+        return client.post(
+            "/auth/login",
+            json={"email": email, "password": password},
+            headers={"CF-Connecting-IP": ip},
+        ).status_code
+
+    for _ in range(9):
+        assert login("wrong", "1.1.1.1") == 401
+    assert login("secret123", "1.1.1.1") == 200  # a success neither counts nor resets
+    assert login("wrong", "1.1.1.1") == 401
+    assert login("secret123", "1.1.1.1") == 429
+    assert login("secret123", "2.2.2.2") == 200  # other people are unaffected
+
+    for i in range(40):  # 50 failures for one email, spread over many IPs
+        assert login("wrong", f"3.3.3.{i}") == 401
+    assert login("secret123", "4.4.4.4") == 429

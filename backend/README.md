@@ -7,7 +7,7 @@ the social routes and `/reports`. Admins use `/admin`, creators use `/portal`.
 cd backend
 python -m venv .venv && .venv/bin/pip install -r requirements.txt playwright
 .venv/bin/playwright install chromium          # for the boot check
-.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
 .venv/bin/python -m pytest -q                  # hermetic, no internet needed
 ```
 

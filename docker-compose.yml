@@ -24,7 +24,7 @@ services:
       - ./backend/app/static/packages:/srv/backend/app/static/packages
       - ${CARTRIDGE_HOSTING_DIR:-../cartridge-games}:/hosting
     ports:
-      - "8123:8123"
+      - "127.0.0.1:8123:8123"
   backup:
     build: ./backend
     restart: unless-stopped

@@ -1,4 +1,7 @@
-from fastapi import APIRouter, Depends, HTTPException
+import threading
+import time
+
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 
 from ..config import ADMIN_EMAILS
@@ -19,6 +22,14 @@ from ..schemas import AuthOut, DeleteAccountIn, LoginIn, SignupIn, UserOut
 from ..security import create_token, get_current_user, hash_password, verify_password
 
 router = APIRouter(tags=["auth"])
+
+# Failed logins allowed per window. The per-email cap stops guessing from many IPs.
+# ponytail: in memory, so a restart resets it; move to the DB if the API gets >1 process.
+LOGIN_WINDOW_S = 15 * 60
+MAX_FAILS_PER_IP = 10
+MAX_FAILS_PER_EMAIL = 50
+_login_lock = threading.Lock()
+_login_fails: dict[tuple[str, str], list[float]] = {}
 
 
 def _user_out(user: User) -> UserOut:
@@ -42,11 +53,33 @@ def signup(payload: SignupIn, db: Session = Depends(get_db)):
 
 
 @router.post("/auth/login", response_model=AuthOut)
-def login(payload: LoginIn, db: Session = Depends(get_db)):
+def login(payload: LoginIn, request: Request, db: Session = Depends(get_db)):
     email = payload.email.strip().lower()
+    # Through the tunnel every client is 127.0.0.1; Cloudflare sets the real IP here.
+    ip = request.headers.get("cf-connecting-ip") or (request.client.host if request.client else "")
+    limits = {("ip", ip): MAX_FAILS_PER_IP, ("email", email): MAX_FAILS_PER_EMAIL}
+    now = time.monotonic()
+    with _login_lock:
+        for key, times in list(_login_fails.items()):
+            _login_fails[key] = [t for t in times if now - t < LOGIN_WINDOW_S]
+            if not _login_fails[key]:
+                del _login_fails[key]
+        if any(len(_login_fails.get(key, [])) >= cap for key, cap in limits.items()):
+            raise HTTPException(
+                status_code=429,
+                detail="Too many failed logins. Try again in 15 minutes.",
+                headers={"Retry-After": str(LOGIN_WINDOW_S)},
+            )
+        # Counted before the slow hash so parallel guesses can't slip past the limit.
+        for key in limits:
+            _login_fails.setdefault(key, []).append(now)
     user = db.query(User).filter(User.email == email).first()
     if user is None or not verify_password(payload.password, user.password_hash):
         raise HTTPException(status_code=401, detail="Invalid email or password")
+    with _login_lock:  # not a failure: take back only this attempt
+        for key in limits:
+            if now in _login_fails.get(key, []):
+                _login_fails[key].remove(now)
     return AuthOut(token=create_token(user.id), user=_user_out(user))
 
 
