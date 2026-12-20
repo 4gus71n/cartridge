@@ -19,7 +19,9 @@ LOGS="${TMPDIR:-/tmp}/cartridge-server"; mkdir -p "$LOGS"
 PORT=8123
 pids=()
 cleanup() { for p in "${pids[@]}"; do kill "$p" 2>/dev/null; done; }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+trap 'exit 1' INT TERM
+restart() { echo "$(date) $1, trying again"; cleanup; sleep "$2"; exec "$ROOT/tools/run_server.sh"; }
 
 if lsof -iTCP:$PORT -sTCP:LISTEN -P >/dev/null 2>&1; then
   echo "API already listening on :$PORT (reusing it)"
@@ -39,7 +41,7 @@ for _ in $(seq 1 60); do
   URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$LOGS/tunnel.log" | head -1)
   [ -n "$URL" ] && break; sleep 1
 done
-[ -z "$URL" ] && { echo "tunnel failed, see $LOGS/tunnel.log"; exit 1; }
+[ -z "$URL" ] && restart "tunnel failed" 120
 # A new hostname needs 2-10 min to get its DNS record. Ask the authoritative server: resolvers
 # (macOS, 1.1.1.1) cache the early "no such host".
 echo "waiting for $URL to get its DNS record (up to 15 min)"
@@ -50,7 +52,7 @@ for _ in $(seq 1 180); do
   sleep 5
 done
 # Never publish a dead URL.
-[ -z "$ok" ] && { echo "$URL is not reachable, config.json not touched; run this again"; exit 1; }
+[ -z "$ok" ] && restart "$URL is not reachable, config.json not touched" 60
 echo "public API: $URL"
 
 python3 - "$HOSTING/config.json" "$URL" <<'EOF'
@@ -70,5 +72,5 @@ while sleep 60; do
   IP=$(dig +short @kevin.ns.cloudflare.com "$HOST" A | grep -E '^[0-9.]+$' | head -1)
   if [ -n "$IP" ] && curl -sf -m 10 --resolve "$HOST:443:$IP" "$URL/health" >/dev/null; then fails=0
   elif curl -sf -m 10 -o /dev/null https://www.cloudflare.com/cdn-cgi/trace; then fails=$((fails + 1)); fi
-  [ "$fails" -ge 5 ] && { echo "$(date) tunnel dead, restarting"; cleanup; sleep 3; exec "$ROOT/tools/run_server.sh"; }
+  [ "$fails" -ge 5 ] && restart "tunnel dead" 3
 done
