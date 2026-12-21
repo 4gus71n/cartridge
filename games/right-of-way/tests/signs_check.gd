@@ -1,6 +1,6 @@
 extends SceneTree
-## Sign data integrity: every sign has a draw routine, a valid category, a
-## distractor pool of real signs, and non-empty EN + ES name / action /
+## Sign data integrity: every sign has an image, a known kind and action, a
+## valid category, a distractor pool of real actions, and non-empty EN + ES name / action /
 ## explanation. Actions must be unique per language (a question can never
 ## show two identical buttons). Every tr("KEY") used by the UI must exist.
 
@@ -43,60 +43,65 @@ func _load_csv() -> Dictionary:
 
 
 func _catalog() -> void:
-	var ids := SignCatalog.ids()
-	check(ids.size() >= 40, "at least 40 signs (%d)" % ids.size())
+	check(SignCatalog.count() == 227, "all 227 signs (%d)" % SignCatalog.count())
 	var seen := {}
+	var actions := {}
 	for s in SignCatalog.SIGNS:
 		var id: String = s.id
 		check(not seen.has(id), "unique id " + id)
 		seen[id] = true
-		check(SignCatalog.CATEGORIES.has(s.cat), "%s has a valid category" % id)
-		check(SignPainter.has_routine(id), "%s has a draw routine" % id)
-		check(SignCatalog.get_sign(id).id == id, "lookup " + id)
-		var pool: Array = s.pool
-		check(pool.size() >= 3, "%s pool has >= 3 distractors" % id)
-		var pool_seen := {}
+		check(SignCatalog.KINDS.has(s.kind), "%s has a known kind" % id)
+		var action := SignCatalog.action_of(id)
+		actions[action] = true
+		check(SignCatalog.CATEGORIES.has(SignCatalog.category_of(id)), "%s has a valid category" % id)
+		check(load(SignCatalog.texture_path(id)) is Texture2D, "%s has an image" % id)
+	for f in ResourceLoader.list_directory("res://signs"):
+		check(seen.has(f.get_basename()), "orphan image " + f)
+	for a in SignCatalog.ACTIONS:
+		check(actions.has(a), "action %s is used" % a)
+		var pool: Array = SignCatalog.ACTIONS[a].pool
+		check(pool.size() >= 3, "%s pool has >= 3 distractors" % a)
+		var pool_seen := {a: true}
 		for p in pool:
-			check(SignCatalog.has_sign(p), "%s pool entry %s exists" % [id, p])
-			check(p != id, "%s pool excludes itself" % id)
-			check(not pool_seen.has(p), "%s pool entry %s not duplicated" % [id, p])
+			check(SignCatalog.ACTIONS.has(p), "%s pool entry %s exists" % [a, p])
+			check(not pool_seen.has(p), "%s pool entry %s is itself or duplicated" % [a, p])
 			pool_seen[p] = true
 	for cat in SignCatalog.CATEGORIES:
 		check(SignCatalog.by_category(cat).size() >= 4, "category %s has >= 4 signs" % cat)
 	check(not SignCatalog.has_sign("nope"), "unknown id is rejected")
-	check(SignCatalog.index_of("stop") == 0, "index_of")
-	# The brief's must-have families are present.
-	for must in ["stop", "give_way", "priority_road", "no_entry", "speed_30", "no_parking", "no_stopping",
-			"no_overtaking", "roundabout", "one_way", "ped_crossing", "children", "roadworks", "slippery",
-			"curve_left", "crossroads", "traffic_lights", "level_crossing", "cattle", "falling_rocks", "end_restrictions"]:
-		check(SignCatalog.has_sign(must), "has " + must)
 
 
 func _texts(rows: Dictionary) -> void:
 	var used := {}
 	for lang in ["en", "es"]:
-		var actions := {}
 		for id in SignCatalog.ids():
-			for key in [SignCatalog.name_key(id), SignCatalog.action_key(id), SignCatalog.explain_key(id)]:
+			var keys := [SignCatalog.name_key(id), SignCatalog.explain_key(id)]
+			if SignCatalog.country_key(id) != "":
+				keys.append(SignCatalog.country_key(id))
+			for key in keys:
 				used[key] = true
 				check(rows.has(key), "missing key " + key)
 				if rows.has(key):
 					var t: String = rows[key][lang]
 					check(t.strip_edges() != "", "%s has %s text" % [key, lang])
 					check(t.length() <= 140, "%s %s text short enough (%d)" % [key, lang, t.length()])
-			var a: String = rows.get(SignCatalog.action_key(id), {}).get(lang, "")
-			check(a.length() <= 44, "%s %s action fits a button (%d chars)" % [id, lang, a.length()])
-			check(not actions.has(a), "%s action '%s' unique (clashes with %s)" % [lang, a, actions.get(a, "")])
-			actions[a] = id
+		var texts := {}
+		for a in SignCatalog.ACTIONS:
+			var key := SignCatalog.action_key(a)
+			used[key] = true
+			var t: String = rows.get(key, {}).get(lang, "")
+			check(t != "", "%s has %s text" % [key, lang])
+			check(t.length() <= 44, "%s %s action fits a button (%d chars)" % [a, lang, t.length()])
+			check(not texts.has(t), "%s action '%s' unique (clashes with %s)" % [lang, t, texts.get(t, "")])
+			texts[t] = a
 	# No orphan sign texts left behind.
 	for key in rows:
-		if key.length() > 2 and key[1] == "_" and key[0] in ["S", "A", "E"]:
+		if key.length() > 2 and key[1] == "_" and key[0] in ["S", "A", "E", "C"]:
 			check(used.has(key), "orphan sign text " + key)
 	# Translations actually load.
-	TranslationServer.set_locale("es")
-	check(TranslationServer.translate("A_STOP") == rows["A_STOP"]["es"], "es translation loads")
-	TranslationServer.set_locale("en")
-	check(TranslationServer.translate("A_STOP") == rows["A_STOP"]["en"], "en translation loads")
+	for lang in ["es", "en"]:
+		TranslationServer.set_locale(lang)
+		check(TranslationServer.translate("A_STOP") == rows["A_STOP"][lang], lang + " translation loads")
 
 
 func _ui_keys(rows: Dictionary) -> void:

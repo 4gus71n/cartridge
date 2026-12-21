@@ -1,8 +1,8 @@
 class_name SignQuiz
 extends RefCounted
-## Question generator: picks a sign (never one of the last NO_REPEAT), then
+## Question generator: picks a sign (its action never one of the last NO_REPEAT), then
 ## builds 3-4 distinct choices — the sign's own action exactly once plus
-## distractors from its pool (topped up from the same category if needed).
+## distractors from that action's pool.
 ## Missed signs come back sooner so the run doubles as practice.
 
 const NO_REPEAT := 10
@@ -23,7 +23,7 @@ func _init(seed_value: int = -1) -> void:
 
 func next_question(n_choices: int) -> Dictionary:
 	var id := _pick_sign()
-	history.append(id)
+	history.append(SignCatalog.action_of(id))
 	while history.size() > NO_REPEAT:
 		history.pop_front()
 	asked += 1
@@ -38,7 +38,7 @@ func mark_missed(id: String) -> void:
 func _pick_sign() -> String:
 	var candidates: Array[String] = []
 	for id in SignCatalog.ids():
-		if not history.has(id):
+		if not history.has(SignCatalog.action_of(id)):
 			candidates.append(id)
 	if not missed.is_empty() and rng.randf() < MISSED_CHANCE:
 		for id in missed:
@@ -48,30 +48,15 @@ func _pick_sign() -> String:
 	return candidates[rng.randi_range(0, candidates.size() - 1)]
 
 
-## Returns {id, choices: Array[String] of action keys (= sign ids), answer: index}.
+## Returns {id, choices: Array[String] of actions, answer: index}.
 static func build_question(id: String, n_choices: int, r: RandomNumberGenerator) -> Dictionary:
-	var sign := SignCatalog.get_sign(id)
-	var choices: Array[String] = [id]
-	var pool: Array = sign.pool.duplicate()
+	var action := SignCatalog.action_of(id)
+	var pool: Array = SignCatalog.ACTIONS[action].pool.duplicate()
 	_shuffle(pool, r)
-	for a in pool:
-		if choices.size() >= n_choices:
-			break
-		if not choices.has(a) and SignCatalog.has_sign(a):
-			choices.append(a)
-	if choices.size() < n_choices:
-		var extra: Array = SignCatalog.by_category(sign.cat)
-		_shuffle(extra, r)
-		var rest: Array = SignCatalog.ids()
-		_shuffle(rest, r)
-		extra.append_array(rest)
-		for a in extra:
-			if choices.size() >= n_choices:
-				break
-			if not choices.has(a):
-				choices.append(a)
+	var choices: Array[String] = [action]
+	choices.append_array(pool.slice(0, n_choices - 1))
 	_shuffle(choices, r)
-	return {"id": id, "choices": choices, "answer": choices.find(id)}
+	return {"id": id, "choices": choices, "answer": choices.find(action)}
 
 
 static func _shuffle(arr: Array, r: RandomNumberGenerator) -> void:

@@ -104,7 +104,8 @@ func show_menu() -> void:
 	hero.speed = 0.22
 	box.add_child(hero)
 	_road = hero
-	var hero_ids := ["stop", "give_way", "roundabout", "children", "no_entry", "priority_road", "level_crossing", "speed_60"]
+	var hero_ids := ["spain_stop", "south_africa_give_way_yield", "japan_no_entry", "australia_children",
+			"germany_priority_over_oncoming_traffic", "iceland_roundabout_ahead", "mexico_stop_alto", "united_states_railway_crossing_single_track"]
 	hero.sign_view.sign_id = hero_ids[0]
 	_hero_i = 0
 	_hero_timer = Timer.new()
@@ -314,11 +315,11 @@ func _show_feedback() -> void:
 	_feedback.add_child(box)
 	var id: String = question.id
 	box.add_child(_label(tr("TIMEOUT") if last_timeout else tr("WRONG"), 34, BAD))
-	var name_l := _label(tr(SignCatalog.name_key(id)), 34, GOLD)
+	var name_l := _label(SignCatalog.full_name(id), 34, GOLD)
 	name_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(name_l)
 	box.add_child(_label(tr("CORRECT_ACTION"), 22, MUTED))
-	var act := _label(tr(SignCatalog.action_key(id)), 28, GOOD)
+	var act := _label(tr(SignCatalog.action_key(SignCatalog.action_of(id))), 28, GOOD)
 	act.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(act)
 	var ex := _label(tr(SignCatalog.explain_key(id)), 25, TEXT)
@@ -545,6 +546,7 @@ func show_learn(marked: Array = []) -> void:
 		groups.append(["REVIEW_CAP", marked, BAD])
 	for cat in SignCatalog.CATEGORIES:
 		groups.append(["CAT_" + cat.to_upper(), SignCatalog.by_category(cat), CAT_COLORS[cat]])
+	var tiles: Array[SignTile] = []
 	for g in groups:
 		var cap := _label(tr(g[0]), 28, g[2])
 		cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -562,7 +564,17 @@ func show_learn(marked: Array = []) -> void:
 			t.marked = marked.has(ids[i])
 			t.tapped.connect(func(_id: String) -> void: open_detail(ids, i))
 			grid.add_child(t)
+			tiles.append(t)
 		list.add_child(_spacer(8))
+	# Load the images ~10 ms per frame so the guide opens at once.
+	var t0 := Time.get_ticks_msec()
+	for t in tiles:
+		if Time.get_ticks_msec() - t0 >= 10:
+			await get_tree().process_frame
+			t0 = Time.get_ticks_msec()
+		if not is_instance_valid(t) or t.is_queued_for_deletion():
+			return
+		t.show_sign()
 
 
 ## Full-screen card for ids[index] with prev/next + swipe.
@@ -572,18 +584,17 @@ func open_detail(ids: Array, index: int) -> void:
 	var box := _overlay_panel()
 	_overlay.gui_input.connect(_detail_swipe)
 	var id: String = ids[detail_index]
-	var sign := SignCatalog.get_sign(id)
-	var cat := _label(tr("CAT_" + String(sign.cat).to_upper()), 24, CAT_COLORS[sign.cat])
-	box.add_child(cat)
+	var cat := SignCatalog.category_of(id)
+	box.add_child(_label(tr("CAT_" + cat.to_upper()), 24, CAT_COLORS[cat]))
 	var sv := SignView.new()
 	sv.custom_minimum_size = Vector2(0, 300)
 	sv.sign_id = id
 	box.add_child(sv)
-	var name_l := _label(tr(SignCatalog.name_key(id)), 38, TEXT)
+	var name_l := _label(SignCatalog.full_name(id), 38, TEXT)
 	name_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(name_l)
 	box.add_child(_label(tr("WHAT_TO_DO"), 22, MUTED))
-	var act := _label(tr(SignCatalog.action_key(id)), 29, GOOD)
+	var act := _label(tr(SignCatalog.action_key(SignCatalog.action_of(id))), 29, GOOD)
 	act.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(act)
 	var ex := _label(tr(SignCatalog.explain_key(id)), 25, TEXT)

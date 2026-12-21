@@ -43,288 +43,361 @@ CAT_PROHIBITION,Prohibition,Prohibición
 CAT_MANDATORY,Mandatory,Obligación
 CAT_WARNING,Warning,Peligro
 CAT_INFO,Information,Información
-S_STOP,Stop,Pare (STOP)
 A_STOP,"Stop fully, then go when clear",Detenerse por completo y luego seguir
-E_STOP,Come to a complete stop at the line and give way to all traffic before moving on — even if the road looks empty.,"Hay que detenerse por completo en la línea y ceder el paso a todo el tránsito antes de seguir, aunque la vía parezca vacía."
-S_GIVE_WAY,Give way,Ceda el paso
 A_GIVE_WAY,Give way to traffic on the main road,Ceder el paso a la vía principal
-E_GIVE_WAY,Slow down and stop if needed: vehicles on the road you are joining go first.,Reducir la velocidad y detenerse si hace falta: tienen preferencia los vehículos de la vía a la que se ingresa.
-S_PRIORITY_ROAD,Priority road,Vía con prioridad
-A_PRIORITY_ROAD,Go on: you have priority at junctions,Seguir: hay prioridad en los cruces
-E_PRIORITY_ROAD,You are on a priority road: traffic from side roads must give way to you until the end-of-priority sign.,Se circula por una vía con prioridad: el tránsito de las calles laterales debe ceder el paso hasta la señal de fin.
-S_END_PRIORITY,End of priority road,Fin de vía con prioridad
-A_END_PRIORITY,Priority ends: normal rules apply,Termina la prioridad: reglas generales
-E_END_PRIORITY,From here on you no longer have priority; apply the normal right-of-way rules at junctions.,A partir de aquí ya no se tiene prioridad; en los cruces se aplican las reglas generales de preferencia.
-S_YIELD_ONCOMING,Priority to oncoming traffic,Prioridad al sentido contrario
-A_YIELD_ONCOMING,Let oncoming traffic pass first,Dejar pasar primero al que viene de frente
-E_YIELD_ONCOMING,The road ahead is too narrow for two vehicles: wait and let traffic coming towards you pass first (red arrow = you).,El camino se estrecha y no caben dos vehículos: esperar y dejar pasar primero a quien viene de frente (flecha roja = tú).
-S_PRIORITY_OVER_ONCOMING,Priority over oncoming traffic,Prioridad sobre el sentido contrario
-A_PRIORITY_OVER_ONCOMING,Go first: oncoming traffic must wait,Pasar primero: el de frente debe esperar
-E_PRIORITY_OVER_ONCOMING,At the narrow section ahead you go first; drivers coming the other way must give way to you (white arrow = you).,En el tramo angosto se pasa primero; quienes vienen de frente deben ceder el paso (flecha blanca = tú).
-S_NO_ENTRY,No entry,Dirección prohibida
-A_NO_ENTRY,Do not enter this road,No entrar en esta vía
-E_NO_ENTRY,Entry is forbidden for all vehicles. It usually marks the wrong end of a one-way street.,Prohibido entrar con cualquier vehículo. Suele marcar la salida de una calle de sentido único (contramano).
-S_ROAD_CLOSED,Closed to all vehicles,Circulación prohibida
-A_ROAD_CLOSED,No vehicles in either direction,Prohibido circular en ambos sentidos
-E_ROAD_CLOSED,"An empty red ring: no vehicle may drive on this road, in either direction.","Un círculo rojo vacío: ningún vehículo puede circular por esta vía, en ningún sentido."
-S_SPEED_30,Speed limit 30,Velocidad máxima 30
-A_SPEED_30,Max speed 30 km/h,Velocidad máxima 30 km/h
-E_SPEED_30,Do not exceed 30 km/h until another sign changes the limit. Common near schools and in town centres.,No superar los 30 km/h hasta que otra señal cambie el límite. Habitual cerca de escuelas y en zonas céntricas.
-S_SPEED_60,Speed limit 60,Velocidad máxima 60
-A_SPEED_60,Max speed 60 km/h,Velocidad máxima 60 km/h
-E_SPEED_60,A red ring with a number is a maximum: do not exceed 60 km/h from this point.,Un círculo rojo con un número es un máximo: no superar los 60 km/h desde este punto.
-S_SPEED_90,Speed limit 90,Velocidad máxima 90
-A_SPEED_90,Max speed 90 km/h,Velocidad máxima 90 km/h
-E_SPEED_90,Do not exceed 90 km/h. Typical on rural roads and highways outside towns.,No superar los 90 km/h. Habitual en rutas y caminos fuera de las ciudades.
-S_END_SPEED_60,End of 60 limit,Fin de velocidad máxima 60
-A_END_SPEED_60,The 60 km/h limit ends here,Termina el límite de 60 km/h
-E_END_SPEED_60,Grey number with black stripes: the 60 km/h restriction ends and the general limit for the road applies again.,Número gris con rayas negras: termina la restricción de 60 km/h y vuelve a regir el límite general de la vía.
-S_MIN_SPEED_30,Minimum speed 30,Velocidad mínima 30
-A_MIN_SPEED_30,Drive at least 30 km/h,Circular a 30 km/h como mínimo
-E_MIN_SPEED_30,Blue round signs are orders: here you must drive no slower than 30 km/h unless traffic prevents it.,"Las señales redondas azules son obligaciones: aquí hay que circular a 30 km/h o más, salvo que el tránsito lo impida."
-S_NO_OVERTAKING,No overtaking,Prohibido adelantar
-A_NO_OVERTAKING,Do not overtake other vehicles,No adelantar a otros vehículos
-E_NO_OVERTAKING,Overtaking motor vehicles is forbidden until the end-of-restriction sign.,Prohibido adelantar a vehículos a motor hasta la señal de fin de prohibición.
-S_END_NO_OVERTAKING,End of no overtaking,Fin de prohibición de adelantar
-A_END_NO_OVERTAKING,You may overtake again,Ya se puede volver a adelantar
-E_END_NO_OVERTAKING,The overtaking ban ends; you may overtake again when it is safe to do so.,Termina la prohibición: se puede volver a adelantar cuando sea seguro.
-S_NO_LEFT_TURN,No left turn,Prohibido girar a la izquierda
-A_NO_LEFT_TURN,Do not turn left,No girar a la izquierda
-E_NO_LEFT_TURN,Turning left at the next junction is forbidden.,Prohibido girar a la izquierda en el próximo cruce.
-S_NO_RIGHT_TURN,No right turn,Prohibido girar a la derecha
-A_NO_RIGHT_TURN,Do not turn right,No girar a la derecha
-E_NO_RIGHT_TURN,Turning right at the next junction is forbidden.,Prohibido girar a la derecha en el próximo cruce.
-S_NO_U_TURN,No U-turn,Prohibido girar en U
-A_NO_U_TURN,Do not make a U-turn,No dar la vuelta en U
-E_NO_U_TURN,Turning around to drive back the way you came is forbidden here.,Prohibido dar la vuelta para circular en sentido contrario.
-S_NO_PARKING,No parking,Prohibido estacionar
-A_NO_PARKING,"You may stop, but not park","Se puede detener, no estacionar"
-E_NO_PARKING,"One red bar on blue: you may stop briefly to let people in or out, but you may not leave the vehicle parked.","Una barra roja sobre azul: se puede parar un momento para subir o bajar personas, pero no dejar el vehículo estacionado."
-S_NO_STOPPING,No stopping,Prohibido detenerse
-A_NO_STOPPING,Do not stop or park here,No detenerse ni estacionar
-E_NO_STOPPING,A red cross on blue: stopping for any reason (except in traffic) and parking are both forbidden.,Una cruz roja sobre azul: prohibido detenerse por cualquier motivo (salvo por el tránsito) y estacionar.
-S_NO_PEDESTRIANS,No pedestrians,Prohibido peatones
-A_NO_PEDESTRIANS,No pedestrians allowed,Prohibido el paso de peatones
-E_NO_PEDESTRIANS,People on foot are not allowed on this road.,Las personas a pie no pueden circular por esta vía.
-S_NO_BICYCLES,No cycling,Prohibido bicicletas
-A_NO_BICYCLES,No bicycles allowed,Prohibido circular en bicicleta
-E_NO_BICYCLES,Cyclists may not ride on this road.,Las bicicletas no pueden circular por esta vía.
-S_NO_TRUCKS,No goods vehicles,Prohibido camiones
-A_NO_TRUCKS,No trucks allowed,Prohibido el paso de camiones
-E_NO_TRUCKS,Trucks and goods vehicles may not enter; cars may.,Los camiones y vehículos de carga no pueden ingresar; los autos sí.
-S_NO_HORN,No horn,Prohibido tocar bocina
-A_NO_HORN,Do not use the horn,No tocar bocina
-E_NO_HORN,Using the horn is forbidden except to avoid an accident. Common near hospitals.,Prohibido tocar bocina salvo para evitar un accidente. Habitual cerca de hospitales.
-S_WEIGHT_LIMIT,Weight limit,Peso máximo
-A_WEIGHT_LIMIT,No vehicles over 3.5 tonnes,"Prohibido más de 3,5 toneladas"
-E_WEIGHT_LIMIT,Vehicles weighing more than 3.5 tonnes in total may not pass — often because of a weak bridge.,"No pueden pasar vehículos de más de 3,5 toneladas de peso total; suele indicar un puente débil."
-S_HEIGHT_LIMIT,Height limit,Altura máxima
-A_HEIGHT_LIMIT,No vehicles taller than 3.5 m,"Prohibido más de 3,5 m de alto"
-E_HEIGHT_LIMIT,Vehicles taller than 3.5 metres cannot pass: there is a low bridge or tunnel ahead.,"No pueden pasar vehículos de más de 3,5 metros de alto: hay un puente o túnel bajo."
-S_END_RESTRICTIONS,End of all restrictions,Fin de prohibiciones
-A_END_RESTRICTIONS,All earlier bans and limits end,Terminan todas las prohibiciones
-E_END_RESTRICTIONS,"Every local ban and limit signposted before (speed, overtaking…) ends here.","Terminan todas las prohibiciones y límites señalizados antes (velocidad, adelantamiento…)."
-S_AHEAD_ONLY,Ahead only,Sentido obligatorio: de frente
-A_AHEAD_ONLY,Go straight ahead only,Seguir solo de frente
-E_AHEAD_ONLY,You must continue straight on; turning is not allowed.,Es obligatorio seguir de frente; no se puede girar.
-S_TURN_RIGHT_ONLY,Turn right,Giro obligatorio a la derecha
-A_TURN_RIGHT_ONLY,Turn right only,Girar solo a la derecha
-E_TURN_RIGHT_ONLY,At the next junction you must turn right.,En el próximo cruce es obligatorio girar a la derecha.
-S_TURN_LEFT_ONLY,Turn left,Giro obligatorio a la izquierda
-A_TURN_LEFT_ONLY,Turn left only,Girar solo a la izquierda
-E_TURN_LEFT_ONLY,At the next junction you must turn left.,En el próximo cruce es obligatorio girar a la izquierda.
-S_KEEP_RIGHT,Keep right,Paso obligatorio por la derecha
-A_KEEP_RIGHT,Pass the island on the right,Pasar la isleta por la derecha
-E_KEEP_RIGHT,Keep to the right of the traffic island or obstacle.,Hay que pasar por la derecha de la isleta u obstáculo.
-S_ROUNDABOUT,Roundabout,Rotonda obligatoria
-A_ROUNDABOUT,Go round in the arrows' direction,Girar en el sentido de las flechas
-E_ROUNDABOUT,Mandatory roundabout: drive around it the way the arrows point (anticlockwise where traffic keeps right).,Rotonda obligatoria: circular en el sentido de las flechas (antihorario donde se circula por la derecha).
-S_CYCLE_PATH,Cycle path,Ciclovía
-A_CYCLE_PATH,Lane for bicycles only,Carril solo para bicicletas
-E_CYCLE_PATH,This lane or path is reserved for cyclists; other vehicles must keep out.,Carril o senda reservada para bicicletas; los demás vehículos no pueden usarla.
-S_FOOTPATH,Footpath,Senda peatonal
-A_FOOTPATH,Path for pedestrians only,Senda solo para peatones
-E_FOOTPATH,Only people on foot may use this path.,Solo las personas a pie pueden usar esta senda.
-S_DANGER,Other danger,Peligro
-A_DANGER,"Hazard ahead: slow down, take care",Peligro: reducir y extremar cuidado
-E_DANGER,A hazard not covered by another sign is ahead. A plate below the sign often says what it is.,Hay un peligro sin señal propia más adelante. Una placa debajo suele indicar cuál es.
-S_CROSSROADS,Crossroads,Intersección
-A_CROSSROADS,Crossroads ahead: watch side traffic,Cruce adelante: atención a los lados
-E_CROSSROADS,A junction with roads on both sides is ahead. Slow down and apply the right-of-way rules.,Se aproxima un cruce con calles a ambos lados. Reducir la velocidad y aplicar las reglas de preferencia.
-S_PRIORITY_JUNCTION,Priority at next junction,Prioridad en el próximo cruce
-A_PRIORITY_JUNCTION,You have priority at the next junction,Prioridad en el próximo cruce
-E_PRIORITY_JUNCTION,Thick line = your road. At the next junction side traffic must give way to you.,Línea gruesa = tu vía. En el próximo cruce el tránsito lateral debe cederte el paso.
-S_CURVE_RIGHT,Bend to the right,Curva a la derecha
-A_CURVE_RIGHT,Sharp bend right: slow down,Curva a la derecha: reducir
-E_CURVE_RIGHT,A dangerous bend to the right is ahead. Slow down before entering it.,Se aproxima una curva peligrosa a la derecha. Reducir la velocidad antes de entrar.
-S_CURVE_LEFT,Bend to the left,Curva a la izquierda
-A_CURVE_LEFT,Sharp bend left: slow down,Curva a la izquierda: reducir
-E_CURVE_LEFT,A dangerous bend to the left is ahead. Slow down before entering it.,Se aproxima una curva peligrosa a la izquierda. Reducir la velocidad antes de entrar.
-S_DOUBLE_CURVE,Double bend,Curvas sucesivas
-A_DOUBLE_CURVE,"Double bend, first left: slow down","Curvas, la primera a la izquierda"
-E_DOUBLE_CURVE,"Two bends in a row, the first one to the left. Slow down and keep in your lane.","Dos curvas seguidas, la primera a la izquierda. Reducir la velocidad y mantener el carril."
-S_PED_CROSSING_AHEAD,Pedestrian crossing ahead,Paso de peatones próximo
-A_PED_CROSSING_AHEAD,Crossing ahead: slow for pedestrians,Paso de peatones adelante: reducir
-E_PED_CROSSING_AHEAD,Red triangle = warning: a zebra crossing is coming up. Slow down and be ready to stop.,Triángulo rojo = peligro: se acerca una senda peatonal. Reducir la velocidad y estar listo para frenar.
-S_CHILDREN,Children,Niños / zona escolar
-A_CHILDREN,"Children nearby: slow, be ready to stop",Niños cerca: reducir y estar atento
-E_CHILDREN,School or playground nearby: children may run onto the road without looking.,Escuela o plaza cerca: los niños pueden cruzar corriendo sin mirar.
-S_CYCLISTS_AHEAD,Cyclists,Ciclistas
-A_CYCLISTS_AHEAD,Watch for cyclists crossing or riding,Atención a ciclistas en la vía
-E_CYCLISTS_AHEAD,Cyclists often cross or ride on the road ahead. Give them space.,Hay ciclistas que cruzan o circulan por la vía. Dejarles espacio.
-S_ROADWORKS,Roadworks,Obras
-A_ROADWORKS,"Roadworks: slow down, watch workers","Obras: reducir, atención a operarios"
-E_ROADWORKS,Work is being done on the road. Slow down and watch for workers and machines.,Hay trabajos en la vía. Reducir la velocidad y atender a operarios y máquinas.
-S_SLIPPERY,Slippery road,Calzada resbaladiza
-A_SLIPPERY,Slippery road: no sudden braking,Calzada resbaladiza: no frenar de golpe
-E_SLIPPERY,"The surface may be slippery (rain, ice, oil). Slow down, keep your distance and avoid sudden moves.","La calzada puede resbalar (lluvia, hielo, aceite). Reducir, guardar distancia y evitar maniobras bruscas."
-S_TRAFFIC_LIGHTS,Traffic signals ahead,Semáforo próximo
-A_TRAFFIC_LIGHTS,Traffic lights ahead: be ready to stop,Semáforo adelante: prepararse a parar
-E_TRAFFIC_LIGHTS,There are traffic lights ahead that you may not see yet. Be ready to stop.,Hay un semáforo más adelante que quizá aún no se ve. Prepararse para detenerse.
-S_LEVEL_CROSSING,Level crossing (no barriers),Paso a nivel sin barreras
-A_LEVEL_CROSSING,"Railway: look both ways, be ready to stop",Vía férrea: mirar y prepararse a parar
-E_LEVEL_CROSSING,"An unguarded railway crossing is ahead. Slow down, look both ways and never stop on the tracks.","Se aproxima un cruce de tren sin barreras. Reducir, mirar a ambos lados y nunca detenerse sobre las vías."
-S_CATTLE,Animals,Animales sueltos
-A_CATTLE,Animals may be on the road: slow down,Animales en la vía: reducir
-E_CATTLE,Farm animals may be on or crossing the road. Slow down and don't honk at them.,Puede haber ganado en la vía o cruzándola. Reducir la velocidad y no asustarlos con la bocina.
-S_FALLING_ROCKS,Falling rocks,Desprendimientos
-A_FALLING_ROCKS,Rocks may fall: watch the road,Desprendimientos: atención a la vía
-E_FALLING_ROCKS,Rocks may fall or lie on the road. Drive carefully and don't stop below the slope.,Pueden caer piedras o haber piedras en la vía. Circular con cuidado y no detenerse bajo la ladera.
-S_ROAD_NARROWS,Road narrows,Estrechamiento
-A_ROAD_NARROWS,"Road narrows: slow down, merge",La calzada se estrecha: reducir
-E_ROAD_NARROWS,The road gets narrower ahead. Slow down and take turns with other drivers.,La calzada se estrecha más adelante. Reducir la velocidad y alternarse con los demás.
-S_TWO_WAY,Two-way traffic,Doble sentido
-A_TWO_WAY,Two-way traffic ahead: keep right,Doble sentido adelante: ir por la derecha
-E_TWO_WAY,"After a one-way section, traffic flows in both directions again. Stay in your lane.","Tras un tramo de sentido único, se vuelve a circular en ambos sentidos. Mantener el carril."
-S_ROUNDABOUT_AHEAD,Roundabout ahead,Rotonda próxima
-A_ROUNDABOUT_AHEAD,"Roundabout ahead: slow, give way",Rotonda adelante: reducir y ceder
-E_ROUNDABOUT_AHEAD,A roundabout is coming. Slow down and give way to vehicles already going round.,Se acerca una rotonda. Reducir la velocidad y ceder el paso a quien ya circula en ella.
-S_BUMP,Speed bump,Lomada / resalto
-A_BUMP,Speed bump ahead: slow right down,Lomada adelante: reducir mucho
-E_BUMP,A raised bump crosses the road ahead. Slow down a lot to pass it safely.,Hay una lomada (lomo de burro) cruzando la vía. Reducir mucho la velocidad para pasarla.
-S_STEEP_DESCENT,Steep descent,Pendiente pronunciada
-A_STEEP_DESCENT,Steep descent: use a low gear,Bajada fuerte: usar marcha corta
-E_STEEP_DESCENT,The road goes steeply downhill (10 %). Use a low gear and brake gently to keep control.,La vía baja con fuerte pendiente (10 %). Usar una marcha corta y frenar suave para no perder el control.
-S_ONE_WAY,One-way road,Sentido único
-A_ONE_WAY,One-way: all traffic goes this way,Sentido único: todos hacia aquí
-E_ONE_WAY,Square blue signs inform: this street is one-way in the direction of the arrow.,Las señales azules cuadradas informan: esta calle es de sentido único en la dirección de la flecha.
-S_PED_CROSSING,Pedestrian crossing,Paso de peatones
-A_PED_CROSSING,Crossing here: give way to pedestrians,Senda peatonal: ceder a los peatones
-E_PED_CROSSING,Marks the zebra crossing itself: stop for people who are crossing or about to cross.,Marca la senda peatonal: detenerse ante las personas que cruzan o están por cruzar.
-S_DEAD_END,Dead end,Calle sin salida
-A_DEAD_END,No through road ahead,Calle sin salida adelante
-E_DEAD_END,This road has no exit at the other end; you will have to come back the same way.,Esta calle no tiene salida; habrá que volver por el mismo camino.
-S_PARKING,Parking,Estacionamiento
-A_PARKING,Parking allowed here,Se permite estacionar
-E_PARKING,You may park here (a plate may add time limits).,Se permite estacionar aquí (una placa puede indicar límites de tiempo).
-S_GIVE_WAY_AHEAD,Give way ahead,Ceda el paso próximo
 A_GIVE_WAY_AHEAD,"Slow down, be ready to give way",Reducir y prepararse para ceder el paso
-E_GIVE_WAY_AHEAD,A give-way line is coming up. Ease off now so you can yield to traffic on the main road without a late stop.,Viene una línea de ceda el paso. Baja la velocidad ahora para poder ceder el paso en la vía principal sin frenar de golpe.
-S_STOP_AHEAD,Stop sign ahead,Pare próximo
 A_STOP_AHEAD,"Slow down, prepare to stop fully",Reducir y prepararse para parar del todo
-E_STOP_AHEAD,"A STOP sign is coming up. Start braking now: you must stop completely at the line, not just slow down.","Viene una señal de PARE. Empieza a frenar: hay que detenerse por completo en la línea, no solo reducir."
-S_NO_MOTOR_VEHICLES,No motor vehicles,Prohibidos los vehículos a motor
-A_NO_MOTOR_VEHICLES,Do not enter with a car or motorcycle,No entrar con auto ni moto
-E_NO_MOTOR_VEHICLES,Closed to all powered vehicles. Bicycles and pedestrians may still pass unless another sign says otherwise.,"Cerrado a todos los vehículos a motor. Las bicicletas y los peatones pueden pasar, salvo que otra señal lo prohíba."
-S_NO_MOTORCYCLES,No motorcycles,Prohibidas las motos
+A_STOP_TURN_RIGHT,"Stop fully, then turn right",Detenerse por completo y girar a la derecha
+A_PRIORITY_OVER_ONCOMING,Go first: oncoming traffic must wait,Pasar primero: el de frente debe esperar
+A_PRIORITY_SIDE,You have priority: watch the side roads,Hay prioridad: atención a los laterales
+A_PRIORITY_RIGHT,Give way to traffic from the right,Ceder el paso a quien viene por la derecha
+A_NO_ENTRY,Do not enter this road,No entrar en esta vía
+A_NO_OVERTAKING,Do not overtake other vehicles,No adelantar a otros vehículos
+A_NO_U_TURN,Do not make a U-turn,No dar la vuelta en U
+A_NO_STOPPING,Do not stop or park here,No detenerse ni estacionar
+A_NO_PEDESTRIANS,No pedestrians allowed,Prohibido el paso de peatones
+A_NO_BICYCLES,No bicycles allowed,Prohibido circular en bicicleta
+A_NO_TRUCKS,No trucks allowed,Prohibido el paso de camiones
 A_NO_MOTORCYCLES,Do not enter on a motorcycle,No entrar en moto
-E_NO_MOTORCYCLES,Motorcycles and mopeds may not pass. Other vehicles are unaffected by this sign.,Las motos y los ciclomotores no pueden pasar. Esta señal no afecta a los demás vehículos.
-S_NO_BUSES,No buses,Prohibidos los autobuses
 A_NO_BUSES,Do not enter driving a bus,No entrar conduciendo un autobús
-E_NO_BUSES,"Buses and coaches may not pass, usually because of weight, width or a residential street beyond.","Los autobuses y ómnibus no pueden pasar, normalmente por peso, ancho o por una calle residencial más adelante."
-S_NO_OVERTAKING_TRUCKS,No overtaking by trucks,Adelantamiento prohibido a camiones
-A_NO_OVERTAKING_TRUCKS,Stay behind if you drive a truck,"Si conduces un camión, quédate detrás"
-E_NO_OVERTAKING_TRUCKS,Goods vehicles over the stated weight may not overtake. Cars may still overtake normally.,Los camiones de más del peso indicado no pueden adelantar. Los autos sí pueden adelantar con normalidad.
-S_WIDTH_LIMIT,Width limit,Ancho máximo
-A_WIDTH_LIMIT,Do not enter if wider than shown,No entrar si se es más ancho que lo indicado
-E_WIDTH_LIMIT,"Vehicles wider than the figure, load included, must not pass: the road or gateway beyond is too narrow.","Los vehículos más anchos que la cifra, carga incluida, no deben pasar: el paso siguiente es demasiado estrecho."
-S_LENGTH_LIMIT,Length limit,Longitud máxima
-A_LENGTH_LIMIT,Do not enter if longer than shown,No entrar si se es más largo que lo indicado
-E_LENGTH_LIMIT,"Vehicles longer than the figure, trailer included, must not pass: tight bends or turns are coming up.","Los vehículos más largos que la cifra, remolque incluido, no deben pasar: vienen curvas o giros muy cerrados."
-S_SPEED_50,Speed limit 50,Velocidad máxima 50
-A_SPEED_50,Drive at 50 km/h or less,Circular a 50 km/h o menos
-E_SPEED_50,The usual built-up-area limit in much of Europe. It applies until another limit or an end sign.,El límite habitual en zona urbana en buena parte de Europa. Rige hasta otro límite o una señal de fin.
-S_SPEED_120,Speed limit 120,Velocidad máxima 120
-A_SPEED_120,Drive at 120 km/h or less,Circular a 120 km/h o menos
-E_SPEED_120,"A common motorway limit. It is a maximum in good conditions, not a target: rain or traffic means slower.","Un límite habitual de autopista. Es un máximo en buenas condiciones, no un objetivo: con lluvia o tránsito, más lento."
-S_CUSTOMS,Customs,Aduana
-A_CUSTOMS,Stop at the border post,Detenerse en el puesto fronterizo
-E_CUSTOMS,Stopping is compulsory at the customs post. Driving past without clearance is an offence.,Es obligatorio detenerse en el puesto de aduana. Pasar de largo sin autorización es una infracción.
-S_AHEAD_OR_RIGHT,Ahead or right only,Solo recto o a la derecha
-A_AHEAD_OR_RIGHT,Go straight on or turn right,Seguir recto o girar a la derecha
-E_AHEAD_OR_RIGHT,Only these two directions are allowed from here. Turning left or making a U-turn is prohibited.,Solo se permiten esas dos direcciones desde aquí. Girar a la izquierda o hacer un cambio de sentido está prohibido.
-S_AHEAD_OR_LEFT,Ahead or left only,Solo recto o a la izquierda
-A_AHEAD_OR_LEFT,Go straight on or turn left,Seguir recto o girar a la izquierda
-E_AHEAD_OR_LEFT,Only these two directions are allowed from here. Turning right is prohibited.,Solo se permiten esas dos direcciones desde aquí. Girar a la derecha está prohibido.
-S_KEEP_LEFT,Keep left,Paso obligatorio por la izquierda
-A_KEEP_LEFT,Pass this obstacle on its left,Pasar el obstáculo por su izquierda
-E_KEEP_LEFT,"Traffic must pass to the left of the island, works or divider ahead.","El tránsito debe pasar por la izquierda de la isleta, obra o separador que viene."
-S_PASS_EITHER_SIDE,Pass either side,Paso permitido por ambos lados
-A_PASS_EITHER_SIDE,Pass the obstacle on either side,Pasar el obstáculo por cualquier lado
-E_PASS_EITHER_SIDE,The obstacle ahead may be passed on either side; both arrows are allowed.,El obstáculo se puede pasar por cualquiera de los dos lados; ambas flechas están permitidas.
-S_SNOW_CHAINS,Snow chains compulsory,Cadenas obligatorias
-A_SNOW_CHAINS,Fit snow chains before going on,Colocar cadenas antes de seguir
-E_SNOW_CHAINS,"Chains on at least two drive wheels are compulsory beyond this point, typical on Alpine passes in winter.","Es obligatorio llevar cadenas en al menos dos ruedas motrices, algo típico en los pasos alpinos en invierno."
-S_CYCLE_PED_SHARED,Shared cycle and foot path,Senda compartida para bicis y peatones
-A_CYCLE_PED_SHARED,"Share the path, cyclists give way",Compartir la senda; las bicis ceden el paso
-E_CYCLE_PED_SHARED,"Cyclists and pedestrians share this path, each on their own side. Cyclists must not endanger people on foot.","Ciclistas y peatones comparten la senda, cada uno por su lado. Las bicis no deben poner en riesgo a quien va a pie."
-S_TUNNEL,Tunnel ahead,Túnel
-A_TUNNEL,Switch on dipped headlights,Encender las luces de cruce
-E_TUNNEL,"Turn your headlights on before entering, keep your distance and never stop or reverse inside.","Enciende las luces antes de entrar, mantén la distancia y nunca te detengas ni des marcha atrás dentro."
-S_CROSSWIND,Crosswind,Viento lateral
-A_CROSSWIND,"Grip the wheel, slow down",Sujetar el volante y reducir
-E_CROSSWIND,"Strong side wind. Slow down, hold the wheel firmly and expect a shove when leaving shelter.","Viento lateral fuerte. Reduce, sujeta firme el volante y espera un empujón al salir de una zona protegida."
-S_AIRCRAFT,Low-flying aircraft,Aeronaves a baja altura
-A_AIRCRAFT,"Keep driving, ignore the noise",Seguir conduciendo; ignorar el ruido
-E_AIRCRAFT,Planes pass low over the road near a runway. The noise and shadow can startle: keep your eyes on the road.,Los aviones pasan bajo sobre la vía cerca de una pista. El ruido y la sombra sorprenden: mantén la vista en la vía.
-S_OPENING_BRIDGE,Opening bridge,Puente móvil
-A_OPENING_BRIDGE,Be ready to stop and wait,Prepararse para detenerse y esperar
-E_OPENING_BRIDGE,"The bridge ahead lifts or swings for boats. Expect barriers, lights and a wait.","El puente se levanta o gira para dejar pasar embarcaciones. Habrá barreras, luces y una espera."
-S_QUAYSIDE,Quayside or riverbank,Muelle o ribera
-A_QUAYSIDE,"Slow right down, no barrier",Reducir mucho: no hay barrera
-E_QUAYSIDE,The road ends at deep water with no kerb or railing. Approach at walking pace.,La vía termina en agua profunda sin cordón ni baranda. Acércate a paso de hombre.
-S_LOOSE_GRAVEL,Loose chippings,Grava suelta
+A_NO_CARS,Do not enter by car,No entrar en auto
+A_NO_MOTOR_VEHICLES,Do not enter with a car or motorcycle,No entrar con auto ni moto
+A_WEIGHT_LIMIT,Do not enter if heavier than shown,No entrar si se supera el peso indicado
+A_AXLE_LIMIT,Do not enter if one axle weighs too much,No entrar si un eje supera ese peso
+A_HEIGHT_LIMIT,Do not enter if taller than shown,No entrar si se supera el alto indicado
+A_WIDTH_LIMIT,Do not enter if wider than shown,No entrar si se supera el ancho indicado
+A_MIN_SPEED,Drive at least the speed shown,Circular como mínimo a esa velocidad
+A_AHEAD_ONLY,Go straight ahead only,Seguir solo de frente
+A_TURN_LEFT,Turn left only,Girar solo a la izquierda
+A_TURN_RIGHT,Turn right only,Girar solo a la derecha
+A_TURN_EITHER,"Turn left or right, not straight on","Girar a un lado u otro, no seguir recto"
+A_FOOTPATH,Path for pedestrians only,Senda solo para peatones
+A_SHARED_PATH,Share the path: walkers and cyclists,Compartir la senda peatones y ciclistas
+A_MOTOR_ONLY,Use this road only by motor vehicle,Usar la vía solo con vehículo a motor
+A_BUSES_ONLY,Keep out unless you drive a bus,No entrar salvo conduciendo un autobús
+A_CHILDREN,"Children nearby: slow, be ready to stop",Niños cerca: reducir y estar atento
+A_SCHOOL_30,Max 30 km/h during school hours,Máximo 30 km/h en horario escolar
 A_LOOSE_GRAVEL,Slow down and leave more space,Reducir y dejar más distancia
-E_LOOSE_GRAVEL,Loose stones fly up from tyres. Slow down to protect windscreens and keep well back from the car ahead.,Las piedras sueltas saltan con las ruedas. Reduce para no romper parabrisas y mantén distancia con el de adelante.
-S_ICE_SNOW,Ice or snow,Hielo o nieve
-A_ICE_SNOW,"Slow down, brake gently",Reducir y frenar con suavidad
-E_ICE_SNOW,"The surface may be icy. Brake and steer gently, and double your following distance.","La calzada puede estar helada. Frena y gira con suavidad, y duplica la distancia de seguimiento."
-S_WILD_ANIMALS,Wild animals,Animales sueltos
-A_WILD_ANIMALS,Slow down and scan the verges,Reducir y mirar las banquinas
-E_WILD_ANIMALS,"Deer and other wildlife cross here, mostly at dawn and dusk. If one crosses, expect more behind it.","Aquí cruzan ciervos y otros animales, sobre todo al amanecer y al anochecer. Si cruza uno, espera más detrás."
-S_TRAM,Trams,Tranvías
-A_TRAM,Give way to the tram,Ceder el paso al tranvía
-E_TRAM,Trams cross or share the road. They cannot swerve and need a long distance to stop: stay off the rails.,Los tranvías cruzan o comparten la calzada. No pueden esquivar y tardan en frenar: no te quedes sobre las vías.
-S_TRAFFIC_QUEUES,Queues likely,Retenciones
-A_TRAFFIC_QUEUES,"Slow down early, watch behind",Reducir con tiempo y mirar atrás
-E_TRAFFIC_QUEUES,Standing traffic is likely ahead. Brake early and check your mirror so the car behind is warned too.,Es probable encontrar una fila detenida. Frena con tiempo y mira el espejo para avisar al de atrás.
-S_STEEP_ASCENT,Steep ascent,Subida pronunciada
-A_STEEP_ASCENT,Change down and keep momentum,Bajar un cambio y mantener impulso
-E_STEEP_ASCENT,A steep climb. Select a lower gear early and do not expect to overtake quickly.,Una subida fuerte. Pon una marcha corta con tiempo y no cuentes con adelantar rápido.
-S_SIDE_ROAD,Side road,Vía lateral
-A_SIDE_ROAD,Watch for traffic joining,Atento a los que se incorporan
-E_SIDE_ROAD,"A minor road joins from the side. You keep priority, but be ready for someone pulling out.","Una vía secundaria se une por el costado. Mantienes la prioridad, pero prepárate por si alguien sale."
-S_MOTORWAY,Motorway,Autopista
+A_SLIPPERY,Slippery road: no sudden braking,Calzada resbaladiza: no frenar de golpe
+A_WILD_ANIMALS,Watch for wild animals crossing,Atención a animales silvestres en la vía
+A_KANGAROOS,Watch for kangaroos on the road,Atención a canguros en la vía
+A_UNFENCED,Watch for loose animals for 150 km,Atención a animales sueltos por 150 km
+A_CATTLE,Cattle on the road: be ready to stop,Vacas en la vía: prepararse a parar
+A_SHEEP,Sheep on the road: be ready to stop,Ovejas en la vía: prepararse a parar
+A_CROSSWIND,Grip the wheel: strong side wind,Sujetar el volante: viento lateral
+A_HAIRPIN,Very tight bend: slow right down,Curva muy cerrada: reducir mucho
+A_CURVE_LEFT,Bend left ahead: slow down,Curva a la izquierda: reducir
+A_CURVE_RIGHT,Bend right ahead: slow down,Curva a la derecha: reducir
+A_DOUBLE_CURVE,"Double bend, first right: slow down","Curva doble, la primera a la derecha"
+A_WINDING,Several bends ahead: keep speed low,Varias curvas: mantener baja velocidad
+A_RAIL_SINGLE,Rail crossing here: give way to trains,Cruce de tren: ceder el paso al tren
+A_RAIL_SEVERAL,Check for a second train on other tracks,Mirar si viene otro tren por otra vía
+A_RAIL_AHEAD,"Railway ahead: slow, look and listen","Tren adelante: reducir, mirar y escuchar"
+A_BARRIERS,Railway gates ahead: stop if closing,Barreras adelante: parar si se cierran
+A_TRAMS,"Watch for trams, give way if required",Atención al tranvía y ceder si corresponde
+A_MERGE,Traffic joins: leave room to merge,Se une más tránsito: dejar espacio
+A_SIDE_RIGHT,Side road on the right: watch traffic,Calle lateral a la derecha: atención
+A_SIDE_LEFT,Side road on the left: watch traffic,Calle lateral a la izquierda: atención
+A_CROSSROADS,Crossroads ahead: watch both sides,Cruce adelante: atención a los lados
+A_T_JUNCTION,Your road ends: turn left or right,La vía termina: girar a un lado u otro
+A_Y_JUNCTION,Road splits: choose a branch early,La vía se bifurca: elegir con tiempo
+A_ROUNDABOUT,"Roundabout ahead: slow, give way",Rotonda adelante: reducir y ceder
+A_SPEED_BUMP,Speed bump ahead: slow right down,Lomada adelante: reducir mucho
+A_DIP,"Dip ahead: slow, water may collect","Badén adelante: reducir, puede haber agua"
+A_STEEP_CLIMB,Steep climb: change to a low gear,Subida fuerte: poner marcha corta
+A_STEEP_DESCENT,Steep descent: use a low gear,Bajada fuerte: usar marcha corta
+A_STEEP_HILL,Steep slope: control your speed,Pendiente fuerte: controlar la velocidad
+A_TRAFFIC_LIGHTS,Traffic lights ahead: be ready to stop,Semáforo adelante: prepararse a parar
+A_TWO_WAY,Two-way traffic: keep to your side,Doble sentido: mantenerse de su lado
+A_DIVIDED_BEGINS,Median begins: keep to your side,Empieza el cantero: seguir de su lado
+A_DIVIDED_ENDS,Median ends: expect oncoming traffic,Termina el cantero: tránsito de frente
+A_OBSTACLE_LEFT,Pass the obstacle on its left,Pasar el obstáculo por la izquierda
+A_NARROWS_LEFT,Left side narrows: mind merging cars,Se estrecha a la izquierda: atención
+A_NARROWS_RIGHT,Right side narrows: mind merging cars,Se estrecha a la derecha: atención
+A_NARROWS_BOTH,Both sides narrow: watch oncoming cars,Se estrecha a ambos lados: atención
+A_NARROW_PASSAGE,Narrow gap ahead: let others through,Paso angosto: dejar pasar a otros
+A_DANGER,"Hazard ahead: slow down, take care",Peligro: reducir y extremar cuidado
+A_QUAYSIDE,Open water: drive very slowly,Agua sin protección: ir muy despacio
+A_ROADWORKS,"Roadworks: slow down, watch workers","Obras: reducir, atención a operarios"
+A_TUNNEL,"Headlights on, don't stop inside",Encender las luces y no parar adentro
+A_CYCLISTS,Watch for cyclists crossing or riding,Atención a ciclistas en la vía
+A_PEDESTRIANS,People on the road: be ready to stop,Gente en la vía: prepararse a parar
+A_PED_CROSSING_AHEAD,Crossing ahead: stop for people crossing,Cruce peatonal adelante: dejar cruzar
+A_TRAFFIC_QUEUES,"Queues ahead: brake early, keep back",Filas adelante: frenar con tiempo
+A_PAVED_ENDS,"Pavement ends: slow, less grip",Termina el asfalto: menos agarre
+A_FALLING_ROCKS,Rocks may fall: don't stop here,Pueden caer rocas: no detenerse
+A_AIRCRAFT,"Keep driving, ignore the plane noise",Seguir conduciendo; ignorar los aviones
+A_ACCIDENT,"Crash ahead: slow, be ready to stop",Accidente adelante: reducir y atención
+A_CHECKPOINT,Stop at the checkpoint and wait,Parar en el control y esperar
 A_MOTORWAY,Motorway rules start here,Aquí empiezan las reglas de autopista
-E_MOTORWAY,"From here on: no pedestrians, cyclists or slow vehicles, no stopping except in an emergency, and motorway speed limits.","Desde aquí: sin peatones, ciclistas ni vehículos lentos, prohibido detenerse salvo emergencia, y rigen los límites de autopista."
-S_END_MOTORWAY,End of motorway,Fin de autopista
-A_END_MOTORWAY,Expect junctions and slower traffic,Esperar cruces y tránsito más lento
-E_END_MOTORWAY,"Motorway rules stop here. Normal road limits return and you may meet junctions, pedestrians and oncoming traffic.","Terminan las reglas de autopista. Vuelven los límites normales y puede haber cruces, peatones y tránsito en sentido contrario."
-S_HOSPITAL,Hospital,Hospital
-A_HOSPITAL,"Keep noise down, watch for ambulances",Evitar ruido y atención a las ambulancias
-E_HOSPITAL,A hospital with emergency access. Avoid using the horn and give way to ambulances.,Un hospital con acceso de urgencias. Evita la bocina y cede el paso a las ambulancias.
-S_BUS_STOP,Bus stop,Parada de autobús
-A_BUS_STOP,"Do not park here, expect buses",No estacionar; esperar autobuses
-E_BUS_STOP,"Buses pull in and out here. Do not park on the stop, and let a signalling bus rejoin the traffic.",Aquí los autobuses entran y salen. No estaciones en la parada y deja que el autobús se reincorpore.
-S_LIVING_STREET,Living street,Calle residencial
-A_LIVING_STREET,"Walking pace, pedestrians first",Velocidad de paso; prioridad peatonal
-E_LIVING_STREET,"Pedestrians, including children playing, may use the whole street and have priority. Drive at walking pace.","Los peatones, incluidos los niños jugando, pueden usar toda la calle y tienen prioridad. Circula a paso de hombre."
-S_END_LIVING_STREET,End of living street,Fin de calle residencial
-A_END_LIVING_STREET,Normal road rules return,Vuelven las reglas normales
-E_END_LIVING_STREET,The living-street rules end. Pedestrians no longer have priority over the whole width of the road.,Terminan las reglas de calle residencial. Los peatones ya no tienen prioridad en todo el ancho de la vía.
-S_REST_AREA,Rest area,Área de descanso
-A_REST_AREA,Pull in here for a break,Entrar aquí para descansar
-E_REST_AREA,A place to stop and rest off the road. Tiredness is a bigger risk than most drivers admit.,Un lugar para parar y descansar fuera de la vía. El cansancio es un riesgo mayor de lo que se admite.
-S_FERRY,Ferry,Transbordador
-A_FERRY,Queue and follow the crew,Hacer fila y seguir al personal
-E_FERRY,"The road continues on a ferry. Join the queue, switch the engine off on board and follow the crew's directions.","La vía sigue en un transbordador. Haz la fila, apaga el motor a bordo y sigue las indicaciones del personal."
+A_MOTORWAY_ENDS,Motorway over: expect oncoming traffic,Fin de autopista: tránsito de frente
+A_RESIDENTIAL,"Walking pace, pedestrians first",A paso de hombre; prioridad peatonal
+A_PED_ZONE_ENDS,Pedestrian area ends: normal rules,Fin de zona peatonal: reglas normales
+A_ADVISED_SPEED_ENDS,The advised 30 km/h ends here,Termina la recomendación de 30 km/h
+A_DIRECTIONS,Follow the arrow for your destination,Seguir la flecha hacia tu destino
+S_STOP,Stop,Pare (STOP)
+E_STOP,Come to a complete stop and give way to all traffic before going on.,Detenerse por completo y ceder el paso a todo el tránsito antes de seguir.
+S_STOP_JAPAN,Stop,Pare
+E_STOP_JAPAN,"The text 止まれ (tomare) means ""stop"". Come to a complete stop, then go when it is clear.","El texto 止まれ (tomare) significa ""pare"". Detenerse por completo y seguir cuando esté libre."
+S_STOP_UNITED_STATES,Stop,Pare (STOP)
+E_STOP_UNITED_STATES,"Come to a complete stop, give way to traffic and pedestrians, then go when it is clear.","Detenerse por completo, ceder el paso a vehículos y peatones y seguir cuando esté libre."
+S_STOP_ALTO,Stop (Alto),Alto
+E_STOP_ALTO,"""Alto"" means stop. Come to a complete stop and give way before going on.","""Alto"" significa detenerse. Parar por completo y ceder el paso antes de seguir."
+S_BLUE_STOP_SIGN,Blue stop sign,Señal de pare azul
+E_BLUE_STOP_SIGN,A non-standard colour. In the United States blue stop signs are typically put up on private property.,Un color no estándar. En Estados Unidos las señales de pare azules suelen ponerse en propiedades privadas.
+S_STOP_AT_JUNCTION_1959_DESIGN,Stop at junction (1959 design),Pare en el cruce (diseño de 1959)
+E_STOP_AT_JUNCTION_1959_DESIGN,Historic Italian stop sign with a triangle inside a red ring. Drivers had to stop at the junction.,Señal italiana histórica con un triángulo dentro de un aro rojo. Había que detenerse en el cruce.
+S_STOP_BILINGUAL_CHEROKEE_AND_ENGLISH,"Stop, bilingual Cherokee and English",Pare bilingüe en cheroqui e inglés
+E_STOP_BILINGUAL_CHEROKEE_AND_ENGLISH,A stop sign written in Cherokee script and English. Come to a complete stop.,Señal de pare escrita en cheroqui y en inglés. Detenerse por completo.
+S_STOP_IN_10_M,Stop in 10 m,Pare a 10 m
+E_STOP_IN_10_M,Advance notice of a stop line 10 metres ahead. Slow down and prepare to stop.,Aviso de que hay una línea de pare 10 metros más adelante. Reducir y prepararse para parar.
+S_STOP_SIGN_AHEAD,Stop sign ahead,Señal de pare adelante
+E_STOP_SIGN_AHEAD,A stop sign is coming up. Start slowing down so you can stop completely.,Se acerca una señal de pare. Empezar a reducir para poder detenerse por completo.
+S_STOP_THEN_TURN_RIGHT,"Stop, then turn right",Pare y luego gire a la derecha
+E_STOP_THEN_TURN_RIGHT,"Come to a complete stop, then follow the blue arrow to the right.",Detenerse por completo y luego seguir la flecha azul hacia la derecha.
+S_STOP_AT_CHECKPOINT,Stop at checkpoint,Pare en el control
+E_STOP_AT_CHECKPOINT,You must stop at the control point ahead and may only continue when allowed.,Hay que detenerse en el puesto de control y seguir solo cuando lo autoricen.
+S_GIVE_WAY_YIELD,Give way (Yield),Ceda el paso
+E_GIVE_WAY_YIELD,Give way to all traffic on the road you are joining or crossing. Stop if necessary.,Ceder el paso a todo el tránsito de la vía a la que se entra o que se cruza. Parar si hace falta.
+S_YIELD,Yield,Ceda el paso
+E_YIELD,Slow down and give way to traffic on the road you are joining. Stop if necessary.,Reducir y ceder el paso al tránsito de la vía a la que se entra. Parar si hace falta.
+S_GIVE_WAY_AHEAD,Give way ahead,Ceda el paso adelante
+E_GIVE_WAY_AHEAD,A give way sign is coming up. Slow down and be ready to yield.,Se acerca una señal de ceda el paso. Reducir y prepararse para ceder.
+S_PRIORITY_OVER_ONCOMING_TRAFFIC,Priority over oncoming traffic,Prioridad sobre el sentido contrario
+E_PRIORITY_OVER_ONCOMING_TRAFFIC,You may go first through the narrow section. Oncoming drivers must wait.,Se puede pasar primero por el tramo angosto. Quienes vienen de frente deben esperar.
+S_CROSSROADS_WITH_PRIORITY,Crossroads with priority,Cruce con prioridad
+E_CROSSROADS_WITH_PRIORITY,"A crossroads with side roads on both sides is ahead. You have priority at this junction, but watch for joining traffic.","Cruce con calles a ambos lados. Se tiene prioridad, pero hay que mirar a quienes se incorporan."
+S_SIDE_ROAD_ON_THE_LEFT_YOU_HAVE_PRIORITY,"Side road on the left, you have priority","Calle lateral a la izquierda, con prioridad"
+E_SIDE_ROAD_ON_THE_LEFT_YOU_HAVE_PRIORITY,A side road joins from the left ahead. The thick arrow is your road and it has priority.,Se une una calle por la izquierda. La flecha gruesa es la propia vía y tiene prioridad.
+S_STAGGERED_JUNCTION,Staggered junction,Cruce escalonado
+E_STAGGERED_JUNCTION,"Two side roads join ahead from opposite sides, one shortly after the other. The thick arrow is your road.","Dos calles laterales se unen por lados opuestos, una poco después de la otra. La flecha gruesa es la propia vía."
+S_CROSSROADS_PRIORITY_TO_THE_RIGHT,"Crossroads, priority to the right","Cruce, prioridad a la derecha"
+E_CROSSROADS_PRIORITY_TO_THE_RIGHT,An unsigned crossroads is ahead. Give way to traffic coming from your right.,Hay un cruce sin señalizar. Ceder el paso a quienes vienen por la derecha.
+S_NO_ENTRY,No entry,Prohibido entrar
+E_NO_ENTRY,"Vehicles may not enter from this side, usually because traffic comes the other way on a one-way road.","No se puede entrar por este lado, en general porque el tránsito viene en contra por una vía de sentido único."
+S_NO_ENTRY_BRAZIL,No entry,Sentido prohibido
+E_NO_ENTRY_BRAZIL,"Vehicles may not enter from this side (""Sentido proibido"").","Los vehículos no pueden entrar por este lado (""Sentido proibido"")."
+S_NO_OVERTAKING,No overtaking,Prohibido adelantar
+E_NO_OVERTAKING,Overtaking other vehicles is not allowed on this stretch.,No se permite adelantar a otros vehículos en este tramo.
+S_NO_U_TURN,No U-turn,Prohibido girar en U
+E_NO_U_TURN,You may not turn around to go back the way you came.,No se puede dar la vuelta para volver por donde se venía.
+S_NO_STOPPING_OR_PARKING,No stopping or parking,Prohibido detenerse o estacionar
+E_NO_STOPPING_OR_PARKING,"You may not stop or park here, not even for a moment.","No se puede parar ni estacionar aquí, ni siquiera por un momento."
+S_NO_PEDESTRIANS,No pedestrians,Prohibido peatones
+E_NO_PEDESTRIANS,People on foot may not use this road or path.,Las personas a pie no pueden usar esta vía o senda.
+S_NO_CYCLISTS,No cyclists,Prohibido bicicletas
+E_NO_CYCLISTS,Bicycles may not enter this road.,Las bicicletas no pueden entrar en esta vía.
+S_NO_TRUCKS,No trucks,Prohibido camiones
+E_NO_TRUCKS,Trucks (goods vehicles) may not enter this road.,Los camiones (vehículos de carga) no pueden entrar en esta vía.
+S_NO_MOTORCYCLES,No motorcycles,Prohibido motos
+E_NO_MOTORCYCLES,Motorcycles may not enter this road.,Las motos no pueden entrar en esta vía.
+S_NO_BUSES,No buses,Prohibido autobuses
+E_NO_BUSES,Buses may not enter this road.,Los autobuses no pueden entrar en esta vía.
+S_NO_CARS,No cars,Prohibido autos
+E_NO_CARS,Cars may not enter this road.,Los autos no pueden entrar en esta vía.
+S_NO_MOTOR_VEHICLES,No motor vehicles,Prohibido vehículos a motor
+E_NO_MOTOR_VEHICLES,Cars and motorcycles may not enter this road.,Los autos y las motos no pueden entrar en esta vía.
+S_WEIGHT_LIMIT,Weight limit,Límite de peso
+E_WEIGHT_LIMIT,Vehicles heavier than the weight shown may not pass.,No pueden pasar vehículos más pesados que lo indicado.
+S_AXLE_WEIGHT_LIMIT,Axle weight limit,Límite de peso por eje
+E_AXLE_WEIGHT_LIMIT,Vehicles with more weight on one axle than shown may not pass.,No pueden pasar vehículos con más peso en un eje que el indicado.
+S_HEIGHT_LIMIT,Height limit,Límite de altura
+E_HEIGHT_LIMIT,Vehicles taller than the height shown may not pass.,No pueden pasar vehículos más altos que lo indicado.
+S_WIDTH_LIMIT,Width limit,Límite de ancho
+E_WIDTH_LIMIT,Vehicles wider than the width shown may not pass.,No pueden pasar vehículos más anchos que lo indicado.
+S_SCHOOL_ZONE_30_KM_H,School zone 30 km/h,Zona escolar 30 km/h
+E_SCHOOL_ZONE_30_KM_H,The limit is 30 km/h during the school-day hours on the plate. Watch for children.,El límite es de 30 km/h en el horario escolar que indica la placa. Atención a los niños.
+S_MINIMUM_SPEED,Minimum speed,Velocidad mínima
+E_MINIMUM_SPEED,You must drive at least the speed shown (km/h) when conditions are safe.,Hay que circular al menos a la velocidad indicada (km/h) cuando las condiciones sean seguras.
+S_AHEAD_ONLY,Ahead only,Solo de frente
+E_AHEAD_ONLY,You must drive straight on. Turning is not allowed.,Hay que seguir recto. No se permite girar.
+S_TURN_LEFT_AHEAD,Turn left ahead,Giro a la izquierda adelante
+E_TURN_LEFT_AHEAD,You must turn left at the junction ahead.,Hay que girar a la izquierda en el próximo cruce.
+S_TURN_LEFT_HERE,Turn left here,Girar aquí a la izquierda
+E_TURN_LEFT_HERE,You must go left at this point.,Hay que ir hacia la izquierda en este punto.
+S_TURN_RIGHT_AHEAD,Turn right ahead,Giro a la derecha adelante
+E_TURN_RIGHT_AHEAD,You must turn right at the junction ahead.,Hay que girar a la derecha en el próximo cruce.
+S_TURN_RIGHT_HERE,Turn right here,Girar aquí a la derecha
+E_TURN_RIGHT_HERE,You must go right at this point.,Hay que ir hacia la derecha en este punto.
+S_TURN_LEFT_OR_RIGHT,Turn left or right,Girar a la izquierda o a la derecha
+E_TURN_LEFT_OR_RIGHT,You must turn left or right. Driving straight on is not allowed.,Hay que girar a la izquierda o a la derecha. No se permite seguir recto.
+S_PEDESTRIAN_PATH,Pedestrian path,Senda peatonal
+E_PEDESTRIAN_PATH,This path is for people on foot. Vehicles may not use it.,Esta senda es para personas a pie. Los vehículos no pueden usarla.
+S_SHARED_PATH_FOR_PEDESTRIANS_AND_CYCLISTS,Shared path for pedestrians and cyclists,Senda compartida para peatones y ciclistas
+E_SHARED_PATH_FOR_PEDESTRIANS_AND_CYCLISTS,Pedestrians and cyclists share this path and must look out for each other.,Peatones y ciclistas comparten esta senda y deben cuidarse entre sí.
+S_MOTOR_VEHICLES_ONLY,Motor vehicles only,Solo vehículos a motor
+E_MOTOR_VEHICLES_ONLY,This lane or road is reserved for motor vehicles.,Este carril o vía está reservado para vehículos a motor.
+S_BUS_LANE,Bus lane,Carril para autobuses
+E_BUS_LANE,This lane is for buses. Other vehicles may not drive in it except where local rules allow.,"Este carril es para autobuses. Los demás vehículos no pueden usarlo, salvo donde lo permitan las normas locales."
+S_BUSES_ONLY,Buses only,Solo autobuses
+E_BUSES_ONLY,Only buses may use this lane or road.,Solo los autobuses pueden usar este carril o vía.
+S_CHILDREN,Children,Niños
+E_CHILDREN,"Children may be near or crossing the road, often close to a school or playground. Slow down.","Puede haber niños cerca o cruzando, a menudo por una escuela o plaza. Reducir la velocidad."
+S_LOOSE_GRAVEL,Loose gravel,Gravilla suelta
+E_LOOSE_GRAVEL,Loose stones lie on the surface. Slow down and keep your distance to avoid skids and flying stones.,Hay piedras sueltas en la calzada. Reducir y guardar distancia para evitar derrapes y piedras que saltan.
+S_SLIPPERY_ROAD,Slippery road,Calzada resbaladiza
+E_SLIPPERY_ROAD,"The surface ahead can be slippery, especially when wet or icy. Slow down and avoid sudden braking or steering.","La calzada puede estar resbaladiza, sobre todo mojada o helada. Reducir y evitar maniobras bruscas."
+S_SLIPPERY_WHEN_WET,Slippery when wet,Resbaladiza con lluvia
+E_SLIPPERY_WHEN_WET,The road loses grip when wet. Slow down and avoid sudden braking or steering.,La calzada pierde agarre cuando está mojada. Reducir y evitar frenar o girar de golpe.
+S_WILD_ANIMALS,Wild animals,Animales silvestres
+E_WILD_ANIMALS,"Deer or other wild animals may cross suddenly. Slow down, above all at dawn and dusk.","Pueden cruzar ciervos u otros animales de golpe. Reducir, sobre todo al amanecer y al atardecer."
+S_KANGAROOS,Kangaroos,Canguros
+E_KANGAROOS,"Kangaroos may jump onto the road. Slow down, above all at dawn, dusk and night.","Pueden saltar canguros a la vía. Reducir, sobre todo al amanecer, al atardecer y de noche."
+S_KANGAROOS_NEXT_10_KM,Kangaroos next 10 km,Canguros en los próximos 10 km
+E_KANGAROOS_NEXT_10_KM,"Kangaroos may cross during the next 10 km. Slow down, above all at dawn, dusk and night.","Pueden cruzar canguros en los próximos 10 km. Reducir, sobre todo al amanecer, al atardecer y de noche."
+S_UNFENCED_ROAD_WILD_ANIMALS,"Unfenced road, wild animals","Ruta sin cercar, animales silvestres"
+E_UNFENCED_ROAD_WILD_ANIMALS,"Kangaroos, emus and camels may be on the road for the next 150 km because there are no fences.","Puede haber canguros, emúes y camellos en la ruta durante 150 km porque no hay cercas."
+S_CATTLE_ON_THE_ROAD,Cattle on the road,Vacas en la vía
+E_CATTLE_ON_THE_ROAD,Cattle may be on or crossing the road. Slow down and be ready to stop.,Puede haber vacas en la vía o cruzando. Reducir y prepararse para parar.
+S_SHEEP_ON_THE_ROAD,Sheep on the road,Ovejas en la vía
+E_SHEEP_ON_THE_ROAD,Sheep may be on the road. Slow down and be ready to stop.,Puede haber ovejas en la vía. Reducir y prepararse para parar.
+S_CROSSWIND,Crosswind,Viento lateral
+E_CROSSWIND,"Strong side winds are likely. Hold the wheel firmly, above all in high vehicles or on two wheels.","Es probable el viento lateral fuerte. Sujetar bien el volante, sobre todo en vehículos altos o de dos ruedas."
+S_HAIRPIN_BEND,Hairpin bend,Curva en horquilla
+E_HAIRPIN_BEND,The road turns back on itself ahead. Slow down a lot before the bend.,La vía gira sobre sí misma más adelante. Reducir mucho antes de la curva.
+S_CURVE_TO_THE_LEFT,Curve to the left,Curva a la izquierda
+E_CURVE_TO_THE_LEFT,The road bends to the left ahead. Reduce speed and stay in your lane.,La vía dobla a la izquierda. Reducir y mantenerse en el carril.
+S_SHARP_CURVE_TO_THE_LEFT,Sharp curve to the left,Curva cerrada a la izquierda
+E_SHARP_CURVE_TO_THE_LEFT,A sharp left bend is ahead. Slow down before entering the curve.,Hay una curva cerrada a la izquierda. Reducir antes de entrar en ella.
+S_CURVE_TO_THE_RIGHT,Curve to the right,Curva a la derecha
+E_CURVE_TO_THE_RIGHT,The road bends to the right ahead. Reduce speed and stay in your lane.,La vía dobla a la derecha. Reducir y mantenerse en el carril.
+S_DOUBLE_CURVE_FIRST_TO_THE_RIGHT,"Double curve, first to the right","Curva doble, la primera a la derecha"
+E_DOUBLE_CURVE_FIRST_TO_THE_RIGHT,"Two bends in a row are ahead, the first to the right and the second to the left. Slow down.","Hay dos curvas seguidas, la primera a la derecha y la segunda a la izquierda. Reducir."
+S_WINDING_ROAD,Winding road,Camino sinuoso
+E_WINDING_ROAD,Several curves follow one another ahead. Keep your speed low.,Hay varias curvas seguidas. Mantener baja la velocidad.
+S_RAILWAY_CROSSING_SINGLE_TRACK,"Railway crossing, single track",Cruce ferroviario de una vía
+E_RAILWAY_CROSSING_SINGLE_TRACK,Marks the place where a railway crosses the road. Give way to trains.,Marca el lugar donde el tren cruza la calle. Ceder el paso a los trenes.
+S_RAILWAY_CROSSING_SEVERAL_TRACKS,"Railway crossing, several tracks",Cruce ferroviario de varias vías
+E_RAILWAY_CROSSING_SEVERAL_TRACKS,"Marks a railway crossing with more than one track. After one train passes, check for another.","Marca un cruce con más de una vía. Después de que pase un tren, mirar si viene otro."
+S_LEVEL_CROSSING_WITHOUT_BARRIERS,Level crossing without barriers,Paso a nivel sin barreras
+E_LEVEL_CROSSING_WITHOUT_BARRIERS,"A railway crosses the road ahead with no gates. Slow down, look and listen for trains.","El tren cruza la vía más adelante sin barreras. Reducir, mirar y escuchar."
+S_RAILROAD_CROSSING_AHEAD,Railroad crossing ahead,Cruce ferroviario adelante
+E_RAILROAD_CROSSING_AHEAD,"A railway crosses the road ahead. Slow down, look and listen for trains.","El tren cruza la vía más adelante. Reducir, mirar y escuchar."
+S_LEVEL_CROSSING_WITH_BARRIERS,Level crossing with barriers,Paso a nivel con barreras
+E_LEVEL_CROSSING_WITH_BARRIERS,A railway crossing with gates is ahead. Stop when the barriers are closing or closed.,Hay un paso a nivel con barreras. Parar cuando se estén cerrando o estén cerradas.
+S_TRAMS,Trams,Tranvías
+E_TRAMS,Trams cross or share the road ahead. Watch for them and give way where required.,Los tranvías cruzan o comparten la vía. Prestar atención y ceder el paso donde corresponda.
+S_ROADS_MERGE,Roads merge,Confluencia de vías
+E_ROADS_MERGE,Two streams of traffic join into one ahead. Adjust speed and leave room to merge.,Dos corrientes de tránsito se unen en una. Ajustar la velocidad y dejar espacio.
+S_MERGING_TRAFFIC,Merging traffic,Incorporación de tránsito
+E_MERGING_TRAFFIC,Traffic joins your road from the side ahead. Adjust speed and leave room.,Se incorpora tránsito desde un lado. Ajustar la velocidad y dejar lugar.
+S_SIDE_ROAD_ON_THE_RIGHT,Side road on the right,Calle lateral a la derecha
+E_SIDE_ROAD_ON_THE_RIGHT,A road joins from the right ahead. Watch for vehicles entering or turning.,Se une una calle por la derecha. Atención a vehículos que entran o giran.
+S_SIDE_ROAD_JOINING_AT_AN_ANGLE_FROM_THE_LEFT,Side road joining at an angle from the left,Calle que se une en ángulo por la izquierda
+E_SIDE_ROAD_JOINING_AT_AN_ANGLE_FROM_THE_LEFT,A road joins from the left at a sharp angle ahead. Watch for vehicles entering.,Se une una calle por la izquierda en ángulo cerrado. Atención a vehículos que entran.
+S_CROSSROADS,Crossroads,Cruce
+E_CROSSROADS,"Two roads cross ahead. Slow down, look both ways and follow the local right-of-way rules.","Dos vías se cruzan más adelante. Reducir, mirar a ambos lados y seguir las reglas de paso locales."
+S_T_JUNCTION,T-junction,Cruce en T
+E_T_JUNCTION,Your road ends at another road ahead. You will have to turn left or right.,La vía termina en otra más adelante. Habrá que girar a la izquierda o a la derecha.
+S_Y_JUNCTION,Y-junction,Bifurcación en Y
+E_Y_JUNCTION,The road splits into two branches ahead. Choose your direction early and watch for crossing traffic.,La vía se divide en dos ramas. Elegir con tiempo y atender al tránsito que cruza.
+S_ROUNDABOUT_AHEAD,Roundabout ahead,Rotonda adelante
+E_ROUNDABOUT_AHEAD,A roundabout is ahead. Slow down and give way as the signs indicate.,Hay una rotonda más adelante. Reducir y ceder el paso según las señales.
+S_SPEED_BUMP,Speed bump,Lomada
+E_SPEED_BUMP,There is a hump in the road ahead. Slow down before you reach it.,Hay una lomada en la vía. Reducir antes de llegar.
+S_DIP_IN_THE_ROAD,Dip in the road,Badén
+E_DIP_IN_THE_ROAD,The road drops and rises again ahead. Slow down; water can collect there.,La vía baja y vuelve a subir. Reducir: puede juntarse agua.
+S_STEEP_CLIMB,Steep climb,Subida pronunciada
+E_STEEP_CLIMB,A steep uphill section is ahead. Choose a low gear and expect slow vehicles.,Hay una subida fuerte. Elegir una marcha corta y contar con vehículos lentos.
+S_STEEP_DESCENT,Steep descent,Bajada pronunciada
+E_STEEP_DESCENT,A steep downhill section is ahead. Use a low gear and don't rely only on the brakes.,Hay una bajada fuerte. Usar una marcha corta y no depender solo de los frenos.
+S_STEEP_HILL,Steep hill,Pendiente pronunciada
+E_STEEP_HILL,A steep slope is ahead. Use a low gear and control your speed.,Hay una pendiente fuerte. Usar una marcha corta y controlar la velocidad.
+S_TRAFFIC_LIGHTS_AHEAD,Traffic lights ahead,Semáforo adelante
+E_TRAFFIC_LIGHTS_AHEAD,Traffic lights are coming up. Be ready to stop.,Se acerca un semáforo. Prepararse para parar.
+S_TRAFFIC_LIGHTS_AHEAD_UNITED_KINGDOM,Traffic lights ahead,Semáforo adelante
+E_TRAFFIC_LIGHTS_AHEAD_UNITED_KINGDOM,Traffic lights are coming up. This is a portable version mounted on a cone.,Se acerca un semáforo. Esta es una versión portátil montada sobre un cono.
+S_TWO_WAY_TRAFFIC,Two-way traffic,Doble sentido de circulación
+E_TWO_WAY_TRAFFIC,Traffic comes from the opposite direction ahead. Keep to your side of the road.,Más adelante viene tránsito de frente. Mantenerse del propio lado de la vía.
+S_DIVIDED_ROAD_BEGINS,Divided road begins,Comienza la calzada dividida
+E_DIVIDED_ROAD_BEGINS,A median will separate the two directions ahead. Keep to your side.,Un cantero central separará los dos sentidos. Mantenerse del propio lado.
+S_DIVIDED_ROAD_ENDS,Divided road ends,Termina la calzada dividida
+E_DIVIDED_ROAD_ENDS,The median ends ahead and traffic runs both ways without separation. Keep to your side.,Termina el cantero central y hay tránsito en ambos sentidos sin separación. Mantenerse del propio lado.
+S_OBSTACLE_AHEAD_PASS_ON_THE_LEFT,"Obstacle ahead, pass on the left","Obstáculo, pasar por la izquierda"
+E_OBSTACLE_AHEAD_PASS_ON_THE_LEFT,There is an obstacle in the road. Go around it on the left side.,Hay un obstáculo en la vía. Rodearlo por el lado izquierdo.
+S_ROAD_NARROWS_ON_THE_LEFT,Road narrows on the left,Se estrecha por la izquierda
+E_ROAD_NARROWS_ON_THE_LEFT,The left side of the road narrows ahead. Slow down and watch for traffic moving over.,El lado izquierdo de la vía se estrecha. Reducir y atender a quienes cambian de lado.
+S_ROAD_NARROWS_ON_THE_RIGHT,Road narrows on the right,Se estrecha por la derecha
+E_ROAD_NARROWS_ON_THE_RIGHT,The right side of the road narrows ahead. Slow down and watch for traffic moving over.,El lado derecho de la vía se estrecha. Reducir y atender a quienes cambian de lado.
+S_ROAD_NARROWS,Road narrows,La calzada se estrecha
+E_ROAD_NARROWS,The road gets narrower ahead on both sides. Slow down and watch for oncoming traffic.,La vía se angosta por ambos lados. Reducir y atender al tránsito de frente.
+S_NARROW_PASSAGE_AHEAD,Narrow passage ahead,Paso angosto adelante
+E_NARROW_PASSAGE_AHEAD,"The usable width shrinks ahead, for example at a narrow bridge. Slow down and be ready to let others through.","El ancho útil se reduce, por ejemplo en un puente angosto. Reducir y estar listo para dejar pasar."
+S_OTHER_DANGER,Other danger,Otros peligros
+E_OTHER_DANGER,Warns of a hazard that has no sign of its own. Slow down and stay alert.,Avisa de un peligro que no tiene señal propia. Reducir y mantenerse alerta.
+S_QUAYSIDE_OR_RIVERBANK,Quayside or riverbank,Muelle o ribera
+E_QUAYSIDE_OR_RIVERBANK,"The road ends at or runs beside open water. Drive slowly, above all in the dark.","La vía termina en el agua o corre junto a ella. Conducir despacio, sobre todo de noche."
+S_ROADWORKS,Roadworks,Obras
+E_ROADWORKS,"Construction or maintenance ahead. Slow down and watch for workers, machinery and lane changes.","Hay construcción o mantenimiento. Reducir y atender a operarios, máquinas y cambios de carril."
+S_TUNNEL,Tunnel,Túnel
+E_TUNNEL,A tunnel is ahead. Turn on your headlights and don't stop or turn around inside.,Hay un túnel más adelante. Encender las luces y no parar ni dar la vuelta adentro.
+S_CYCLISTS,Cyclists,Ciclistas
+E_CYCLISTS,Cyclists often ride on or cross the road here. Slow down and leave space when passing.,Aquí suelen circular o cruzar ciclistas. Reducir y dejar espacio al pasarlos.
+S_PEDESTRIANS,Pedestrians,Peatones
+E_PEDESTRIANS,People may be walking on or crossing the road. Slow down and be ready to stop.,Puede haber gente caminando o cruzando la vía. Reducir y prepararse para parar.
+S_PEDESTRIAN_CROSSING_AHEAD,Pedestrian crossing ahead,Cruce peatonal adelante
+E_PEDESTRIAN_CROSSING_AHEAD,A pedestrian crossing is coming up. Be ready to stop for people crossing.,Se acerca un cruce peatonal. Prepararse para parar si hay gente cruzando.
+S_TRAFFIC_QUEUES,Traffic queues,Filas de vehículos
+E_TRAFFIC_QUEUES,Queues are likely ahead. Be ready to brake and keep your distance.,Es probable que haya filas adelante. Prepararse para frenar y guardar distancia.
+S_PAVED_ROAD_ENDS,Paved road ends,Termina el pavimento
+E_PAVED_ROAD_ENDS,"The surface changes from paved to gravel ahead. Slow down, as grip is lower.","La superficie pasa de asfalto a ripio. Reducir, porque hay menos agarre."
+S_FALLING_ROCKS,Falling rocks,Caída de rocas
+E_FALLING_ROCKS,Rocks may fall or already be lying on the road. Stay alert and don't stop in this section.,Pueden caer rocas o haberlas ya en la vía. Mantenerse alerta y no parar en este tramo.
+S_LOW_FLYING_AIRCRAFT,Low-flying aircraft,Aviones a baja altura
+E_LOW_FLYING_AIRCRAFT,Aircraft may fly low over the road near an airfield. Don't be startled by sudden noise.,Pueden pasar aviones a baja altura cerca de un aeródromo. No sobresaltarse por el ruido repentino.
+S_ACCIDENT_AHEAD,Accident ahead,Accidente adelante
+E_ACCIDENT_AHEAD,"There is a crash, or a high risk of one, ahead. Slow down and be ready to stop.","Hay un choque, o mucho riesgo de que ocurra, más adelante. Reducir y prepararse para parar."
+S_MOTORWAY_BEGINS,Motorway begins,Comienza la autopista
+E_MOTORWAY_BEGINS,"A motorway starts here and its rules apply. Pedestrians, bicycles and slow vehicles may not enter.","Aquí empieza una autopista y rigen sus reglas. No pueden entrar peatones, bicicletas ni vehículos lentos."
+S_MOTORWAY_ENTRANCE,Motorway entrance,Entrada a la autopista
+E_MOTORWAY_ENTRANCE,Points to the Ankara and Istanbul motorway. The green sign marks its start and who may not enter.,Indica la autopista a Ankara y Estambul. La señal verde marca su inicio y quiénes no pueden entrar.
+S_MOTORWAY_ENDS,Motorway ends,Termina la autopista
+E_MOTORWAY_ENDS,The motorway and its special rules end here. Expect a lower limit and oncoming traffic.,Aquí terminan la autopista y sus reglas especiales. Contar con un límite menor y tránsito de frente.
+S_RESIDENTIAL_ZONE_BEGINS,Residential zone begins,Comienza la zona residencial
+E_RESIDENTIAL_ZONE_BEGINS,"You are entering a shared living street. Drive at walking pace and give way to people on foot, including children playing.",Se entra en una calle compartida. Ir a paso de hombre y ceder el paso a peatones y niños que juegan.
+S_PEDESTRIAN_ZONE_ENDS,Pedestrian zone ends,Termina la zona peatonal
+E_PEDESTRIAN_ZONE_ENDS,The pedestrian area ends here and normal traffic rules apply again.,Aquí termina la zona peatonal y vuelven a regir las reglas normales de tránsito.
+S_RECOMMENDED_MAXIMUM_SPEED_ENDS,Recommended maximum speed ends,Fin de la velocidad máxima recomendada
+E_RECOMMENDED_MAXIMUM_SPEED_ENDS,The advised top speed shown (30 km/h) no longer applies.,Deja de regir la velocidad máxima recomendada que se muestra (30 km/h).
+S_MOTORWAY_DIRECTION_SIGNS,Motorway direction signs,Indicadores de autopista
+E_MOTORWAY_DIRECTION_SIGNS,"Gives distances to Zárate, San Pedro and Rosario, and the exit for Brazo Largo in 500 m.","Da las distancias a Zárate, San Pedro y Rosario, y la salida a Brazo Largo a 500 m."
+S_MOTORWAY_LANE_SIGNS_BELGIUM,Motorway lane signs,Carriles de autopista
+E_MOTORWAY_LANE_SIGNS_BELGIUM,"Shows the lanes for the E40 towards Aachen and Eupen, and the E42 exit towards Verviers in 500 m.","Muestra los carriles de la E40 hacia Aquisgrán y Eupen, y la salida de la E42 hacia Verviers a 500 m."
+S_MOTORWAY_LANE_SIGNS_IRELAND,Motorway lane signs,Carriles de autopista
+E_MOTORWAY_LANE_SIGNS_IRELAND,"Irish and English sign showing the lanes for the city centre, Dublin Airport and Dublin Port (M50).","Cartel en irlandés e inglés con los carriles al centro, al aeropuerto y al puerto de Dublín (M50)."
+S_MOTORWAY_LANE_SIGNS_SWEDEN,Motorway lane signs,Carriles de autopista
+E_MOTORWAY_LANE_SIGNS_SWEDEN,"Shows the lanes for Sundsvall and Stockholm centre on the E4/E20, and an exit in 700 m.","Muestra los carriles a Sundsvall y al centro de Estocolmo por la E4/E20, y una salida a 700 m."
+S_HIGHWAY_DIRECTION_SIGNS,Highway direction signs,Indicadores de ruta
+E_HIGHWAY_DIRECTION_SIGNS,"Directions for US 97 and State Route 14, with blue and brown signs for tourist sites.","Direcciones de la US 97 y la ruta estatal 14, con carteles azules y marrones para sitios turísticos."
+S_HIGHWAY_ROUTE_NUMBERS,Highway route numbers,Números de ruta
+E_HIGHWAY_ROUTE_NUMBERS,Shows which way to turn for highways 223 and 22 and Asian Highway 15.,Muestra hacia dónde girar para las rutas 223 y 22 y la Asian Highway 15.
+S_DIRECTION_SIGN_ABU_DHABI,"Direction sign, Abu Dhabi",Indicador en Abu Dabi
+E_DIRECTION_SIGN_ABU_DHABI,"Arabic and English sign with lanes for Abu Dhabi and its airport, and the exit for Sweihan.","Cartel en árabe e inglés con los carriles a Abu Dabi y su aeropuerto, y la salida a Sweihan."
+S_DIRECTION_SIGN_DUBAI,"Direction sign, Dubai",Indicador en Dubái
+E_DIRECTION_SIGN_DUBAI,"Arabic and English sign with lanes for the airport terminals, Al Qusais, Sharjah, Deira and Al Khawaneej.","Cartel en árabe e inglés con carriles a las terminales del aeropuerto, Al Qusais, Sharjah, Deira y Al Khawaneej."
+C_ANDORRA,Andorra,Andorra
+C_ARGENTINA,Argentina,Argentina
+C_AUSTRALIA,Australia,Australia
+C_BELGIUM,Belgium,Bélgica
+C_BRAZIL,Brazil,Brasil
+C_CANADA,Canada,Canadá
+C_CHINA,China,China
+C_GERMANY,Germany,Alemania
+C_HUNGARY,Hungary,Hungría
+C_ICELAND,Iceland,Islandia
+C_IRELAND,Ireland,Irlanda
+C_ITALY,Italy,Italia
+C_JAPAN,Japan,Japón
+C_MEXICO,Mexico,México
+C_NEW_ZEALAND,New Zealand,Nueva Zelanda
+C_ROMANIA,Romania,Rumania
+C_SLOVAKIA,Slovakia,Eslovaquia
+C_SOUTH_AFRICA,South Africa,Sudáfrica
+C_SPAIN,Spain,España
+C_SWEDEN,Sweden,Suecia
+C_THAILAND,Thailand,Tailandia
+C_TURKEY,Turkey,Turquía
+C_UNITED_ARAB_EMIRATES,United Arab Emirates,Emiratos Árabes Unidos
+C_UNITED_KINGDOM,United Kingdom,Reino Unido
+C_UNITED_STATES,United States,Estados Unidos
+C_ALAND_ISLANDS,Åland Islands,Islas Åland

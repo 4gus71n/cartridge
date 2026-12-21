@@ -1,6 +1,6 @@
 extends SceneTree
 ## Question generation: the right action appears exactly once, choices are
-## distinct real signs, sizes 3/4, no repeat within NO_REPEAT, missed signs
+## distinct real actions, sizes 3/4, no repeat within NO_REPEAT, missed signs
 ## come back, and seeds are deterministic.
 
 var _pass := 0
@@ -27,13 +27,13 @@ func _initialize() -> void:
 
 func _valid(q: Dictionary, n: int) -> bool:
 	var ch: Array = q.choices
-	if ch.size() != n or q.answer < 0 or q.answer >= n or ch[q.answer] != q.id:
+	if ch.size() != n or q.answer < 0 or q.answer >= n or ch[q.answer] != SignCatalog.action_of(q.id):
 		return false
-	if ch.count(q.id) != 1:
+	if ch.count(SignCatalog.action_of(q.id)) != 1:
 		return false
 	var seen := {}
 	for c in ch:
-		if seen.has(c) or not SignCatalog.has_sign(c):
+		if seen.has(c) or not SignCatalog.ACTIONS.has(c):
 			return false
 		seen[c] = true
 	return true
@@ -52,9 +52,9 @@ func _every_sign() -> void:
 				if not _valid(q, n):
 					bad += 1
 					printerr("bad question ", q)
-				var pool: Array = SignCatalog.get_sign(id).pool
+				var pool: Array = SignCatalog.ACTIONS[SignCatalog.action_of(id)].pool
 				for c in q.choices:
-					if c != id:
+					if c != SignCatalog.action_of(id):
 						total += 1
 						if pool.has(c):
 							related += 1
@@ -72,15 +72,16 @@ func _no_repeat() -> void:
 		var q := quiz.next_question(n)
 		if not _valid(q, n):
 			bad += 1
-		if last.has(q.id):
+		var action := SignCatalog.action_of(q.id)
+		if last.has(action):
 			repeats += 1
-		last.append(q.id)
+		last.append(action)
 		if last.size() > SignQuiz.NO_REPEAT:
 			last.pop_front()
 		if i % 9 == 0:
 			quiz.mark_missed(q.id) # missed signs must still respect the window
 	check(bad == 0, "2000 generated questions valid")
-	check(repeats == 0, "no sign repeats within %d questions (%d repeats)" % [SignQuiz.NO_REPEAT, repeats])
+	check(repeats == 0, "no action repeats within %d questions (%d repeats)" % [SignQuiz.NO_REPEAT, repeats])
 	check(quiz.asked == 2000, "asked counter")
 
 
@@ -103,8 +104,8 @@ func _missed_return() -> void:
 	check(avg < SignCatalog.count() * 0.6, "missed signs return early (avg gap %.1f)" % avg)
 	check(avg > SignQuiz.NO_REPEAT, "but never inside the no-repeat window (avg gap %.1f)" % avg)
 	var quiz2 := SignQuiz.new(1)
-	quiz2.mark_missed("stop")
-	quiz2.mark_missed("stop")
+	quiz2.mark_missed("spain_stop")
+	quiz2.mark_missed("spain_stop")
 	check(quiz2.missed.size() == 1, "mark_missed dedupes")
 
 
@@ -123,9 +124,9 @@ func _determinism() -> void:
 func _coverage() -> void:
 	var quiz := SignQuiz.new(5)
 	var seen := {}
-	for i in 600:
+	for i in 3000:
 		seen[quiz.next_question(4).id] = true
-	check(seen.size() == SignCatalog.count(), "600 questions cover every sign (%d/%d)" % [seen.size(), SignCatalog.count()])
+	check(seen.size() == SignCatalog.count(), "3000 questions cover every sign (%d/%d)" % [seen.size(), SignCatalog.count()])
 	var answers := {}
 	for i in 400:
 		answers[quiz.next_question(4).answer] = true

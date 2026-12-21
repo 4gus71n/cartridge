@@ -1,15 +1,16 @@
 class_name SignView
 extends Control
-## Draws one sign centred in its rect. Animations use `scale` around the
-## centre, so the vector geometry is only rebuilt when the sign changes.
+## Draws one sign image, aspect kept, centred in its rect. Animations use
+## `scale` around the centre.
 
 var sign_id := "":
 	set(v):
 		sign_id = v
+		_tex = load(SignCatalog.texture_path(v)) if v != "" else null
 		queue_redraw()
 var fill_ratio := 0.94
 var shadow := true
-var _painter := SignPainter.new()
+var _tex: Texture2D
 
 
 func _ready() -> void:
@@ -25,12 +26,15 @@ func radius() -> float:
 
 
 func _draw() -> void:
-	if sign_id == "":
+	if _tex == null:
 		return
 	var c := size * 0.5
 	var r := radius()
 	if r < 4.0:
 		return
+	var sz := _tex.get_size()
+	sz *= 2.0 * r / maxf(sz.x, sz.y)
+	var rect := Rect2(c - sz * 0.5, sz)
 	if shadow:
-		_painter.paint_shadow(self, sign_id, c + Vector2(r * 0.03, r * 0.07), r, Color(0, 0, 0, 0.3))
-	_painter.paint(self, sign_id, c, r)
+		draw_texture_rect(_tex, Rect2(rect.position + Vector2(r * 0.03, r * 0.07), sz), false, Color(0, 0, 0, 0.3))
+	draw_texture_rect(_tex, rect, false)

@@ -118,8 +118,8 @@ func _play_run(settings) -> void:
 	check(main._lives.lives == 2, "hearts updated")
 	tick(1.0)
 	check(main.phase == main.Phase.FEEDBACK and main._feedback.visible, "feedback card shown")
-	check(_find_text(main._feedback, tr(SignCatalog.name_key(wrong_id))) != null, "feedback names the sign")
-	check(_find_text(main._feedback, tr(SignCatalog.action_key(wrong_id))) != null, "feedback shows the right action")
+	check(_find_text(main._feedback, SignCatalog.full_name(wrong_id)) != null, "feedback names the sign")
+	check(_find_text(main._feedback, tr(SignCatalog.action_key(SignCatalog.action_of(wrong_id)))) != null, "feedback shows the right action")
 	check(_find_text(main._feedback, tr(SignCatalog.explain_key(wrong_id))) != null, "feedback explains it")
 	tick(5.0)
 	check(main.phase == main.Phase.FEEDBACK, "feedback waits for the player")
@@ -256,7 +256,7 @@ func _language(settings) -> void:
 	check(settings.language == "en", "back to English")
 
 
-## Every pictogram goes through _draw once (catches runtime errors in painters).
+## Every sign goes through _draw once.
 func _draw_all() -> void:
 	var holder := Control.new()
 	holder.size = Vector2(720, 1280)

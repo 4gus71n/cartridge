@@ -51,7 +51,7 @@ Android app on the emulator (feed poster renders, game boots, real play works):
 | `trajectory` | Trajectory | Godot | 30 levels, rocket follows y=p(x) |
 | `pentaprism` | Pentaprism | Godot | pentomino gem-drop, colour + row clears (not Tetris-like) |
 | `colossal-cave` | Colossal Cave | HTML/JS + wasm | Open Adventure 1.22 (BSD-2), touch shell |
-| `right-of-way` | Right of Way | Godot | 58 code-drawn Vienna-convention signs |
+| `right-of-way` | Right of Way | Godot | v3: 227 sign images from 26 countries (`traffic_signs/`); image licences not cleared |
 | `sudoku` | Sudoku | Godot | 900 graded unique puzzles, daily |
 | `crossword` | Classic Crossword (ES: Minicrucigrama) | Godot | 109 EN classics (9×9 to 19×29) + 42 ES minis |
 | `delve` | Delve | Godot | roguelike, 12 floors, 17 monsters |

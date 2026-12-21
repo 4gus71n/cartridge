@@ -24,6 +24,11 @@ func _ready() -> void:
 	_view.fill_ratio = 0.84
 	_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_view)
+
+
+## Loads the image. Separate from _ready so the guide can spread 200+ loads
+## over several frames.
+func show_sign() -> void:
 	_view.sign_id = sign_id
 
 

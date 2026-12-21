@@ -1,10 +1,10 @@
 {
   "slug": "right-of-way",
-  "version": 2,
+  "version": 3,
   "title": "Right of Way",
   "title_es": "Prioridad",
-  "description": "Read the sign, pick the move before the timer runs out. 95 European road signs.",
-  "description_es": "Lee la señal y elige qué hacer antes de que se acabe el tiempo. 95 señales europeas.",
+  "description": "Read the sign, pick the move before the timer runs out. 227 road signs from around the world.",
+  "description_es": "Lee la señal y elige qué hacer antes de que se acabe el tiempo. 227 señales de todo el mundo.",
   "author": "Cartridge Studio",
   "license": "All rights reserved",
   "orientation": "portrait",

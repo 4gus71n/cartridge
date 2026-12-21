@@ -66,7 +66,7 @@ func _poster() -> void:
 		main.answer(main.question.answer)
 		main._process(1.0)
 	main.run.lives = 2
-	_force_question(OS.get_environment("ROW_POSTER_SIGN") if OS.get_environment("ROW_POSTER_SIGN") != "" else "children")
+	_force_question(OS.get_environment("ROW_POSTER_SIGN") if OS.get_environment("ROW_POSTER_SIGN") != "" else "australia_children")
 	await _wait(0.5)
 	for l in main._road.get_children():
 		if l is Label:
