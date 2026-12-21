@@ -38,7 +38,9 @@ cloudflared tunnel --no-autoupdate --url "http://localhost:$PORT" >"$LOGS/tunnel
 pids+=($!)
 URL=""
 for _ in $(seq 1 60); do
-  URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$LOGS/tunnel.log" | head -1)
+  # api.trycloudflare.com shows up in cloudflared's "failed to request quick Tunnel" error, and it
+  # answers 200 on /health, so it would pass every check below.
+  URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$LOGS/tunnel.log" | grep -v '^https://api\.' | head -1)
   [ -n "$URL" ] && break; sleep 1
 done
 [ -z "$URL" ] && restart "tunnel failed" 120
