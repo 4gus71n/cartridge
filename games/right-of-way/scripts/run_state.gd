@@ -5,9 +5,9 @@ extends RefCounted
 const START_LIVES := 3
 const BASE_POINTS := 100
 const SPEED_POINTS := 100
-const START_TIME := 4.5
-const MIN_TIME := 2.0
-const TIME_STEP := 0.125 # seconds removed per streak step (2.0 s at streak 20)
+const START_TIME := 8.0
+const MIN_TIME := 4.0
+const TIME_STEP := 0.2 # seconds removed per streak step (4.0 s at streak 20)
 const STREAK_PER_MULT := 5
 const MAX_MULT := 5
 const WARMUP_QUESTIONS := 5 # first questions have 3 choices, then 4

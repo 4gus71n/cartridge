@@ -5,8 +5,8 @@ down, no entry…) before the timer bar empties. It's a reflex game that doubles
 as a road-sign trainer: every mistake shows what the sign means.
 
 ## Modes
-- **Endless run**: 3 lives. The timer starts at 4.5 s and loses 0.125 s per
-  streak step, down to 2.0 s (reached at streak 20). The first 5 questions have
+- **Endless run**: 3 lives. The timer starts at 8 s and loses 0.2 s per
+  streak step, down to 4 s (reached at streak 20). The first 5 questions have
   3 choices, after that 4. Score per correct answer = 100 base + up to 100 speed
   bonus, multiplied by the streak multiplier (+1 every 5 in a row, max ×5).
   A wrong answer or a timeout costs a life and shows the sign's meaning. The

@@ -81,12 +81,12 @@ func _play_run(settings) -> void:
 		var b: Button = main._choice_buttons[i]
 		check(b.text == tr(SignCatalog.action_key(main.question.choices[i])), "button %d shows its action" % i)
 		check(b.size.y >= 88.0, "choice button >= 88 px (%.0f)" % b.size.y)
-	check(is_equal_approx(main.time_limit, 4.5), "first question has 4.5 s")
+	check(is_equal_approx(main.time_limit, 8.0), "first question has 8 s")
 	# Intro: the clock waits for the sign to pop in.
 	tick(0.2)
-	check(is_equal_approx(main.time_left, 4.5), "clock paused during the intro")
+	check(is_equal_approx(main.time_left, 8.0), "clock paused during the intro")
 	tick(1.0)
-	check(main.time_left < 4.5 and main.time_left > 3.0, "clock runs (%.2f)" % main.time_left)
+	check(main.time_left < 8.0 and main.time_left > 6.5, "clock runs (%.2f)" % main.time_left)
 	check(main._timer.ratio < 1.0, "timer bar shrinks")
 
 	# Correct answer (via a real button press).
@@ -98,7 +98,7 @@ func _play_run(settings) -> void:
 	check(main.run.answered == 1, "no double answer during reveal")
 	tick(0.7)
 	check(main.phase == main.Phase.ASK and main.question.id != first_id, "next sign after a correct answer")
-	check(main.time_limit < 4.5, "timer shorter with a streak (%.3f)" % main.time_limit)
+	check(main.time_limit < 8.0, "timer shorter with a streak (%.3f)" % main.time_limit)
 
 	# Five more correct -> x2 and 4 choices.
 	for k in 5:
@@ -121,7 +121,7 @@ func _play_run(settings) -> void:
 	check(_find_text(main._feedback, SignCatalog.full_name(wrong_id)) != null, "feedback names the sign")
 	check(_find_text(main._feedback, tr(SignCatalog.action_key(SignCatalog.action_of(wrong_id)))) != null, "feedback shows the right action")
 	check(_find_text(main._feedback, tr(SignCatalog.explain_key(wrong_id))) != null, "feedback explains it")
-	tick(5.0)
+	tick(10.0)
 	check(main.phase == main.Phase.FEEDBACK, "feedback waits for the player")
 
 	# Pause freezes everything.
@@ -138,13 +138,13 @@ func _play_run(settings) -> void:
 	check(not main.paused and not main.has_overlay(), "resume")
 
 	# Timeout -> life lost.
-	tick(6.0)
+	tick(10.0)
 	check(main.last_timeout and main.run.lives == 1, "timeout costs a life")
 	check(main.phase == main.Phase.FEEDBACK, "timeout shows feedback")
 	check(_find_text(main._feedback, tr("TIMEOUT")) != null, "timeout says too slow")
 	main.advance()
 	# Last life.
-	tick(6.0)
+	tick(10.0)
 	check(main.run.is_over(), "third miss ends the run")
 	check(main._next_button.text == tr("SEE_RESULTS"), "button says See results")
 	var score: int = main.run.score
@@ -176,7 +176,7 @@ func _second_run(settings) -> void:
 	var best: int = settings.best_score
 	main.start_run(9)
 	for k in 3:
-		tick(6.0)
+		tick(10.0)
 		main.advance()
 	await _frames()
 	check(main.phase == main.Phase.OVER, "all-timeout run ends")

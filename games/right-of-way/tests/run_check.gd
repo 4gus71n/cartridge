@@ -24,7 +24,7 @@ func _initialize() -> void:
 
 func _timer() -> void:
 	var r := RunState.new()
-	check(is_equal_approx(r.time_limit(), 4.5), "starts at 4.5 s")
+	check(is_equal_approx(r.time_limit(), 8.0), "starts at 8.0 s")
 	var prev := r.time_limit()
 	var monotonic := true
 	for i in 40:
@@ -33,13 +33,13 @@ func _timer() -> void:
 			monotonic = false
 		prev = r.time_limit()
 	check(monotonic, "time limit never grows with the streak")
-	check(is_equal_approx(r.time_limit(), 2.0), "floors at 2.0 s (%.2f)" % r.time_limit())
+	check(is_equal_approx(r.time_limit(), 4.0), "floors at 4.0 s (%.2f)" % r.time_limit())
 	r.streak = 20
-	check(is_equal_approx(r.time_limit(), 2.0), "2.0 s at streak 20")
+	check(is_equal_approx(r.time_limit(), 4.0), "4.0 s at streak 20")
 	r.streak = 8
-	check(is_equal_approx(r.time_limit(), 3.5), "3.5 s at streak 8")
+	check(is_equal_approx(r.time_limit(), 6.4), "6.4 s at streak 8")
 	r.answer_wrong("stop")
-	check(is_equal_approx(r.time_limit(), 4.5), "a miss resets the clock to 4.5 s")
+	check(is_equal_approx(r.time_limit(), 8.0), "a miss resets the clock to 8.0 s")
 
 
 func _scoring() -> void:
