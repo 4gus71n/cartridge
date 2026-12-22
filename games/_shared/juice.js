@@ -116,7 +116,8 @@
   function overlay() {
     if (fx) return;
     fx = document.createElement('canvas');
-    fx.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999';
+    // Inline reset so a game's own `canvas {}` CSS can't paint over the page.
+    fx.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;background:none;border:0;border-radius:0;margin:0;padding:0;transform:none';
     document.body.appendChild(fx);
     fxCtx = fx.getContext('2d');
   }

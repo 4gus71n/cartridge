@@ -1,0 +1,8 @@
+{
+  "boot_wait_ms": 1200,
+  "steps": [
+    {"wait": 300, "shot": "2-orbit"},
+    {"tap": [0.5, 0.5], "wait": 250, "shot": "3-flying"},
+    {"wait": 2500, "shot": "4-after"}
+  ]
+}

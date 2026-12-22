@@ -1,0 +1,15 @@
+{
+  "slug": "fizz",
+  "version": 1,
+  "title": "Fizz",
+  "title_es": "Burbujas",
+  "description": "Aim, bounce and pop bubbles in groups of three.",
+  "description_es": "Apunta, rebota y revienta burbujas de tres en tres.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["puzzle", "arcade"],
+  "poster_style": "TAP",
+  "accent_top": "#0F1115",
+  "accent_bottom": "#5C1B4D"
+}

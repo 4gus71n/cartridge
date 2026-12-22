@@ -1,0 +1,7 @@
+{
+  "boot_wait_ms": 800,
+  "steps": [
+    {"tap": [0.5, 0.45], "wait": 300, "shot": "2-lifted"},
+    {"tap": [0.85, 0.45], "wait": 400, "shot": "3-moved"}
+  ]
+}

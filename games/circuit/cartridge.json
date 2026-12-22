@@ -1,0 +1,15 @@
+{
+  "slug": "circuit",
+  "version": 1,
+  "title": "Circuit",
+  "title_es": "Circuito",
+  "description": "Rotate the wires until every lamp lights up.",
+  "description_es": "Gira los cables hasta encender todas las lámparas.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["puzzle", "logic"],
+  "poster_style": "TAP",
+  "accent_top": "#0F1115",
+  "accent_bottom": "#3D2C6B"
+}

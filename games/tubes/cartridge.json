@@ -1,0 +1,15 @@
+{
+  "slug": "tubes",
+  "version": 1,
+  "title": "Tubes",
+  "title_es": "Tubos",
+  "description": "Sort the coloured balls so every tube holds one colour.",
+  "description_es": "Ordena las bolas para que cada tubo tenga un solo color.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["puzzle", "relaxing"],
+  "poster_style": "TAP",
+  "accent_top": "#0F1115",
+  "accent_bottom": "#1B4D5C"
+}

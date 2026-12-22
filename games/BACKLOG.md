@@ -1,6 +1,6 @@
 # Cartridge Originals — Game Backlog
 
-Games we build ourselves (Godot 4.7, web export) and host on GitHub Pages
+Games we build ourselves (HTML/JS by default since 2026-12-22, older ones Godot 4.7) and host on GitHub Pages
 (`cartridge-games` public repo: playable build + downloadable zip + sha256 in
 `index.json`). Source lives in `cartridge/games/<slug>/`.
 

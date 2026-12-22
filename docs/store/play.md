@@ -45,7 +45,7 @@ Every game is complete, and many have a daily challenge:
 • Right of Way: read the road sign and pick the right move before the timer runs out
 • Colossal Cave: the original 1977 text adventure, with a touch-friendly command bar
 • Tafl: the Viking board game, against the computer or a friend
-• Minefield, Pentaprism, Trajectory, Babel Ear and more
+• Minefield, Tafl, Trajectory, Babel Ear and more
 
 Like the games you love, save them to collections and come back any time. Games you have opened keep working offline, and your progress stays on your device.
 
@@ -75,7 +75,7 @@ Cada juego está completo y muchos tienen un desafío diario:
 • Right of Way: lee la señal de tránsito y elige la maniobra correcta antes de que se acabe el tiempo
 • Colossal Cave: la aventura de texto original de 1977, con una barra de comandos táctil
 • Tafl: el juego de tablero vikingo, contra la computadora o contra un amigo
-• Minefield, Pentaprism, Trajectory, Babel Ear y más
+• Minefield, Tafl, Trajectory, Babel Ear y más
 
 Dale me gusta a tus favoritos, guárdalos en colecciones y vuelve cuando quieras. Los juegos que ya abriste funcionan sin conexión, y tu progreso queda en tu dispositivo.
 

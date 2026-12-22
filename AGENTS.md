@@ -49,7 +49,6 @@ Android app on the emulator (feed poster renders, game boots, real play works):
 |---|---|---|---|
 | `minefield` | Minefield (v2) | Godot | no-guess minesweeper |
 | `trajectory` | Trajectory | Godot | 30 levels, rocket follows y=p(x) |
-| `pentaprism` | Pentaprism | Godot | pentomino gem-drop, colour + row clears (not Tetris-like) |
 | `colossal-cave` | Colossal Cave | HTML/JS + wasm | Open Adventure 1.22 (BSD-2), touch shell |
 | `right-of-way` | Right of Way | Godot | v3: 227 sign images from 26 countries (`traffic_signs/`); image licences not cleared |
 | `sudoku` | Sudoku | Godot | 900 graded unique puzzles, daily |
@@ -97,6 +96,11 @@ Pipeline notes:
 - Agent capacity: Hermes uses the personal subscription OAuth `anthropic-oauth-3`
   (priority 0; `hermes auth priority anthropic anthropic-oauth-3 0` after any
   refresh). It rate-limits (429, multi-hour lockouts) with >2 parallel builders.
+
+**Prototypes (2026-12-22), HTML/JS + juice kit, NOT published yet:** `tubes` (ball sort),
+`circuit` (rotate wires to light lamps), `orbital` (one-tap orbit hopper), `fuse` (bomb maze vs
+critters), `fizz` (bubble shooter). Each has tests + smoke + poster; needs a playtest on a phone
+before `tools/publish_game.py`. Pentaprism removed 2026-12-22 (taken down in the catalog, source deleted).
 
 ## Next steps / ideas
 - Babel Ear: re-run `tools/verify_lang.py` + `curate.py build` to restore Arabic,
