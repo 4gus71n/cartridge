@@ -1,6 +1,8 @@
 # Building a Cartridge original — rules for every game
 
-Read this whole file before writing code. `games/minefield/` is the reference
+Read this whole file before writing code. **New games default to plain HTML/JS**
+(2026-12-22): copy `games/_template-html/` and see "Plain HTML/JS games" below.
+For Godot games, `games/minefield/` is the reference
 implementation: copy its structure (`project.godot`, `export_presets.cfg`,
 `scripts/settings.gd`, `i18n/strings.csv`, `tools/run_tests.sh`,
 `tests/*_check.gd`, `.gitignore`, `cartridge.json`, `smoke.json`) and adapt.
@@ -15,7 +17,7 @@ a zip and must work **fully offline**.
 - **Godot 4.7.2** (`godot` on PATH), **Compatibility renderer**, **Web export
   with thread support OFF** (`variant/thread_support=false`). Copy
   `games/minefield/export_presets.cfg` (keep `exclude_filter="tests/*, tools/*"`).
-  Exception: games explicitly assigned as plain HTML/JS (see below).
+  This applies only to Godot games; new games are plain HTML/JS (see below).
 - **Touch-first.** Every action must be possible with taps/swipes/long-press on
   a phone. No keyboard required, no hover, no right-click-only actions.
   Mouse must still work (desktop browser testing). Big hit targets (≥ 88 px at
@@ -97,8 +99,13 @@ a zip and must work **fully offline**.
 - Use your own scratch dir under `$TMPDIR` (never `/tmp` shared names: other
   agents run concurrently). Kill any Godot/Chromium process you start.
 
-## Plain HTML/JS games (only when assigned)
-Same rules, but: put sources in `games/<slug>/web/` (entry `index.html`,
+## Plain HTML/JS games (the default for new games)
+Start from `games/_template-html/` (copy the folder, follow its README). Game feel is
+not optional: use `games/_shared/juice.js` (sfx, haptics, particles, float text,
+shake, punch, tween) on every meaningful event and `juice.css` for the base theme.
+`tools/build.sh` copies both into the export; never fork them per game (improve the
+shared copy and run `node --test games/_shared/juice.test.js`). Keep rules in a pure
+`web/logic.js` tested with `node --test`. Same rules as above otherwise, and: put sources in `games/<slug>/web/` (entry `index.html`,
 relative paths, no CDN — vendor everything), add `tools/build.sh` that fills
 `games/<slug>/export/web/` (compiles if needed), and make `tools/run_tests.sh`
 run the game's tests (node is on PATH). `web_smoke.py` works the same.

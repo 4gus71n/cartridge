@@ -1,0 +1,8 @@
+{
+  "boot_wait_ms": 800,
+  "steps": [
+    {"tap": [0.5, 0.565], "wait": 400, "shot": "2-playing"},
+    {"tap": [0.05, 0.95], "wait": 200, "shot": "3-miss"},
+    {"wait": 4000, "shot": "4-game-over"}
+  ]
+}

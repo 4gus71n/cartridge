@@ -1,0 +1,15 @@
+{
+  "slug": "_template-html",
+  "version": 1,
+  "title": "Template",
+  "title_es": "Plantilla",
+  "description": "Tap the orb before it fades.",
+  "description_es": "Toca el orbe antes de que se apague.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["arcade"],
+  "poster_style": "TAP",
+  "accent_top": "#0F1115",
+  "accent_bottom": "#5A4A12"
+}
