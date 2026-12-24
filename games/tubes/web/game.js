@@ -8,7 +8,7 @@
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
   const { C, RAMPS } = Pixel;
   const BALLS = ['red', 'gold', 'green', 'blue', 'purple', 'orange', 'pink', 'cyan', 'gray', 'brown'].map(k => RAMPS[k]);
-  const BR = 5, BD = 2 * BR + 1, TW = BD + 4, TH = 4 * BD + 7; // ball radius/diameter, tube inner size
+  const BR = 4, BD = 2 * BR + 1, TW = BD + 4, TH = 4 * BD + 7; // ball radius/diameter, tube inner size
   const $ = id => document.getElementById(id);
   const cv = $('c'), fx = Pixel.particles();
   const ballSprites = BALLS.map(r => Pixel.sphere(BR, r, 3));
@@ -136,7 +136,7 @@
   syncMute();
   $('mute').onclick = () => { Juice.setMuted(!Juice.muted); syncMute(); Juice.sfx('tap'); };
 
-  const px = Pixel.screen(cv, 150);
+  const px = Pixel.screen(cv, 104);
   $('level').textContent = level;
   function frame(now) {
     const dt = Math.min(0.033, (now - (last || now)) / 1000); last = now;

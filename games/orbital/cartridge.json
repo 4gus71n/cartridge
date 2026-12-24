@@ -1,6 +1,6 @@
 {
   "slug": "orbital",
-  "version": 1,
+  "version": 2,
   "title": "Orbital",
   "title_es": "Orbital",
   "description": "Tap to break orbit and slingshot from planet to planet.",
@@ -8,7 +8,10 @@
   "author": "Cartridge Studio",
   "license": "All rights reserved",
   "orientation": "portrait",
-  "tags": ["arcade", "one-tap"],
+  "tags": [
+    "arcade",
+    "one-tap"
+  ],
   "poster_style": "TAP",
   "accent_top": "#05060A",
   "accent_bottom": "#173A6B"

@@ -6,7 +6,7 @@ const L = require('../web/logic.js');
 function blank() {
   const s = L.create(1, 1);
   s.grid = s.grid.map((c, i) => (c === 1 ? 1 : 0)); s.loot = {};
-  s.enemies = [{ x: 10, y: 12, tx: 10, ty: 12, speed: 0, dir: 'left' }]; // parked far away so the level isn't instantly clear
+  s.enemies = [{ x: 8, y: 10, tx: 8, ty: 10, speed: 0, dir: 'left' }]; // parked far away so the level isn't instantly clear
   return s;
 }
 const run = (s, secs, dir) => { for (let i = 0; i < secs * 60; i++) L.tick(s, 1 / 60, dir); };
@@ -62,7 +62,7 @@ test('moving onto a pillar is blocked, open tiles are walked', () => {
 test('picking up items grows bombs and range; killing all enemies clears', () => {
   const s = blank();
   s.items[L.idx(1, 0)] = 'fire'; s.items[L.idx(2, 0)] = 'bomb';
-  s.enemies = [{ x: 10, y: 12, tx: 10, ty: 12, speed: 0, dir: 'left' }];
+  s.enemies = [{ x: 8, y: 10, tx: 8, ty: 10, speed: 0, dir: 'left' }];
   run(s, 0.6, 'right');
   assert.strictEqual(s.player.range, 3);
   assert.strictEqual(s.player.max, 2);

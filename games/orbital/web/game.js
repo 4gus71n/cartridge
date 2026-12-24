@@ -143,6 +143,6 @@
   const syncMute = () => { $('mute').textContent = Juice.muted ? '🔇' : '🔊'; };
   syncMute();
   $('mute').onclick = () => { Juice.setMuted(!Juice.muted); syncMute(); Juice.sfx('tap'); };
-  const { g } = Pixel.screen(cv, 160, onResize);
+  const { g } = Pixel.screen(cv, 110, onResize);
   start(); requestAnimationFrame(frame);
 })();

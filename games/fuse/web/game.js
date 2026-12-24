@@ -1,4 +1,4 @@
-// Fuse renderer: 12-px tiles on a pixel canvas (games/DESIGN.md). Rules in logic.js.
+// Fuse renderer: 9×11 board of 12-px tiles, scaled to fit (high-DPI phones hide fractional scaling) (games/DESIGN.md). Rules in logic.js.
 (() => {
   const T = {
     en: { level: 'Level', score: 'Score', power: 'Bombs · Range', bomb: 'Bomb', died: 'Boom!', diedText: 'Caught in the blast.', retry: 'Try again',
@@ -50,7 +50,6 @@
   function fit() {
     const box = $('board').getBoundingClientRect();
     let k = Math.min((box.width - 12) / BW, (box.height - 8) / BH);
-    if (k >= 2) k = Math.floor(k); // whole-pixel scale when there's room
     cv.style.width = BW * k + 'px'; cv.style.height = BH * k + 'px';
   }
   const mid = v => Math.round((v + 0.5) * TS);

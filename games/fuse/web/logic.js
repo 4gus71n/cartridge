@@ -1,6 +1,6 @@
 // Fuse rules: pure, no DOM. Grid cells: 0 empty, 1 pillar, 2 crate. Positions are in tile units.
 (function (root) {
-  const W = 11, H = 13, FUSE = 2.2, FLAME = 0.5;
+  const W = 9, H = 11, FUSE = 2.2, FLAME = 0.5;
   const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   function rng(seed) { // mulberry32
     return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);

@@ -1,18 +1,18 @@
-# Cartridge design standard: "8-bit console" (v1, 2026-12-24)
+# Cartridge design standard: "8-bit console" (v1.1, 2026-12-24)
 
 Every HTML cartridge looks like it runs on the same imaginary 8-bit console. The kit does the
 work: `_shared/pixel.js` + `_shared/pixel.css` (look) and `_shared/juice.js` (sound, haptics, shake).
-Reference games: `orbital`, `tubes`, `fuse`.
+Reference games: `orbital`, `tubes`, `fuse`, `circuit`, `fizz`.
 
 ## Screen
-- Draw the game on a **low-res canvas** (~150–160 px across) scaled up with `image-rendering: pixelated`:
-  `Pixel.screen(canvas, 160)`, or a fixed board (Fuse: 11×13 tiles of 12 px) scaled to fit, whole-pixel scale when ≥ 2.
+- Draw the game on a **low-res canvas** (~104–110 px across: chunky, ~4 CSS px per pixel on a phone) scaled up with `image-rendering: pixelated`:
+  `Pixel.screen(canvas, 110)`, or a fixed board scaled to fit (Fuse 9×11 tiles of 12 px, Circuit 14-px tiles, Fizz 13-px bubbles).
 - Black background. Integer coordinates only (`Math.round`), no anti-aliasing, no gradients, no blur, no shadows.
 
 ## Colour
 - Only `Pixel.C` colours (a 24-colour NES-style palette). Shading uses a 4-step ramp from `Pixel.RAMPS`
   (shadow, dark, mid, light), mixed with 4×4 Bayer dithering (`Pixel.dither`, `Pixel.sphere`).
-- One **accent** per game (`--accent` in CSS, used by button shadows): Orbital sky, Tubes pink, Fuse red.
+- One **accent** per game (`--accent` in CSS, used by button shadows): Orbital sky, Tubes pink, Fuse red, Circuit gold, Fizz green.
 
 ## Shapes and sprites
 - Sprites are string art (`'..ww..'` rows + a colour map) drawn with `Pixel.sprite`. Characters 10×10 to 10×11,

@@ -1,6 +1,6 @@
 {
   "slug": "fuse",
-  "version": 1,
+  "version": 2,
   "title": "Fuse",
   "title_es": "Mecha",
   "description": "Drop bombs, blast crates, catch every critter in the blast.",
@@ -8,7 +8,11 @@
   "author": "Cartridge Studio",
   "license": "All rights reserved",
   "orientation": "portrait",
-  "tags": ["arcade", "action", "maze"],
+  "tags": [
+    "arcade",
+    "action",
+    "maze"
+  ],
   "poster_style": "TAP",
   "accent_top": "#0F1115",
   "accent_bottom": "#6B2D12"
