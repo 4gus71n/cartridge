@@ -47,3 +47,38 @@ Reference games: `orbital`, `tubes`, `fuse`, `circuit`, `fizz`.
 
 ## Difficulty
 - Level 1 teaches with a tiny version of the puzzle; level 2 must feel like a real step up (Tubes: 3 → 7 colours).
+
+---
+
+# Second house style: "Vector arcade" (v1, 2026-12-24)
+
+Glowing line art on black, like an early-80s vector monitor. Use it for action games where motion, speed and
+crisp shapes matter more than sprites. Kit: `_shared/vector.js` + `_shared/vector.css` (with `juice.js` for feel).
+Reference game: `drop-shift`.
+
+## Screen
+- **Full resolution**, not pixelated: `Vector.screen(canvas, onResize)` sizes the canvas to CSS px × devicePixelRatio
+  and pre-scales the context, so draw in CSS px. Pick a world width (Drop Shift: 380 units) and scale by `W / worldW`.
+- Black background. Each frame: `Vector.clear(g, w, h, 0.82)` (keeps a faint phosphor trail), then
+  `g.globalCompositeOperation = 'lighter'` (overlapping glow adds up) and `g.globalAlpha = Vector.flicker(now)`.
+- Hidden-line removal: fill solid objects with black (`source-over`) before stroking them, so distant layers don't
+  show through.
+
+## Strokes and colour
+- Everything is a stroke, no filled sprites. `Vector.glow` strokes each path twice: a wide translucent halo plus a
+  thin bright core. Helpers: `line`, `poly`, `rect`, `circle` (arcs too), `shape` (local points, rotated/scaled, several
+  polylines at once). Batch many small shapes into one path (or a `Path2D`) and glow it once.
+- Only `Vector.C` neon colours (green, cyan, magenta, yellow, orange, red, blue, white…); dim layers via
+  `Vector.rgba(c, a)`. One colour per meaning: in Drop Shift green = buildings, cyan = drone/info, yellow = money and
+  depots, magenta = the target and birds, red = danger.
+- Line widths 1–2.6 CSS px; glow halo is 4.5× the core.
+
+## Text
+- In the canvas: the stroke font, `Vector.text(g, str, x, y, size, color, {align})` (A–Z, 0–9, `. , : ! ? - + / ' % ( ) = $ < >`,
+  size = cap height). All caps; Spanish accents and ¡¿ fold to base glyphs. Fit long strings to the screen width.
+- DOM buttons: `vector.css` `.btn` = neon outline with a glow, uppercase monospace. Icons as inline SVG strokes.
+
+## Motion and feedback
+- Particles are short line sparks along their velocity: `Vector.sparks()` (`draw(g, width, map)` takes a world→screen map).
+- Same juice rules as the pixel style: every meaningful event gets sound + haptic + a visual; `Juice.shake(canvas)` for impacts.
+- Blink with `(now / ms | 0) % 2`, pulse with `sin(now / 150)`; dashed lines (`setLineDash`) for zones and guides.

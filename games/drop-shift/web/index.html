@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Drop Shift</title>
+<link rel="stylesheet" href="juice.css">
+<link rel="stylesheet" href="vector.css">
+<style>
+  canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #mute { position: fixed; top: calc(10px + env(safe-area-inset-top)); right: 12px; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; }
+  #mute svg { width: 26px; height: 26px; filter: drop-shadow(0 0 3px var(--accent)); }
+  #mute .off { display: none; } #mute.muted .on { display: none; } #mute.muted .off { display: inline; }
+  #play { position: fixed; left: 50%; top: 74%; transform: translateX(-50%); min-height: 60px; min-width: 240px; font-size: 20px; white-space: nowrap; }
+  #play:active { transform: translateX(-50%) scale(.96); }
+  #safe { position: fixed; top: 0; height: env(safe-area-inset-top); visibility: hidden; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="safe"></div>
+<button id="mute" class="btn" aria-label="Sound">
+  <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M3 9h5l6-5v18l-6-5H3z"/><path class="on" d="M18 9c2 2 2 6 0 8M21 6c4 4 4 10 0 14"/><path class="off" d="M18 9l6 8M24 9l-6 8"/>
+  </svg>
+</button>
+<button id="play" class="btn"></button>
+<script src="juice.js"></script>
+<script src="vector.js"></script>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

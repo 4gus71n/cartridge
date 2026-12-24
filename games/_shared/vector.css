@@ -1,0 +1,8 @@
+/* Cartridge vector UI (load after juice.css). Neon outlines on black; see games/DESIGN.md "Vector style". */
+:root { --bg: #000; --text: #eafff6; --muted: #7fd9c0; --accent: #3cf2ff; --bad: #ff3c4e; --good: #39ff88; --radius: 0; }
+body { font-family: ui-monospace, "SF Mono", Menlo, "Courier New", monospace; font-weight: 700; letter-spacing: 2px; }
+.btn { border-radius: 0; font-family: inherit; text-transform: uppercase; letter-spacing: 3px; background: transparent; color: var(--accent);
+  border: 2px solid var(--accent); box-shadow: 0 0 10px var(--accent), inset 0 0 8px var(--accent); text-shadow: 0 0 8px var(--accent); transition: none; }
+.btn.ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.btn:active { transform: scale(.96); filter: brightness(1.6); }
+[hidden] { display: none !important; }

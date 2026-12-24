@@ -1,0 +1,15 @@
+{
+  "slug": "drop-shift",
+  "version": 1,
+  "title": "Drop Shift",
+  "title_es": "Turno de Entrega",
+  "description": "Fly a delivery drone through the city and dock at lit windows before time runs out.",
+  "description_es": "Pilotea un dron de reparto por la ciudad y entrega en ventanas encendidas antes de que se acabe el tiempo.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["arcade", "flying", "physics"],
+  "poster_style": "TAP",
+  "accent_top": "#000000",
+  "accent_bottom": "#3A0A4A"
+}

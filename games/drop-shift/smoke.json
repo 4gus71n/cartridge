@@ -1,0 +1,10 @@
+{
+  "boot_wait_ms": 1000,
+  "steps": [
+    {"tap": [0.5, 0.775], "wait": 900, "shot": "2-pickup"},
+    {"hold": [0.5, 0.36], "ms": 1400, "wait": 100, "shot": "3-climb"},
+    {"hold": [0.78, 0.47], "ms": 1500, "wait": 100, "shot": "4-cruise"},
+    {"hold": [0.22, 0.47], "ms": 900, "wait": 1500, "shot": "5-drop"},
+    {"wait": 4000, "shot": "6-later"}
+  ]
+}

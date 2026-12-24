@@ -103,7 +103,8 @@ a zip and must work **fully offline**.
 Start from `games/_template-html/` (copy the folder, follow its README). Game feel is
 not optional: use `games/_shared/juice.js` (sfx, haptics, particles, float text,
 shake, punch, tween) on every meaningful event, and follow the look in `games/DESIGN.md`
-(`_shared/pixel.js` + `pixel.css`, loaded after `juice.css`).
+(`_shared/pixel.js` + `pixel.css`, loaded after `juice.css`), or the second house style "Vector arcade"
+(`_shared/vector.js` + `vector.css`, reference `drop-shift`).
 `tools/build.sh` copies both into the export; never fork them per game (improve the
 shared copy and run `node --test games/_shared/juice.test.js`). Keep rules in a pure
 `web/logic.js` tested with `node --test`. Same rules as above otherwise, and: put sources in `games/<slug>/web/` (entry `index.html`,

@@ -1,0 +1,10 @@
+{
+  "locale": "es-ES",
+  "boot_wait_ms": 1000,
+  "steps": [
+    {"tap": [0.5, 0.775], "wait": 900, "shot": "2-pickup"},
+    {"hold": [0.5, 0.36], "ms": 1200, "wait": 100, "shot": "3-climb"},
+    {"wait": 9000, "shot": "4-fall"},
+    {"wait": 20000, "shot": "5-over"}
+  ]
+}
