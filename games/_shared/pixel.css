@@ -1,0 +1,17 @@
+/* Cartridge retro UI (load after juice.css). See games/DESIGN.md. */
+:root { --bg: #000; --text: #fcfcfc; --muted: #bcbcbc; --line: #fcfcfc; --accent: #3cbcfc; --bad: #f83800; --good: #58d854; --radius: 0; }
+body { font-family: ui-monospace, "SF Mono", Menlo, "Courier New", monospace; font-weight: 700; letter-spacing: 1px; }
+canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+.btn { border-radius: 0; font-family: inherit; text-transform: uppercase; letter-spacing: 2px;
+  background: var(--text); color: #000; border: 0; box-shadow: 5px 5px 0 var(--accent); transition: none; }
+.btn.ghost { background: #000; color: var(--text); border: 3px solid var(--text); box-shadow: 4px 4px 0 var(--accent); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--accent); filter: none; }
+.btn:disabled { opacity: .35; }
+.panel { border-radius: 0; background: #000; border: 3px solid var(--text); box-shadow: 6px 6px 0 var(--accent); }
+.hud { text-transform: uppercase; font-size: 13px; color: var(--muted); } .hud b { display: block; font-size: 24px; color: var(--text); }
+.overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: rgba(0, 0, 0, .72); text-transform: uppercase; text-align: center; padding: 24px; }
+.overlay h2 { margin: 0; font-size: 30px; letter-spacing: 3px; color: var(--accent); text-shadow: 4px 4px 0 #000; }
+.overlay p { margin: 0; color: var(--text); font-size: 17px; }
+.blink { animation: px-blink 1s steps(1) infinite; } @keyframes px-blink { 50% { opacity: 0; } }
+[hidden] { display: none !important; }

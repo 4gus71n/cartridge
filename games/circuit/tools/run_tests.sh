@@ -8,6 +8,6 @@ done
 for f in web/*.js tests/*.js; do node --check "$f" || rc=1; done
 node -e 'for (const f of ["cartridge.json","smoke.json"]) JSON.parse(require("fs").readFileSync(f))' || rc=1
 if grep -nE '(src|href)="(https?:)?//' web/index.html; then echo "index.html references the network"; rc=1; fi
-node --test tests/*.test.js ../_shared/juice.test.js || rc=1
+node --test tests/*.test.js ../_shared/*.test.js || rc=1
 [ $rc -eq 0 ] && echo GREEN || echo RED
 exit $rc

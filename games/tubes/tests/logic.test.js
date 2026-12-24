@@ -24,8 +24,8 @@ test('levels are deterministic, solvable, and the solution really solves them', 
   }
 });
 
-test('difficulty grows to 9 colours and stops', () => {
+test('level 1 is a 3-colour tutorial, then difficulty jumps and caps at 10', () => {
   assert.strictEqual(L.colorsFor(1), 3);
-  assert.ok(L.colorsFor(10) > L.colorsFor(1));
-  assert.strictEqual(L.colorsFor(500), 9);
+  assert.ok(L.colorsFor(2) >= 7);
+  assert.strictEqual(L.colorsFor(500), 10);
 });

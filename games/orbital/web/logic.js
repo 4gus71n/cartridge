@@ -7,17 +7,45 @@
   }
 
   // Planets get smaller, catch zones tighter and drift faster as the score climbs.
+  // From the 2nd hop on, some get a guard ring just outside the catch zone: circling UFOs or an
+  // asteroid belt with one gap. It only hurts a ship in flight, so it must be timed on the way in and out.
   function planet(r, prev, n) {
     const size = Math.max(14, 30 - n * 0.6) + r() * 8;
     const gap = 190 + r() * 80 + Math.min(n, 30) * 2;
     const x = 70 + r() * (W - 140);
-    return { x, y: prev ? prev.y - gap : 0, r: size, orbit: size + 26, catch: size + Math.max(40, 78 - n * 1.5),
-      vx: n > 6 ? (r() < 0.5 ? -1 : 1) * Math.min(90, 20 + n * 3) : 0, hue: Math.floor(r() * 360) };
+    const p = { x, y: prev ? prev.y - gap : 0, r: size, orbit: size + 26, catch: size + Math.max(40, 78 - n * 1.5),
+      vx: n > 6 ? (r() < 0.5 ? -1 : 1) * Math.min(90, 20 + n * 3) : 0, hue: Math.floor(r() * 360), look: Math.floor(r() * 3), hazard: null };
+    if (n >= 2 && !(prev && prev.hazard) && r() < Math.min(0.6, 0.25 + n * 0.02)) {
+      const dir = r() < 0.5 ? -1 : 1, rad = p.catch + 8;
+      p.hazard = r() < 0.5
+        ? { kind: 'ufo', rad, n: n < 10 ? 1 : 2, speed: dir * (1.1 + r() * 0.6 + Math.min(n, 30) * 0.02), phase: r() * 6.28 }
+        : belt(rad, Math.max(0.75, 1.3 - n * 0.02), dir * (0.45 + r() * 0.35), r() * 6.28);
+    }
+    return p;
+  }
+
+  // Rocks every 14 units: closer than a rock's hit reach, so the gap is the only way through.
+  function belt(rad, gap, speed, phase) {
+    return { kind: 'belt', rad, n: Math.ceil((Math.PI * 2 - gap) * rad / 14) + 1, gap, speed, phase };
+  }
+
+  // World positions of a planet's hazards at time t: [{ x, y, size }].
+  function hazards(p, t) {
+    const h = p.hazard;
+    if (!h) return [];
+    const a0 = h.phase + h.speed * t, out = [];
+    if (h.kind === 'ufo') {
+      for (let i = 0; i < h.n; i++) { const a = a0 + i * Math.PI; out.push({ x: p.x + Math.cos(a) * h.rad, y: p.y + Math.sin(a) * h.rad, size: 8 }); }
+    } else {
+      const span = Math.PI * 2 - h.gap; // rocks spread over the ring minus the gap
+      for (let i = 0; i < h.n; i++) { const a = a0 + h.gap / 2 + span * i / (h.n - 1); out.push({ x: p.x + Math.cos(a) * h.rad, y: p.y + Math.sin(a) * h.rad, size: 6 }); }
+    }
+    return out;
   }
 
   function create(seed) {
     const r = rng(seed);
-    const s = { r, planets: [], cur: 0, score: 0, dead: false, perfect: false, events: [],
+    const s = { r, t: 0, planets: [], cur: 0, score: 0, dead: false, perfect: false, events: [],
       ship: { mode: 'orbit', a: Math.PI / 2, dir: 1, rad: 0, x: 0, y: 0, vx: 0, vy: 0 } };
     s.planets.push(planet(r, null, 0));
     s.planets[0].x = W / 2; s.planets[0].vx = 0;
@@ -44,6 +72,7 @@
   // Advances the world by dt seconds. Pushes 'capture' | 'crash' | 'lost' into s.events.
   function step(s, dt) {
     if (s.dead) return;
+    s.t += dt;
     for (const p of s.planets) if (p.vx) { p.x += p.vx * dt; if (p.x < 40 || p.x > W - 40) p.vx *= -1; }
     const sh = s.ship;
     if (sh.mode === 'orbit') {
@@ -54,6 +83,9 @@
       return;
     }
     sh.x += sh.vx * dt; sh.y += sh.vy * dt; sh.flown += SPEED * dt;
+    for (const p of s.planets) for (const h of hazards(p, s.t)) {
+      if (Math.hypot(sh.x - h.x, sh.y - h.y) < h.size + 4) { s.dead = true; s.hitBy = p.hazard.kind; s.events.push('crash'); return; }
+    }
     for (let i = 0; i < s.planets.length; i++) {
       if (i === sh.from) continue;
       const p = s.planets[i], dx = sh.x - p.x, dy = sh.y - p.y, d = Math.hypot(dx, dy);
@@ -72,7 +104,7 @@
     if (sh.x < -20 || sh.x > W + 20 || sh.flown > 700) { s.dead = true; s.events.push('lost'); }
   }
 
-  const Logic = { W, SPEED, rng, create, launch, step };
+  const Logic = { W, SPEED, rng, planet, belt, create, launch, step, hazards };
   root.Logic = Logic;
   if (typeof module !== 'undefined') module.exports = Logic;
 })(typeof window !== 'undefined' ? window : globalThis);

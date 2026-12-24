@@ -5,7 +5,8 @@
     return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
       t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   }
-  const colorsFor = level => Math.min(9, 3 + Math.floor((level - 1) / 3));
+  // Level 1 teaches the rules with 3 colours; from level 2 it jumps to 7 and climbs to 10.
+  const colorsFor = level => (level <= 1 ? 3 : level === 2 ? 7 : level <= 4 ? 8 : level <= 7 ? 9 : 10);
   const top = t => t[t.length - 1];
   const canMove = (s, a, b) => a !== b && s[a].length > 0 && s[b].length < CAP && (s[b].length === 0 || top(s[b]) === top(s[a]));
   const move = (s, a, b) => { const n = s.map(t => t.slice()); n[b].push(n[a].pop()); return n; };
