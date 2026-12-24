@@ -10,16 +10,21 @@ test('every palette and ramp colour is a hex colour; ramps have 4 steps', () => 
   for (const r of Object.values(Pixel.RAMPS)) { assert.strictEqual(r.length, 4); r.forEach(c => assert.match(c, /^#[0-9a-f]{6}$/)); }
 });
 
-test('bitmap text: accents fold to base letters, width is 4 px per glyph minus 1', () => {
+test('font: accents and icons have glyphs, lowercase falls back to capitals, width counts glyph widths', () => {
+  for (const ch of 'ÁÉÍÓÚÑÜ¡¿') assert.ok(Pixel.GLYPHS[ch], ch);
+  for (const ch of Object.values(Pixel.ICON)) assert.strictEqual(Pixel.GLYPHS[ch].length, 7);
   const a = fakeCtx(), b = fakeCtx();
-  Pixel.text(a, '¡Ñandú!', 0, 0); Pixel.text(b, '!NANDU!', 0, 0);
+  Pixel.text(a, 'hola', 0, 0); Pixel.text(b, 'HOLA', 0, 0);
   assert.ok(a.n > 0); assert.strictEqual(a.n, b.n);
-  assert.strictEqual(Pixel.textWidth('ABC'), 11);
-  assert.strictEqual(Pixel.textWidth('ABC', 2), 22);
+  assert.strictEqual(Pixel.textWidth('AB'), 6 + 1 + 6);
+  assert.strictEqual(Pixel.textWidth('AB', 2), 26);
 });
 
-test('every font glyph is 5 rows of 3-bit masks', () => {
-  for (const [ch, rows] of Object.entries(Pixel.FONT)) { assert.strictEqual(rows.length, 5, ch); rows.forEach(m => assert.ok(m >= 0 && m <= 7, ch)); }
+test('every glyph is a rectangle of # and . rows: 7 tall, 8 with a descender, 9 with an accent', () => {
+  for (const [ch, rows] of Object.entries(Pixel.GLYPHS)) {
+    assert.ok([7, 8, 9].includes(rows.length), ch);
+    rows.forEach(r => { assert.match(r, /^[#.]+$/, ch); assert.strictEqual(r.length, rows[0].length, ch); });
+  }
 });
 
 test('particles move, fade and die', () => {

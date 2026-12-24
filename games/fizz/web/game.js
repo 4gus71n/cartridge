@@ -137,7 +137,7 @@
   });
   cv.addEventListener('pointercancel', () => { aim = null; downAt = null; });
   $('go').onclick = () => { Juice.sfx('whoosh'); start(); };
-  const syncMute = () => { $('mute').textContent = Juice.muted ? '🔇' : '🔊'; };
+  const syncMute = () => { $('mute').textContent = Juice.muted ? Pixel.ICON.soundOff : Pixel.ICON.soundOn; };
   syncMute();
   $('mute').onclick = () => { Juice.setMuted(!Juice.muted); syncMute(); Juice.sfx('tap'); };
   addEventListener('resize', fit);

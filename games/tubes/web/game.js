@@ -132,7 +132,7 @@
   $('next').onclick = () => { $('win').hidden = true; Juice.sfx('whoosh'); $('level').textContent = level; };
   $('undo').onclick = () => { if (!history.length || fly) return; state = history.pop(); moves = history.length; sel = -1; save(); Juice.sfx('tap', { pitch: 0.7 }); };
   $('restart').onclick = () => { if (!history.length || fly) return; state = history[0]; history = []; moves = 0; sel = -1; save(); Juice.sfx('whoosh'); };
-  const syncMute = () => { $('mute').textContent = Juice.muted ? '🔇' : '🔊'; };
+  const syncMute = () => { $('mute').textContent = Juice.muted ? Pixel.ICON.soundOff : Pixel.ICON.soundOn; };
   syncMute();
   $('mute').onclick = () => { Juice.setMuted(!Juice.muted); syncMute(); Juice.sfx('tap'); };
 

@@ -21,9 +21,17 @@ Reference games: `orbital`, `tubes`, `fuse`, `circuit`, `fizz`.
 - Round things (planets, balls) come from `Pixel.sphere(radius, ramp, look)`, prerendered and cached.
 
 ## Text
-- In the canvas: the 3×5 bitmap font, `Pixel.text` (scale 1 for labels and floating "+100", 3 for a big score).
-  Accents fold to plain letters (Spanish works).
-- DOM UI (HUD, buttons, overlays): `pixel.css` = bold monospace, UPPERCASE, letter-spaced.
+- One typeface everywhere: **Cartridge Pixel**, our own arcade font (6×7 bold capitals, Spanish accents, ¡¿).
+  Source of truth: `tools/build_pixel_font.py` → `_shared/cartridge-pixel.woff` (web), `.ttf` (Godot), and the
+  glyph table inside `_shared/pixel.js`. Lowercase renders as capitals. Edit glyphs there, then rerun the script.
+- In the canvas: `Pixel.text(g, str, x, y, scale, colour)` (scale 1 for labels and "+100", 2 for a big score).
+- DOM UI: `pixel.css` loads the font. Font sizes in multiples of 8 px (16 body/buttons, 24 HUD values, 32 titles).
+
+## Icons
+- **No emoji.** Icons are glyphs in the same font (Private Use Area), so they're crisp and match the type:
+  `Pixel.ICON.soundOn/soundOff/undo/restart/up/down/left/right/bomb/fire/pause/play/home/star/heart/check/close/menu/flag/mine`.
+- DOM: `<button class="btn ghost icon">&#xE000;</button>` (code points in the script), or set
+  `textContent = Pixel.ICON.soundOff`. Canvas: `Pixel.text(g, Pixel.ICON.bomb, ...)`.
 
 ## UI chrome
 - Buttons are square: `.btn` (white fill) or `.btn.ghost` (black, white border), 4–5 px hard offset shadow in the

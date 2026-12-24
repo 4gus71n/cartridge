@@ -131,8 +131,8 @@
     }
     fx.draw(g);
     for (const tx of texts) Pixel.text(g, tx.str, Math.round(tx.x - Pixel.textWidth(tx.str) / 2), Math.round(tx.y), 1, tx.c);
-    Pixel.text(g, s.score, 6, 6, 3, C.white);
-    Pixel.text(g, `HI ${best}`, 6, 26, 1, C.silver);
+    Pixel.text(g, s.score, 5, 5, 2, C.white);
+    Pixel.text(g, `HI ${best}`, 5, 22, 1, C.silver);
   }
 
   addEventListener('pointerdown', e => {
@@ -140,7 +140,7 @@
     if (Logic.launch(s)) { $('hint').hidden = true; Juice.sfx('whoosh'); Juice.haptic('light'); }
   });
   $('again').onclick = () => { Juice.sfx('tap'); start(); };
-  const syncMute = () => { $('mute').textContent = Juice.muted ? '🔇' : '🔊'; };
+  const syncMute = () => { $('mute').textContent = Juice.muted ? Pixel.ICON.soundOff : Pixel.ICON.soundOn; };
   syncMute();
   $('mute').onclick = () => { Juice.setMuted(!Juice.muted); syncMute(); Juice.sfx('tap'); };
   const { g } = Pixel.screen(cv, 110, onResize);

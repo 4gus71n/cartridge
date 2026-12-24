@@ -17,10 +17,10 @@
   #pad { display: flex; align-items: center; justify-content: space-between; padding: 10px 26px 26px; }
   #dpad { position: relative; width: 168px; height: 168px; touch-action: none; }
   #dpad i { position: absolute; width: 56px; height: 56px; background: #000; border: 3px solid var(--text); box-shadow: 4px 4px 0 var(--accent);
-    display: flex; align-items: center; justify-content: center; color: var(--text); font-style: normal; font-size: 20px; }
+    display: flex; align-items: center; justify-content: center; color: var(--text); font-style: normal; font-size: 24px; }
   #dpad i.on { background: var(--text); color: #000; transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--accent); }
   #dpad .u { left: 56px; top: 0; } #dpad .d { left: 56px; bottom: 0; } #dpad .l { left: 0; top: 56px; } #dpad .r { right: 0; top: 56px; }
-  #bomb { width: 112px; height: 112px; padding: 0; font-size: 18px; background: var(--accent); color: #fcfcfc; box-shadow: 6px 6px 0 #fcfcfc; }
+  #bomb { width: 112px; height: 112px; padding: 0; font-size: 16px; background: var(--accent); color: #fcfcfc; box-shadow: 6px 6px 0 #fcfcfc; }
   #bomb:active { box-shadow: 2px 2px 0 #fcfcfc; }
 </style>
 </head>
@@ -30,12 +30,12 @@
     <div class="hud"><span data-i18n="level"></span><b id="level">1</b></div>
     <div class="hud"><span data-i18n="score"></span><b id="score">0</b></div>
     <div class="hud grow"><span data-i18n="power"></span><b id="power"></b></div>
-    <button id="mute" class="btn ghost" aria-label="Sound">🔊</button>
+    <button id="mute" class="btn ghost icon" aria-label="Sound">&#xE000;</button>
   </header>
   <div id="board"><canvas id="c"></canvas></div>
   <div id="pad">
-    <div id="dpad"><i class="u">▲</i><i class="d">▼</i><i class="l">◀</i><i class="r">▶</i></div>
-    <button id="bomb" class="btn" aria-label="Bomb" data-i18n="bomb"></button>
+    <div id="dpad"><i class="u">&#xE004;</i><i class="d">&#xE005;</i><i class="l">&#xE006;</i><i class="r">&#xE007;</i></div>
+    <button id="bomb" class="btn" aria-label="Bomb"><span class="icon">&#xE008;</span><br><span data-i18n="bomb"></span></button>
   </div>
 </div>
 <section id="over" class="overlay" hidden>

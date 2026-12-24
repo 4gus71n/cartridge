@@ -1,9 +1,9 @@
 // Fuse renderer: 9×11 board of 12-px tiles, scaled to fit (high-DPI phones hide fractional scaling) (games/DESIGN.md). Rules in logic.js.
 (() => {
   const T = {
-    en: { level: 'Level', score: 'Score', power: 'Bombs · Range', bomb: 'Bomb', died: 'Boom!', diedText: 'Caught in the blast.', retry: 'Try again',
+    en: { level: 'Level', score: 'Score', power: 'Power', bomb: 'Bomb', died: 'Boom!', diedText: 'Caught in the blast.', retry: 'Try again',
       clear: 'Cleared!', clearText: 'Every critter caught.', next: 'Next level' },
-    es: { level: 'Nivel', score: 'Puntos', power: 'Bombas · Alcance', bomb: 'Bomba', died: '¡Bum!', diedText: 'Te alcanzó la explosión.', retry: 'Reintentar',
+    es: { level: 'Nivel', score: 'Puntos', power: 'Poder', bomb: 'Bomba', died: '¡Bum!', diedText: 'Te alcanzó la explosión.', retry: 'Reintentar',
       clear: '¡Superado!', clearText: 'Atrapaste a todos los bichos.', next: 'Siguiente nivel' },
   };
   const t = T[(navigator.language || 'en').slice(0, 2)] || T.en;
@@ -25,9 +25,7 @@
       '...pppp...', '.pppppppp.', 'pppppppppp', 'ppeepeeppp', 'ppexpexppp', 'pppppppppp', 'qqqqqqqqqq', 'qq.qq.qq.q'], [
       '...pppp...', '.pppppppp.', 'pppppppppp', 'pppeepeepp', 'pppexpexpp', 'pppppppppp', 'qqqqqqqqqq', '.qq.qq.qq.']],
     bomb: ['......g...', '.....k....', '...kkkk...', '..kkkkkk..', '.kkyykkkk.', '.kkykkkkk.', '.kkkkkkkk.', '.kkkkkkkk.', '..kkkkkk..', '...kkkk...'],
-    iconBomb: ['...g..', '..k...', '.kkkk.', 'kykkkk', 'kkkkkk', '.kkkk.'],
-    iconFire: ['..o...', '.oo.o.', '.ogoo.', 'ogggo.', 'ogwgo.', '.ooo..'],
-  };
+      };
 
   // Static tiles prerendered once.
   function tile(paint) { const c = document.createElement('canvas'); c.width = c.height = TS; const tg = c.getContext('2d'); paint((x, y, col) => { tg.fillStyle = col; tg.fillRect(x, y, 1, 1); }); return c; }
@@ -46,7 +44,7 @@
     texts = [];
     $('level').textContent = level; $('over').hidden = true; hud(); fit();
   }
-  function hud() { $('score').textContent = total + s.score; $('power').textContent = `${s.player.max} · ${s.player.range}`; }
+  function hud() { $('score').textContent = total + s.score; $('power').textContent = `${Pixel.ICON.bomb}${s.player.max} ${Pixel.ICON.fire}${s.player.range}`; }
   function fit() {
     const box = $('board').getBoundingClientRect();
     let k = Math.min((box.width - 12) / BW, (box.height - 8) / BH);
@@ -67,7 +65,7 @@
       texts.push({ x, y: y - 8, str: '+100', c: C.gold, life: 0.9 });
     } else if (e.item) {
       Juice.sfx('coin'); Juice.haptic('success'); Juice.punch($('power'), 1.4);
-      texts.push({ x: mid(s.player.x), y: mid(s.player.y) - 10, str: e.item === 'bomb' ? '+1 BOMB' : '+1 FIRE', c: C.white, life: 0.9 });
+      texts.push({ x: mid(s.player.x), y: mid(s.player.y) - 10, str: e.item === 'bomb' ? `+1 ${Pixel.ICON.bomb}` : `+1 ${Pixel.ICON.fire}`, c: C.white, life: 0.9 });
     }
     hud();
   }
@@ -89,7 +87,7 @@
       const item = s.items[Logic.idx(x, y)];
       if (item) {
         g.fillStyle = f ? C.blue : C.navy; g.fillRect(x * TS + 1, y * TS + 1, TS - 2, TS - 2);
-        Pixel.sprite(g, item === 'bomb' ? SPR.iconBomb : SPR.iconFire, x * TS + 6, y * TS + 6, COL);
+        Pixel.text(g, item === 'bomb' ? Pixel.ICON.bomb : Pixel.ICON.fire, x * TS + 3, y * TS + 3, 1, item === 'bomb' ? C.white : C.gold);
       }
     }
     for (const fl of s.flames) { // outer orange, gold, white core; flickers
@@ -136,7 +134,7 @@
   dpad.addEventListener('pointerup', release); dpad.addEventListener('pointercancel', release);
   $('bomb').addEventListener('pointerdown', e => { e.preventDefault(); if (!Logic.dropBomb(s)) Juice.sfx('error'); });
   $('go').onclick = () => { Juice.sfx('whoosh'); start(); };
-  const syncMute = () => { $('mute').textContent = Juice.muted ? '🔇' : '🔊'; };
+  const syncMute = () => { $('mute').textContent = Juice.muted ? Pixel.ICON.soundOff : Pixel.ICON.soundOn; };
   syncMute();
   $('mute').onclick = () => { Juice.setMuted(!Juice.muted); syncMute(); Juice.sfx('tap'); };
   addEventListener('resize', fit);

@@ -10,22 +10,21 @@
 <style>
   #app { position: relative; height: 100%; display: flex; flex-direction: column; }
   header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; }
-  .stat { font-size: 15px; color: var(--muted); } .stat b { display: block; font-size: 30px; color: var(--text); }
   #field { position: relative; flex: 1; }
   #orb { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 0;
     background: radial-gradient(circle at 35% 30%, #fff6d5, var(--accent) 45%, #b8860b); box-shadow: 0 0 40px var(--accent); }
   #over { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
     background: rgba(15,17,21,.86); text-align: center; }
-  #over h1 { margin: 0; font-size: 44px; } #over p { margin: 0; color: var(--muted); }
+  #over h1 { margin: 0; font-size: 32px; font-weight: 400; } #over p { margin: 0; color: var(--muted); }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <div id="app">
   <header>
-    <div class="stat"><span data-i18n="score"></span><b id="score">0</b></div>
-    <div class="stat" style="text-align:right"><span data-i18n="best"></span><b id="best">0</b></div>
-    <button id="mute" class="btn ghost" aria-label="Sound">🔊</button>
+    <div class="hud"><span data-i18n="score"></span><b id="score">0</b></div>
+    <div class="hud" style="text-align:right"><span data-i18n="best"></span><b id="best">0</b></div>
+    <button id="mute" class="btn ghost icon" aria-label="Sound">&#xE000;</button>
   </header>
   <main id="field"><button id="orb" aria-label="Orb" hidden></button></main>
   <section id="over">

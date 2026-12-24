@@ -12,7 +12,7 @@
   const BEST_KEY = 'template.best'; // unique per game: every cartridge shares one origin
   let score = 0, streak = 0, shownAt = 0, timer = 0;
   $('best').textContent = localStorage.getItem(BEST_KEY) || 0;
-  const syncMute = () => { $('mute').textContent = Juice.muted ? '🔇' : '🔊'; };
+  const syncMute = () => { $('mute').textContent = Juice.muted ? Pixel.ICON.soundOff : Pixel.ICON.soundOn; };
   syncMute();
   $('mute').onclick = () => { Juice.setMuted(!Juice.muted); syncMute(); Juice.sfx('tap'); };
 

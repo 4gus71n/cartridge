@@ -98,7 +98,7 @@
   }
 
   $('next').onclick = () => { $('win').hidden = true; Juice.sfx('whoosh'); newLevel(); };
-  const syncMute = () => { $('mute').textContent = Juice.muted ? '🔇' : '🔊'; };
+  const syncMute = () => { $('mute').textContent = Juice.muted ? Pixel.ICON.soundOff : Pixel.ICON.soundOn; };
   syncMute();
   $('mute').onclick = () => { Juice.setMuted(!Juice.muted); syncMute(); Juice.sfx('tap'); };
   addEventListener('resize', fit);
