@@ -1,6 +1,6 @@
 {
   "slug": "circuit",
-  "version": 3,
+  "version": 4,
   "title": "Circuit",
   "title_es": "Circuito",
   "description": "Rotate the wires until every lamp lights up.",
