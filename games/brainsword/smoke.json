@@ -1,0 +1,57 @@
+{
+ "boot_wait_ms": 900,
+ "steps": [
+  {
+   "wait": 200,
+   "shot": "1-menu"
+  },
+  {
+   "tap": [
+    0.5,
+    0.46
+   ],
+   "wait": 900,
+   "shot": "2-map"
+  },
+  {
+   "tap": [
+    0.84,
+    0.94
+   ],
+   "wait": 1200,
+   "shot": "3-doors"
+  },
+  {
+   "tap": [
+    0.3,
+    0.55
+   ],
+   "wait": 900,
+   "shot": "4-fight"
+  },
+  {
+   "tap": [
+    0.3,
+    0.94
+   ],
+   "wait": 300,
+   "shot": "5-fifty"
+  },
+  {
+   "tap": [
+    0.5,
+    0.875
+   ],
+   "wait": 350,
+   "shot": "6-answered"
+  },
+  {
+   "wait": 1800,
+   "shot": "7-next"
+  },
+  {
+   "wait": 21000,
+   "shot": "8-timeout"
+  }
+ ]
+}

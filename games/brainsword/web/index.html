@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Brainsword</title>
+<link rel="stylesheet" href="juice.css">
+<link rel="stylesheet" href="pixel.css">
+<style>
+  :root { --accent: #fca044; }
+  #app { height: 100%; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 10px; padding: 10px 10px 6px; }
+  header .grow { flex: 1; }
+  .stat { font-size: 16px; white-space: nowrap; } .stat i { font-style: normal; } .stat .hp { color: var(--bad); } .stat .gold { color: #f8b800; }
+  #stage { flex: 1; min-height: 0; position: relative; }
+  body.fight #stage { flex: 0 0 34%; }
+  #c, #f { display: block; width: 100%; height: 100%; } #f, body.fight #c { display: none; } body.fight #f { display: block; }
+  #quiz { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 6px 12px 0; min-height: 0; }
+  .qhead { display: flex; justify-content: space-between; gap: 8px; font-size: 16px; text-transform: uppercase; } #qcat { color: var(--accent); } #qmon { color: var(--muted); text-align: right; }
+  #qtext { margin: 0; font-size: 16px; line-height: 24px; text-transform: uppercase; min-height: 72px; }
+  #answers { display: grid; gap: 10px; margin-top: auto; }
+  #answers .btn { min-height: 56px; padding: 6px 12px; line-height: 20px; text-align: left; background: #000; color: var(--text);
+    border: 3px solid var(--text); box-shadow: 4px 4px 0 var(--accent); }
+  #answers .btn.good { background: #58d854; color: #000; border-color: #58d854; }
+  #answers .btn.bad { background: #f83800; color: #fcfcfc; border-color: #f83800; }
+  #answers .btn.dim { opacity: .3; }
+  #answers .btn:disabled { opacity: 1; } #answers .btn.gone { visibility: hidden; }
+  footer { display: flex; align-items: center; gap: 10px; padding: 12px 12px 16px; }
+  footer .grow { flex: 1; }
+  .item { min-width: 64px; height: 56px; padding: 0 8px; display: flex; align-items: center; gap: 4px; font-size: 16px; }
+  .item canvas, .spr { image-rendering: pixelated; }
+  #go { height: 56px; min-width: 120px; font-size: 16px; }
+  .overlay { z-index: 5; gap: 14px; } .overlay .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .overlay h1 { margin: 0; font-size: 32px; font-weight: 400; color: var(--accent); text-shadow: 4px 4px 0 #000; }
+  .overlay .btn { min-width: 220px; min-height: 52px; }
+  .overlay .small { font-size: 16px; color: var(--muted); }
+  #doors .door { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 140px; width: 140px; padding: 12px 6px; height: auto; }
+  #shop .btn { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-width: 260px; }
+  #menu { background: #000; }
+  .lang { min-width: 0 !important; width: 64px; }
+  .boss h1 { color: #f83800; animation: px-blink .3s steps(1) 4; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="stat"><i class="hp">&#xE00D;</i><b id="hp">60/60</b></div>
+    <div class="stat"><i class="gold">$</i><b id="gold">0</b></div>
+    <div class="stat grow"><i>&#xE00C;</i><b id="score">0</b></div>
+    <div class="stat"><b id="lv">LV1</b></div>
+    <button id="mute" class="btn ghost icon" aria-label="Sound">&#xE000;</button>
+  </header>
+  <div id="stage"><canvas id="c"></canvas><canvas id="f"></canvas></div>
+  <section id="quiz" hidden>
+    <div class="qhead"><span id="qcat"></span><span id="qmon"></span></div>
+    <p id="qtext"></p>
+    <div id="answers"></div>
+  </section>
+  <footer>
+    <button class="btn ghost item" data-item="potion" aria-label="Potion"></button>
+    <button class="btn ghost item" data-item="fifty" aria-label="50/50"></button>
+    <button class="btn ghost item" data-item="skip" aria-label="Skip"></button>
+    <span class="grow"></span>
+    <button id="go" class="btn"></button>
+  </footer>
+</div>
+<section id="menu" class="overlay"></section>
+<section id="panel" class="overlay" hidden></section>
+<script src="juice.js"></script>
+<script src="pixel.js"></script>
+<script src="logic.js"></script>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
