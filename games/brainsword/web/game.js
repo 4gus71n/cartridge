@@ -3,14 +3,13 @@
   const { C } = Pixel;
   const $ = id => document.getElementById(id);
   const BANK = Logic.loadBank(BRAINSWORD_Q), BYID = new Map(BANK.map(q => [q.id, q]));
-  const K = { run: 'brainsword.run', daily: 'brainsword.dailyRun', best: 'brainsword.best', dbest: 'brainsword.dailyBest', seen: 'brainsword.seen', lang: 'brainsword.lang' };
+  const K = { run: 'brainsword.run', daily: 'brainsword.dailyRun', best: 'brainsword.best', dbest: 'brainsword.dailyBest', seen: 'brainsword.seen' };
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } },
     set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (_) { /* storage full or blocked */ } },
   };
 
-  const T = {
-    en: { tagline: 'Answer fast. Strike hard.', newRun: 'New quest', cont: 'Continue', daily: 'Daily quest', dailyCont: 'Continue daily',
+  const t = { tagline: 'Answer fast. Strike hard.', newRun: 'New quest', cont: 'Continue', daily: 'Daily quest', dailyCont: 'Continue daily',
       best: 'Best', furthest: 'Realm', today: 'Today', go: 'Go', fight: 'Fight!', doors: 'Choose a door', doorsText: 'A monster waits behind each one.',
       inn: 'Inn', innText: 'Spend your gold.', leave: 'Leave', treasure: 'Treasure!', next: 'Continue', boss: 'Boss', victory: 'Victory!', defeated: 'Defeated',
       victoryText: 'All four realms are free.', defeatedText: 'Your quest ends here.', realmClear: 'Realm cleared!', onward: 'Next: ', score: 'Score', menu: 'Menu',
@@ -19,19 +18,7 @@
       cats: { tech: 'Tech & web', movies: 'Movies & TV', music: 'Music', games: 'Video games', sports: 'Sports', science: 'Science', geo: 'Geography', food: 'Food', mix: 'Mixed' },
       mons: { tech: 'Glitch Bot', movies: 'Reel Ghost', music: 'Bass Toad', games: 'Joypad Imp', sports: 'Ball Golem', science: 'Flask Ooze', geo: 'Globe Owl', food: 'Taco Beast',
         boss0: 'Oak King', boss1: 'Neon Hydra', boss2: 'Frost Wyrm', boss3: 'Shadow Lich' },
-      realms: ['Pixel Forest', 'Neon City', 'Frost Peaks', 'Shadow Keep'] },
-    es: { tagline: 'Responde rápido. Golpea fuerte.', newRun: 'Nueva aventura', cont: 'Continuar', daily: 'Aventura diaria', dailyCont: 'Seguir la diaria',
-      best: 'Récord', furthest: 'Reino', today: 'Hoy', go: 'Avanzar', fight: '¡A pelear!', doors: 'Elige una puerta', doorsText: 'Tras cada una espera un monstruo.',
-      inn: 'Posada', innText: 'Gasta tu oro.', leave: 'Salir', treasure: '¡Tesoro!', next: 'Seguir', boss: 'Jefe', victory: '¡Victoria!', defeated: 'Derrota',
-      victoryText: 'Los cuatro reinos son libres.', defeatedText: 'Tu aventura termina aquí.', realmClear: '¡Reino liberado!', onward: 'Sigue: ', score: 'Puntos', menu: 'Menú',
-      crit: '¡CRÍTICO!', levelUp: '¡NIVEL!', time: '¡TIEMPO!', potion: 'Poción', fifty: '50/50', skip: 'Saltar', rest: 'Descanso', gold: 'oro',
-      howto: 'Responde para atacar. Si fallas o tardas, el monstruo te golpea.', full: 'VIDA MÁX', poor: 'SIN ORO', newBest: '¡Nuevo récord!', lv: 'NV', of: 'de',
-      cats: { tech: 'Tecnología', movies: 'Cine y series', music: 'Música', games: 'Videojuegos', sports: 'Deportes', science: 'Ciencia', geo: 'Geografía', food: 'Comida', mix: 'Mixto' },
-      mons: { tech: 'Robot Fallo', movies: 'Espectro Cine', music: 'Sapo Bajo', games: 'Duende Mando', sports: 'Gólem Balón', science: 'Baba Matraz', geo: 'Búho Globo', food: 'Bestia Taco',
-        boss0: 'Rey Roble', boss1: 'Hidra Neón', boss2: 'Sierpe Helada', boss3: 'Liche Sombrío' },
-      realms: ['Bosque Píxel', 'Ciudad Neón', 'Picos Helados', 'Torre Sombría'] },
-  };
-  let lang = store.get(K.lang, (navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en'), t = T[lang];
+      realms: ['Pixel Forest', 'Neon City', 'Frost Peaks', 'Shadow Keep'] };
 
   // ---- sprites: string art, one shared colour key
   const COL = { k: C.ink, w: C.white, s: C.silver, a: C.gray, r: C.red, m: C.maroon, o: C.orange, e: C.peach, y: C.gold, t: C.tan, n: C.brown,
@@ -357,7 +344,7 @@
     showQuestion();
   }
   function showQuestion() {
-    const F = s.fight, q = BYID.get(F.q.id), [text, ...opts] = q[lang];
+    const F = s.fight, q = BYID.get(F.q.id), [text, ...opts] = q.en;
     seen = Logic.remember(seen, q.id); store.set(K.seen, seen);
     $('qcat').textContent = `${t.cats[q.cat]} ${Pixel.ICON.star.repeat(q.d)}`; $('qmon').textContent = t.mons[F.kind];
     $('qtext').textContent = text;
@@ -478,10 +465,6 @@
     info.innerHTML = `${t.best}: ${best.score || 0} · ${t.furthest}: ${Math.min(4, best.realm || 0)}/4<br>${t.today}: ${d.date === today() ? d.score : 0}`;
     const how = Object.assign(document.createElement('p'), { textContent: t.howto, className: 'small' });
     m.append(info, how);
-    const row = document.createElement('div'); row.className = 'row';
-    const lb = document.createElement('button'); lb.className = 'btn ghost lang'; lb.textContent = lang === 'en' ? 'ES' : 'EN';
-    lb.onclick = () => { lang = lang === 'en' ? 'es' : 'en'; t = T[lang]; store.set(K.lang, lang); document.documentElement.lang = lang; Juice.sfx('tap'); menu(); };
-    row.append(lb); m.append(row);
   }
   function start(run) {
     if (!run.daily) store.set(K.run, null);
@@ -516,7 +499,6 @@
     else if (hiddenAt) { qStart += performance.now() - hiddenAt; hiddenAt = 0; }
   });
 
-  document.documentElement.lang = lang;
   menu();
   requestAnimationFrame(frame);
 })();

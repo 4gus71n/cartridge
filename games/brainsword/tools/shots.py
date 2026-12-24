@@ -1,4 +1,4 @@
-"""Screenshots of states the tap-only smoke can't reach (boss, inn, treasure, win, lose, Spanish), plus the poster.
+"""Screenshots of states the tap-only smoke can't reach (boss, inn, treasure, win, lose), plus the poster.
 
 Usage: backend/.venv/bin/python games/brainsword/tools/shots.py <out_dir>   (after tools/build.sh)
 Each scene seeds localStorage with a save made by web/logic.js, presses Continue and acts.
@@ -30,8 +30,8 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 URL = f"http://127.0.0.1:{srv.server_port}/index.html"
 
 errors = []
-def scene(p, name, save, locale="en-US", act=None, wait=900):
-    page = p.new_page(viewport={"width": 412, "height": 915}, device_scale_factor=2, has_touch=True, is_mobile=True, locale=locale)
+def scene(p, name, save, act=None, wait=900):
+    page = p.new_page(viewport={"width": 412, "height": 915}, device_scale_factor=2, has_touch=True, is_mobile=True)
     page.on("pageerror", lambda e: errors.append(f"{name}: {e}"))
     page.on("console", lambda m: m.type == "error" and errors.append(f"{name}: {m.text}"))
     page.add_init_script(f"localStorage.setItem('brainsword.run', {json.dumps(json.dumps(save['save']))}); localStorage.setItem('juice.muted', '1');")
@@ -53,18 +53,16 @@ with sync_playwright() as p:
     b = p.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
     scene(b, "a-boss-intro", make(2, 5), act=boss_intro)
     scene(b, "b-boss-fight", make(2, 5, fight=True, hp=55, mhp=70), wait=1200)
-    scene(b, "b-boss-fight-es", make(3, 5, fight=True, hp=40), locale="es-ES", wait=1200)
     scene(b, "c-hit", make(1, 0, fight=True, hp=50), act=answer("right"), wait=260)
     scene(b, "d-hurt", make(1, 2, fight=True, hp=50), act=answer("wrong"), wait=320)
     sv = make(0, 0); sv["save"]["map"][0][1] = {"type": "inn"}; sv["save"]["node"] = 1
     scene(b, "e-inn", sv, act=go)
-    scene(b, "e-inn-es", sv, locale="es-ES", act=go)
     sv = make(0, 0); sv["save"]["map"][0][1] = {"type": "treasure"}; sv["save"]["node"] = 1
     scene(b, "f-treasure", sv, act=go, wait=400)
     scene(b, "g-map-realm3", make(2, 3))
     scene(b, "h-defeat", make(1, 2, fight=True, hp=1), act=answer("wrong"), wait=2200)
     scene(b, "i-victory", make(3, 5, fight=True, mhp=1), act=answer("right"), wait=2600)
-    scene(b, "j-doors-es", make(1, 0), locale="es-ES", act=go)
+    scene(b, "j-doors", make(1, 0), act=go)
     # poster: boss fight right after a crit
     scene(b, "poster", make(1, 5, fight=True, hp=46, mhp=120), act=answer("right"), wait=560)
     b.close()

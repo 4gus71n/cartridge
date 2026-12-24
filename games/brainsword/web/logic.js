@@ -30,7 +30,7 @@
 
   // Bank rows: [cat, difficulty, 'q|right|wrong|wrong|wrong' EN, same ES]. The right answer is always first in the data.
   function loadBank(rows) {
-    return rows.map(([cat, d, en, es]) => ({ id: hash(en).toString(36), cat, d, en: en.split('|'), es: es.split('|') }));
+    return rows.map(([cat, d, en]) => ({ id: hash(en).toString(36), cat, d, en: en.split("|") }));
   }
 
   // Realm path: fight, (treasure|inn), fight, (inn|treasure), fight, boss. Fights offer two category doors.

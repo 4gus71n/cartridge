@@ -6,7 +6,7 @@ const Pixel = require('../../_shared/pixel.js');
 const BANK = L.loadBank(ROWS);
 
 // ---- question bank integrity
-test('bank: 600+ questions per language, valid category/difficulty, unique ids', () => {
+test('bank: 600+ questions, valid category/difficulty, unique ids', () => {
   assert.ok(BANK.length >= 600, `only ${BANK.length}`);
   assert.strictEqual(new Set(BANK.map(q => q.id)).size, BANK.length, 'duplicate EN question text');
   for (const q of BANK) {
@@ -20,25 +20,23 @@ test('bank: 600+ questions per language, valid category/difficulty, unique ids',
   }
 });
 
-test('bank: every question has a text and 4 unique options (one right) in EN and ES', () => {
-  for (const q of BANK) for (const lang of ['en', 'es']) {
-    const [text, ...opts] = q[lang];
-    assert.strictEqual(q[lang].length, 5, `${lang}: ${q[lang].join('|')}`);
+test('bank: every question has a text and 4 unique options (one right)', () => {
+  for (const q of BANK) {
+    const [text, ...opts] = q.en;
+    assert.strictEqual(q.en.length, 5, `${q.en.join('|')}`);
     assert.ok(text.trim().length > 8, text);
-    assert.strictEqual(new Set(opts.map(o => o.trim().toLowerCase())).size, 4, `duplicate option: ${q[lang].join('|')}`);
+    assert.strictEqual(new Set(opts.map(o => o.trim().toLowerCase())).size, 4, `duplicate option: ${q.en.join('|')}`);
     for (const o of opts) assert.ok(o.trim().length > 0 && o === o.trim(), `bad option in ${text}`);
   }
-  assert.strictEqual(new Set(BANK.map(q => q.es[0])).size, BANK.length, 'duplicate ES question text');
 });
 
 test('bank: fits the screen and only uses characters the Cartridge Pixel font has', () => {
   const ok = ch => Pixel.GLYPHS[ch] || Pixel.GLYPHS[ch.toUpperCase()];
-  for (const q of BANK) for (const lang of ['en', 'es']) {
-    const [text, ...opts] = q[lang];
+  for (const q of BANK) {
+    const [text, ...opts] = q.en;
     assert.ok(text.length <= 120, `too long (${text.length}): ${text}`);
     for (const o of opts) assert.ok(o.length <= 34, `option too long: ${o}`);
-    for (const ch of q[lang].join('')) assert.ok(ok(ch), `glyph missing for "${ch}" in ${text}`);
-    if (lang === 'es' && text.includes('?')) assert.ok(text.includes('¿'), `missing ¿: ${text}`);
+    for (const ch of q.en.join('')) assert.ok(ok(ch), `glyph missing for "${ch}" in ${text}`);
   }
 });
 

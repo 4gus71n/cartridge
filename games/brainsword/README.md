@@ -1,4 +1,4 @@
-# Brainsword / Espada Mental
+# Brainsword
 
 A fantasy trivia quest. Walk a map through four realms (Pixel Forest, Neon City, Frost Peaks, Shadow Keep)
 and beat monsters by answering modern trivia (2000s onward) fast. A run ends when you die or when you beat
@@ -21,12 +21,12 @@ the fourth boss.
   give 500 × the realm number, and winning the run adds 2000 + 10 × the HP you have left.
 - **Daily quest:** a run seeded from the UTC date, the same for everyone, with its own best score.
 - The game saves after every answer, so a run resumes after the app is killed. It keeps your best score and
-  furthest realm. EN/ES follows the device locale and has a toggle in the menu. There is a mute button.
+  furthest realm. English only. There is a mute button.
 
 ## Content
 
-`web/questions.js` holds 759 original questions, each written in EN and ES. Format:
-`[cat, difficulty 1-3, "q|right|wrong|wrong|wrong", "ES ..."]`.
+`web/questions.js` holds 759 original questions. Format:
+`[cat, difficulty 1-3, "q|right|wrong|wrong|wrong"]`.
 
 | category | total | d1 | d2 | d3 |
 |---|---|---|---|---|
@@ -41,7 +41,6 @@ the fourth boss.
 
 All questions are written from scratch; no third-party question sets are used. Questions whose answer
 changes over time carry a date. A second fact-check pass dropped doubtful items and reworded ambiguous ones.
-The ES text uses neutral Latin American wording (palta, maní, básquet).
 
 The game avoids repeats within a run. Outside the daily quest it also prefers questions you haven't seen
 yet: it stores the last 450 seen question ids in `brainsword.seen`.
@@ -50,12 +49,11 @@ yet: it stores the last 450 seen question ids in `brainsword.seen`.
 
 - `web/logic.js`: pure rules. Map generation, question picking, combat math, items, the inn, treasure,
   save/load and records. Seeded with mulberry32.
-- `web/game.js`: DOM, canvas sprites (`Pixel.sprite`, 2 frames), the scrolling map, fights, juice and i18n.
+- `web/game.js`: DOM, canvas sprites (`Pixel.sprite`, 2 frames), the scrolling map, fights, juice and UI strings.
 - `web/questions.js`: the question bank.
-- `tests/logic.test.js`: tests for bank integrity (glyphs, lengths, ¿, uniqueness), map generation, combat,
+- `tests/logic.test.js`: tests for bank integrity (glyphs, lengths, uniqueness), map generation, combat,
   items, daily determinism, repeat avoidance and save/resume.
 - `tools/shots.py`: injects saves to screenshot specific scenes (boss, inn, defeat, victory, poster).
-  `tools/smoke_es.json` runs the smoke test in Spanish.
 
 ## Testing
 
