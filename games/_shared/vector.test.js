@@ -78,3 +78,29 @@ test('sparks move, fade and die', () => {
   for (let i = 0; i < 60; i++) fx.step(1 / 60);
   assert.strictEqual(fx.count, 0);
 });
+
+test('3D camera: ahead projects to the centre, right goes right, up goes up, behind is null', () => {
+  const cam = Vector.cam3({ x: 0, y: 0, z: 0, yaw: 0, pitch: 0, focal: 100, cx: 50, cy: 50 });
+  assert.deepStrictEqual(cam.project(0, 0, 10), [50, 50, 10]);
+  assert.ok(cam.project(5, 0, 10)[0] > 50 && cam.project(0, 5, 10)[1] < 50);
+  assert.strictEqual(cam.project(0, 0, -10), null);
+  const east = Vector.cam3({ x: 0, y: 0, z: 0, yaw: Math.PI / 2, focal: 100, cx: 50, cy: 50 });
+  assert.ok(Math.abs(east.project(10, 0, 0)[0] - 50) < 1e-9, 'yaw 90° looks along +x');
+  const down = Vector.cam3({ x: 0, y: 0, z: 0, pitch: -0.3, focal: 100, cx: 50, cy: 50 });
+  assert.ok(down.project(0, 0, 10)[1] < 50, 'looking down puts the horizon above centre');
+});
+
+test('3D segments and faces clip at the near plane; boxes have 12 edges', () => {
+  const cam = Vector.cam3({ x: 0, y: 0, z: 0, focal: 100, cx: 0, cy: 0, near: 1 });
+  const pts = [];
+  const g = Object.assign(fakeCtx(), { moveTo(x, y) { pts.push([x, y]); }, lineTo(x, y) { pts.push([x, y]); } });
+  assert.strictEqual(Vector.seg3(g, cam, 0, 0, -5, 0, 0, -1), false);
+  assert.ok(Vector.seg3(g, cam, 1, 0, -5, 1, 0, 5));
+  assert.ok(pts.every(p => Number.isFinite(p[0]) && Number.isFinite(p[1])));
+  assert.ok(Vector.face3(fakeCtx(), cam, [-1, -1, -3, 1, -1, -3, 1, 1, 4, -1, 1, 4]), 'half-behind face still draws');
+  assert.strictEqual(Vector.face3(fakeCtx(), cam, [-1, -1, -3, 1, -1, -3, 1, 1, -4]), false);
+  const segs = Vector.box3([], 0, 0, 0, 1, 1, 1);
+  assert.strictEqual(segs.length, 12 * 6);
+  const l = fakeCtx(); Vector.lines3(l, Vector.cam3({ x: 0.5, y: 0.5, z: -5, focal: 100, cx: 0, cy: 0 }), segs, '#fff', 1);
+  assert.strictEqual(l.moves, 12); assert.strictEqual(l.strokes, 2);
+});

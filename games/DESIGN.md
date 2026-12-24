@@ -54,7 +54,7 @@ Reference games: `orbital`, `tubes`, `fuse`, `circuit`, `fizz`.
 
 Glowing line art on black, like an early-80s vector monitor. Use it for action games where motion, speed and
 crisp shapes matter more than sprites. Kit: `_shared/vector.js` + `_shared/vector.css` (with `juice.js` for feel).
-Reference game: `drop-shift`.
+Reference game: `drop-shift` (3D wireframe city).
 
 ## Screen
 - **Full resolution**, not pixelated: `Vector.screen(canvas, onResize)` sizes the canvas to CSS px × devicePixelRatio
@@ -63,6 +63,14 @@ Reference game: `drop-shift`.
   `g.globalCompositeOperation = 'lighter'` (overlapping glow adds up) and `g.globalAlpha = Vector.flicker(now)`.
 - Hidden-line removal: fill solid objects with black (`source-over`) before stroking them, so distant layers don't
   show through.
+
+## 3D wireframe
+- The look of early-80s 3D vector arcades: everything is edges in perspective. `Vector.cam3` (position, yaw, pitch,
+  focal) + `lines3` (flat segment lists, clipped at the near plane) + `box3`; `face3` gives clipped polygons.
+- Hidden lines: sort solids far to near and fill each one's camera-facing faces black (`source-over`) before stroking.
+- Depth cue: fade far objects (alpha by distance), draw a dashed drop line to the ground under the player.
+- Performance: cull objects outside the view, skip the glow halo (`halo = false`) on dim layers, keep `butt` caps
+  (the kit default; round caps cost ~50 % more), and lower `v.maxDpr` + `v.fit()` if frames run long.
 
 ## Strokes and colour
 - Everything is a stroke, no filled sprites. `Vector.glow` strokes each path twice: a wide translucent halo plus a

@@ -2,14 +2,21 @@
  * No deps. Copied into each export by tools/build.sh, never edit the copy.
  *
  *   const v = Vector.screen(canvas, onResize)        full-res canvas (devicePixelRatio); v.g, v.w, v.h (CSS px), v.dpr
+ *                                                    slow device: v.maxDpr = 1.5; v.fit()  (trade sharpness for speed)
  *   Vector.clear(g, w, h, 0.65)                      black, keeping 35 % of the last frame (phosphor persistence)
  *   Vector.C.green ...                               neon palette; Vector.rgba('#39ff88', 0.4)
- *   Vector.glow(g, color, width, path2d?)            stroke the current path (or a Path2D) twice: wide translucent halo + thin bright core
+ *   Vector.glow(g, color, width, path2d?, halo?)     stroke the current path (or a Path2D) twice: wide translucent halo + thin bright core
  *   Vector.line / poly / rect / circle / shape       build a path and glow-stroke it (shape = local points, moved/rotated/scaled)
  *   Vector.text(g, 'SCORE 10', x, y, size, color, {align: 'left'|'center'|'right'})   stroke font, size = cap height
  *   Vector.textWidth(str, size)
  *   Vector.flicker(nowMs)                            ~0.9–1 brightness, multiply into globalAlpha once per frame
  *   const fx = Vector.sparks(); fx.burst(x, y, colors, n, speed, {gravity, life}); fx.step(dt); fx.draw(g, width, map?)
+ *   3D wireframe:
+ *   const cam = Vector.cam3({x, y, z, yaw, pitch, focal, cx, cy, near})   cam.project(x, y, z) → [sx, sy, depth] | null
+ *   Vector.seg3(g, cam, x0, y0, z0, x1, y1, z1)       add a near-clipped segment to the current path
+ *   Vector.lines3(g, cam, segs, color, width, halo?)  flat [x0,y0,z0,x1,y1,z1,...] → one glowing path
+ *   Vector.face3(g, cam, pts)                         near-clipped polygon path (fill it black for hidden-line removal)
+ *   Vector.box3(segs, x0, y0, z0, x1, y1, z1)         push a box's 12 edges
  * Points are flat arrays: [x0, y0, x1, y1, ...]. Draw with g.globalCompositeOperation = 'lighter' for additive glow.
  */
 (function (root) {
@@ -48,10 +55,12 @@
   // Accents and ¡¿ fold to the base glyph so Spanish strings still render.
   const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/¡/g, '!').replace(/¿/g, '?').toUpperCase();
 
-  function glow(g, color, width = 2, path) { // path: optional Path2D, else the context's current path
+  // path: optional Path2D, else the context's current path. halo = false skips the wide pass (about half the
+  // raster cost): use it for dim background layers (grids, windows, stars).
+  function glow(g, color, width = 2, path, halo = true) {
     const a = g.globalAlpha;
-    g.strokeStyle = color; g.lineCap = 'round'; g.lineJoin = 'round';
-    g.globalAlpha = a * 0.22; g.lineWidth = width * 4.5; path ? g.stroke(path) : g.stroke();
+    g.strokeStyle = color; g.lineCap = 'butt'; g.lineJoin = 'bevel'; // round caps cost ~50 % more raster time
+    if (halo) { g.globalAlpha = a * 0.22; g.lineWidth = width * 4.5; path ? g.stroke(path) : g.stroke(); }
     g.globalAlpha = a; g.lineWidth = width; path ? g.stroke(path) : g.stroke();
   }
   function trace(g, pts, closed) {
@@ -94,10 +103,10 @@
 
   // Full-resolution canvas: CSS size × devicePixelRatio, context pre-scaled to CSS px.
   function screen(cv, onResize) {
-    const v = { g: cv.getContext('2d'), w: 0, h: 0, dpr: 1 };
+    const v = { g: cv.getContext('2d'), w: 0, h: 0, dpr: 1, maxDpr: 2.5, fit };
     function fit() {
       const r = cv.getBoundingClientRect();
-      v.dpr = Math.min(3, (typeof devicePixelRatio !== 'undefined' && devicePixelRatio) || 1);
+      v.dpr = Math.min(v.maxDpr, (typeof devicePixelRatio !== 'undefined' && devicePixelRatio) || 1);
       v.w = r.width || innerWidth; v.h = r.height || innerHeight;
       cv.width = Math.round(v.w * v.dpr); cv.height = Math.round(v.h * v.dpr);
       v.g.setTransform(v.dpr, 0, 0, v.dpr, 0, 0);
@@ -142,7 +151,65 @@
     };
   }
 
-  const Vector = { C, rgba, FONT, norm, glow, poly, line, rect, circle, shape, text, textWidth, screen, clear, flicker, sparks };
+  // ---- 3D wireframe: perspective camera, near-plane clipping, boxes. World y is up; yaw 0 looks along +z,
+  // growing clockwise seen from above (right = +x at yaw 0); pitch > 0 looks up.
+  function cam3({ x, y, z, yaw = 0, pitch = 0, focal, cx, cy, near = 1 }) {
+    const sy = Math.sin(yaw), cyw = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch);
+    const c = { x, y, z, yaw, pitch, focal, cx, cy, near,
+      // camera space: [right, up, forward]
+      view(px, py, pz) {
+        const dx = px - x, dy = py - y, dz = pz - z, rx = dx * cyw - dz * sy, fz = dx * sy + dz * cyw;
+        return [rx, dy * cp - fz * sp, fz * cp + dy * sp];
+      },
+      toScreen(v) { return [cx + v[0] * focal / v[2], cy - v[1] * focal / v[2]]; },
+      // [sx, sy, depth] or null when behind the near plane
+      project(px, py, pz) { const v = c.view(px, py, pz); return v[2] < near ? null : [...c.toScreen(v), v[2]]; },
+    };
+    return c;
+  }
+  // Add one near-clipped segment to the current path. Returns false when it is entirely behind the camera.
+  function seg3(g, cam, x0, y0, z0, x1, y1, z1) {
+    let a = cam.view(x0, y0, z0), b = cam.view(x1, y1, z1);
+    const n = cam.near;
+    if (a[2] < n && b[2] < n) return false;
+    if (a[2] < n || b[2] < n) {
+      const k = (n - a[2]) / (b[2] - a[2]), m = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, n];
+      if (a[2] < n) a = m; else b = m;
+    }
+    const p = cam.toScreen(a), q = cam.toScreen(b);
+    g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]);
+    return true;
+  }
+  // segs: flat [x0, y0, z0, x1, y1, z1, ...]
+  function lines3(g, cam, segs, color, width, halo = true) {
+    g.beginPath();
+    for (let i = 0; i < segs.length; i += 6) seg3(g, cam, segs[i], segs[i + 1], segs[i + 2], segs[i + 3], segs[i + 4], segs[i + 5]);
+    glow(g, color, width, undefined, halo);
+  }
+  // Add a near-clipped closed polygon (flat [x, y, z, ...]) to the current path, e.g. to fill faces black.
+  function face3(g, cam, pts) {
+    const v = [];
+    for (let i = 0; i < pts.length; i += 3) v.push(cam.view(pts[i], pts[i + 1], pts[i + 2]));
+    const out = [], n = cam.near;
+    for (let i = 0; i < v.length; i++) { // Sutherland–Hodgman against z = near
+      const a = v[i], b = v[(i + 1) % v.length], ina = a[2] >= n, inb = b[2] >= n;
+      if (ina) out.push(a);
+      if (ina !== inb) { const k = (n - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, n]); }
+    }
+    if (out.length < 3) return false;
+    out.forEach((p, i) => { const q = cam.toScreen(p); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); });
+    g.closePath();
+    return true;
+  }
+  // Push the 12 edges of an axis-aligned box onto segs.
+  function box3(segs, x0, y0, z0, x1, y1, z1) {
+    const P = [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]];
+    for (const [a, b] of [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]]) segs.push(...P[a], ...P[b]);
+    return segs;
+  }
+
+  const Vector = { C, rgba, FONT, norm, glow, poly, line, rect, circle, shape, text, textWidth, screen, clear, flicker, sparks,
+    cam3, seg3, lines3, face3, box3 };
   root.Vector = Vector;
   if (typeof module !== 'undefined') module.exports = Vector;
 })(typeof window !== 'undefined' ? window : globalThis);
