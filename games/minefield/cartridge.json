@@ -1,6 +1,6 @@
 {
   "slug": "minefield",
-  "version": 2,
+  "version": 3,
   "title": "Minefield",
   "title_es": "Buscaminas",
   "description": "No-guess minesweeper: every board can be cleared with pure logic.",
@@ -11,5 +11,5 @@
   "tags": ["puzzle", "logic", "classic"],
   "poster_style": "MINE",
   "accent_top": "#0B0E18",
-  "accent_bottom": "#3A1424"
+  "accent_bottom": "#2A1F5C"
 }

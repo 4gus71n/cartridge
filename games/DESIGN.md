@@ -12,7 +12,7 @@ Reference games: `orbital`, `tubes`, `fuse`, `circuit`, `fizz`.
 ## Colour
 - Only `Pixel.C` colours (a 24-colour NES-style palette). Shading uses a 4-step ramp from `Pixel.RAMPS`
   (shadow, dark, mid, light), mixed with 4×4 Bayer dithering (`Pixel.dither`, `Pixel.sphere`).
-- One **accent** per game (`--accent` in CSS, used by button shadows): Orbital sky, Tubes pink, Fuse red, Circuit gold, Fizz green.
+- One **accent** per game (`--accent` in CSS, used by button shadows): Orbital sky, Tubes pink, Fuse red, Circuit gold, Fizz green, Minefield lilac.
 
 ## Shapes and sprites
 - Sprites are string art (`'..ww..'` rows + a colour map) drawn with `Pixel.sprite`. Characters 10×10 to 10×11,
@@ -82,3 +82,19 @@ Reference game: `drop-shift`.
 - Particles are short line sparks along their velocity: `Vector.sparks()` (`draw(g, width, map)` takes a world→screen map).
 - Same juice rules as the pixel style: every meaningful event gets sound + haptic + a visual; `Juice.shake(canvas)` for impacts.
 - Blink with `(now / ms | 0) % 2`, pulse with `sin(now / 150)`; dashed lines (`setLineDash`) for zones and guides.
+
+## Godot games
+Reference: `minefield` (v3). Same rules, translated:
+- **Font:** copy `_shared/cartridge-pixel.ttf` into the game, load it as a `FontFile` and set `antialiasing = NONE`,
+  `hinting = NONE`, `subpixel_positioning = DISABLED`, `generate_mipmaps = false`; make it the theme's `default_font`.
+  The 720-wide base viewport is ~2× CSS px on a phone, so double the CSS sizes: 32 labels/buttons, 48 HUD values,
+  64 titles (multiples of 8). Icons are the same PUA glyphs (`"\uE011"` flag, `"\uE012"` mine…).
+- **Pixels:** set `rendering/textures/canvas_textures/default_texture_filter=0` (nearest) and draw boards with
+  `draw_rect` on an integer art-pixel grid (4–6 base px per art pixel), glyphs at font size `8 × pixel`.
+  Black clear colour and boot splash.
+- **Palette:** one `class_name Pal` file with the `Pixel.C` hex values as `const Color`s (`minefield/scripts/palette.gd`).
+- **Chrome:** a scripted `StyleBox` (`minefield/scripts/pixel_box.gd`) draws the square face, border and hard offset
+  shadow; pressed = face shifted into the shadow. Overlays: full-rect `ColorRect` black at 0.72 alpha, accent title.
+- **Juice:** sfx as `AudioStreamWAV` rendered in code from square/noise notes (`minefield/scripts/sfx.gd`), mute saved
+  in settings; particles are an array of 1-art-pixel squares updated in `_process`; tweens ≤ 250 ms.
+
