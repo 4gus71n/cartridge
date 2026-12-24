@@ -6,7 +6,7 @@ Reference games: `orbital`, `tubes`, `fuse`, `circuit`, `fizz`.
 
 ## Screen
 - Draw the game on a **low-res canvas** (~104–110 px across: chunky, ~4 CSS px per pixel on a phone) scaled up with `image-rendering: pixelated`:
-  `Pixel.screen(canvas, 110)`, or a fixed board scaled to fit (Fuse 9×11 tiles of 12 px, Circuit 14-px tiles, Fizz 13-px bubbles).
+  `Pixel.screen(canvas, 110)`, or a fixed board scaled to fit (Fuse 9×11 tiles of 12 px, Circuit 18-px tiles, Fizz 13-px bubbles).
 - Black background. Integer coordinates only (`Math.round`), no anti-aliasing, no gradients, no blur, no shadows.
 
 ## Colour
