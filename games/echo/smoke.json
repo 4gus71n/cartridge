@@ -1,0 +1,11 @@
+{
+  "boot_wait_ms": 800,
+  "steps": [
+    {"tap": [0.5, 0.475], "wait": 900, "shot": "2-watch"},
+    {"wait": 1200, "shot": "3-your-turn"},
+    {"tap": [0.25, 0.47], "wait": 150, "shot": "4-press"},
+    {"tap": [0.75, 0.68], "wait": 150},
+    {"tap": [0.25, 0.68], "wait": 400, "shot": "5-reveal"},
+    {"wait": 2500, "shot": "6-game-over"}
+  ]
+}

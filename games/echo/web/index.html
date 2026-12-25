@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Echo</title>
+<link rel="stylesheet" href="juice.css">
+<link rel="stylesheet" href="pixel.css">
+<style>
+  :root { --accent: #00e8d8; }
+  #app { height: 100%; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
+  header .hud { flex: 1; }
+  header .btn { min-width: 52px; padding: 0 10px; }
+  #c { flex: 1; width: 100%; min-height: 0; display: block; touch-action: none; }
+  .overlay { overflow-y: auto; justify-content: safe center; }
+  #menu { background: rgba(0, 0, 0, .86); }
+  .overlay h2.logo { font-size: 48px; }
+  #modes { display: flex; flex-direction: column; gap: 14px; width: min(300px, 100%); }
+  .mode { display: flex; flex-direction: column; align-items: stretch; padding: 10px 14px; min-height: 64px; text-align: left; }
+  .mode .row { display: flex; justify-content: space-between; gap: 8px; }
+  .mode small { font-size: 16px; color: #7c7c7c; text-transform: uppercase; margin-top: 6px; }
+  #overBtns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  #newBest { color: var(--accent); }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="hud"><span id="modeName"></span><b id="score">0</b></div>
+    <div class="hud" style="flex:none;margin-right:12px"><span>&#xE00C;</span><b id="best">0</b></div>
+    <button id="home" class="btn ghost icon" aria-label="Modes">&#xE00B;</button>
+    <button id="mute" class="btn ghost icon" aria-label="Sound">&#xE000;</button>
+  </header>
+  <canvas id="c"></canvas>
+</div>
+<section id="menu" class="overlay">
+  <h2 class="logo" data-i18n="title"></h2>
+  <p data-i18n="howto"></p>
+  <div id="modes"></div>
+</section>
+<section id="over" class="overlay" hidden>
+  <h2 data-i18n="over"></h2>
+  <p id="overText"></p>
+  <p id="newBest" class="blink" data-i18n="newBest" hidden></p>
+  <div id="overBtns">
+    <button id="again" class="btn" data-i18n="again"></button>
+    <button id="toMenu" class="btn ghost" data-i18n="modes"></button>
+  </div>
+</section>
+<script src="juice.js"></script>
+<script src="pixel.js"></script>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

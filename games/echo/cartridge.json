@@ -1,0 +1,15 @@
+{
+  "slug": "echo",
+  "version": 1,
+  "title": "Echo",
+  "title_es": "Eco",
+  "description": "Watch the pads light up, then play the pattern back.",
+  "description_es": "Mira cómo se encienden los botones y repite el patrón.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["memory", "music", "arcade"],
+  "poster_style": "TAP",
+  "accent_top": "#000000",
+  "accent_bottom": "#004040"
+}
