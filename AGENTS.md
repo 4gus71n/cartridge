@@ -99,7 +99,7 @@ Pipeline notes:
 
 **Prototypes (2026-12-22), HTML/JS + juice kit, NOT published yet:** `tubes` (ball sort),
 `circuit` (rotate wires to light lamps), `orbital` (one-tap orbit hopper), `fuse` (bomb maze vs
-critters), `fizz` (bubble shooter), `drop-shift` (delivery drone, 2026-12-24; first game in the vector style, `_shared/vector.js`). Each has tests + smoke + poster; needs a playtest on a phone
+critters), `fizz` (bubble shooter), `drop-shift` (delivery drone, 2026-12-24; first game in the vector style, `_shared/vector.js`), `root-access` (hacking career sim, 2026-12-25; CRT terminal OS, EN only, `tools/capture.py` stages saves for screenshots). Each has tests + smoke + poster; needs a playtest on a phone
 before `tools/publish_game.py`. Pentaprism removed 2026-12-22 (taken down in the catalog, source deleted).
 
 ## Next steps / ideas

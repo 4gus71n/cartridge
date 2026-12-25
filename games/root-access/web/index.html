@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Root Access</title>
+<link rel="stylesheet" href="juice.css">
+<link rel="stylesheet" href="pixel.css">
+<style>
+  :root { --accent: #58d854; --text: #b8f8b8; --muted: #00a800; --dim: #005800; --warn: #f8b800; --bad: #f83800; --info: #3cbcfc; --bg: #000; }
+  html, body { background: #000; color: var(--text); }
+  body { line-height: 24px; }
+  /* CRT: scanlines + a faint stepped flicker over everything, never blocks taps. */
+  body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.22) 2px 3px); animation: flick 4s steps(1) infinite; }
+  @keyframes flick { 0%, 100% { opacity: 1; } 47% { opacity: .75; } 48% { opacity: 1; } }
+  body.alarm::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 49; border: 6px solid var(--bad);
+    animation: px-blink .5s steps(1) infinite; }
+  body.flash { animation: redflash .25s steps(2) 2; } @keyframes redflash { 50% { background: #580000; } }
+  #app { height: 100%; display: flex; flex-direction: column; }
+  #top { display: flex; align-items: center; gap: 6px; padding: 6px 8px 4px; border-bottom: 3px solid var(--dim); }
+  #top .grow { flex: 1; }
+  #clock { min-height: 48px; padding: 0 8px; background: #000; color: var(--text); border: 3px solid var(--muted); box-shadow: 3px 3px 0 var(--dim); }
+  #clock.ff { color: #000; background: var(--warn); border-color: var(--warn); }
+  #clock, #money, #rank { white-space: nowrap; } #money { color: var(--warn); min-width: 0; } #rank { color: var(--info); overflow: hidden; min-width: 0; flex-shrink: 1; }
+  #mute { min-height: 48px; color: var(--text); border-color: var(--muted); box-shadow: 3px 3px 0 var(--dim); }
+  @media (max-width: 399px) { #rank { display: none; } #dock span:not(.badge) { display: none; } #dock canvas { width: 35px; height: 35px; } }
+  #hint { padding: 4px 10px; min-height: 32px; color: #000; background: var(--warn); text-transform: uppercase; }
+  #hint:empty { display: none; } #hint.info { background: var(--dim); color: var(--text); }
+  #win { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 6px 6px 0; border: 3px solid var(--accent); }
+  #wbar { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; background: var(--accent); color: #000; text-transform: uppercase; }
+  #wbar .grow { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: clip; } #wbar i { font-style: normal; }
+  #wbody { flex: 1; min-height: 0; overflow-y: auto; padding: 8px; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+  #procs { margin: 0 6px; }
+  .proc { display: flex; align-items: center; gap: 8px; height: 40px; border: 3px solid var(--dim); border-top: 0; padding: 0 0 0 8px; text-transform: uppercase; }
+  .proc .nm { width: 160px; white-space: nowrap; overflow: hidden; }
+  .proc.mem { height: 48px; } .proc .dis { width: auto; height: 45px; padding: 0 12px; background: var(--bad); color: #000; border-left: 0; text-transform: uppercase; }
+  .bar { flex: 1; height: 16px; border: 2px solid var(--muted); position: relative; }
+  .bar b { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); }
+  .proc button { width: 48px; height: 37px; border: 0; border-left: 3px solid var(--dim); background: #000; color: var(--text); font: inherit; font-size: 16px; }
+  .proc.trace { border-color: var(--bad); color: var(--bad); } .proc.trace .bar { border-color: var(--bad); } .proc.trace .bar b { background: var(--bad); }
+  .proc.trace .nm { width: auto; }
+  #dock { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 6px; }
+  #dock button { position: relative; height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    background: #000; color: var(--text); border: 3px solid var(--dim); font: inherit; font-size: 16px; text-transform: uppercase; padding: 0; }
+  #dock button.on { border-color: var(--accent); background: var(--dim); }
+  #dock button:disabled { opacity: .25; }
+  #dock canvas { width: 28px; height: 28px; }
+  #dock .badge { position: absolute; top: 2px; right: 2px; min-width: 18px; height: 18px; line-height: 18px; background: var(--warn); color: #000; font-size: 16px; }
+  #dock .badge:empty { display: none; }
+  /* window content */
+  .row { display: flex; gap: 8px; align-items: center; } .row .grow { flex: 1; } .gap { height: 8px; }
+  .btn { min-height: 48px; padding: 0 12px; background: var(--text); color: #000; box-shadow: 4px 4px 0 var(--muted); }
+  .btn.ghost { background: #000; color: var(--text); border: 3px solid var(--text); box-shadow: 4px 4px 0 var(--dim); }
+  .btn.red { background: var(--bad); color: #000; box-shadow: 4px 4px 0 #580000; }
+  .btn.sm { min-height: 48px; padding: 0 10px; }
+  .btn:disabled { opacity: .4; }
+  .item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 6px 8px; margin: 0 0 6px; text-align: left;
+    background: #000; color: var(--text); border: 3px solid var(--dim); font: inherit; font-size: 16px; text-transform: uppercase; }
+  .item.sel { border-color: var(--accent); background: #003000; }
+  .item .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; } .item .r { text-align: right; white-space: nowrap; }
+  .tag { display: inline-block; min-width: 40px; padding: 0 4px; color: #000; background: var(--muted); text-align: center; }
+  .t-relay { background: #00a800; } .t-directory, .t-broker { background: var(--info); } .t-corp { background: #58d854; } .t-bank { background: var(--warn); }
+  .t-uni { background: #a4e4fc; } .t-gov, .t-police { background: #9878f8; } .t-backup { background: #fca044; } .t-core, .t-drop { background: #f878f8; }
+  .t-gateway { background: #fcfcfc; }
+  .muted { color: var(--muted); } .warn { color: var(--warn); } .bad { color: var(--bad); } .info { color: var(--info); } .good { color: #58d854; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+  .tabs button { flex: 1; min-height: 48px; background: #000; color: var(--muted); border: 3px solid var(--dim); font: inherit; font-size: 16px; text-transform: uppercase; padding: 0; }
+  .tabs button.on { color: #000; background: var(--accent); border-color: var(--accent); }
+  .box { border: 3px solid var(--dim); padding: 8px; margin-bottom: 8px; text-transform: uppercase; }
+  .box.done { border-color: var(--muted); } .box.live { border-color: var(--warn); }
+  .code { font-size: 24px; letter-spacing: 2px; line-height: 32px; color: var(--warn); word-break: break-all; margin: 4px 0 8px; }
+  .code .ok { color: #58d854; }
+  #mapc { display: block; margin-bottom: 6px; image-rendering: pixelated; border: 2px solid var(--dim); touch-action: none; }
+  .chain { text-transform: uppercase; margin: 0 0 6px; word-break: break-word; }
+  .mail { white-space: pre-wrap; text-transform: uppercase; margin: 8px 0; }
+  p { margin: 0 0 8px; text-transform: uppercase; }
+  .glow { outline: 4px solid var(--warn); outline-offset: 2px; animation: glow .6s steps(1) infinite; }
+  @keyframes glow { 50% { outline-color: transparent; } }
+  .overlay { z-index: 60; background: rgba(0, 0, 0, .9); } .overlay h2 { color: var(--accent); }
+  .overlay.red h2 { color: var(--bad); } .overlay .btn { min-width: 200px; }
+  .overlay p { max-width: 340px; color: var(--text); }
+  #logo { font-size: 48px; line-height: 56px; color: var(--accent); text-shadow: 4px 4px 0 var(--dim); }
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <button id="clock" class="btn" aria-label="Clock: tap to fast-forward">D1 08:00</button>
+    <span id="money" class="grow">$0</span>
+    <span id="rank"></span>
+    <button id="mute" class="btn ghost icon" aria-label="Sound">&#xE000;</button>
+  </header>
+  <div id="hint"></div>
+  <section id="win"><div id="wbar"><span id="wtitle" class="grow">MAP</span><span id="wsub"></span></div><div id="wbody"></div></section>
+  <div id="procs"></div>
+  <nav id="dock"></nav>
+</div>
+<section id="ov" class="overlay" hidden></section>
+<script src="juice.js"></script>
+<script src="pixel.js"></script>
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

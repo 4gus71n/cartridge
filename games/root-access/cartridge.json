@@ -1,0 +1,15 @@
+{
+  "slug": "root-access",
+  "version": 1,
+  "title": "Root Access",
+  "title_es": "Acceso Root",
+  "description": "Hacking career sim: bounce through relays, crack servers, wipe your logs, outrun the trace.",
+  "description_es": "Simulador de hacker: rebota por relés, rompe servidores, borra tus rastros y escapa del rastreo. En inglés.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["simulation", "hacking", "strategy", "story"],
+  "poster_style": "TAP",
+  "accent_top": "#000000",
+  "accent_bottom": "#005800"
+}
