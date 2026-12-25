@@ -15,6 +15,13 @@ all progress.
   every game already uses it; any NEW save file you add must use it too.
 - **HTML/JS:** plain `localStorage` is mirrored into the bridge automatically. You
   may also use `window.cartridge.storage` directly (check that `window.cartridge` exists first).
+- **Safety net (2026-12-25):** the app also mirrors every IndexedDB database a game
+  opens (Godot user:// = IDBFS `/userfs`, Emscripten, Unity...) and restores it at
+  start, so even saves that bypass the bridge survive. Use the bridge anyway: the
+  IndexedDB copy is taken up to ~0.5 s after a write (and on close/background), and
+  it skips Blob/Map/Set values and databases over the quota (1M chars per key, 5M per game).
+- Every game shares one WebView origin, so use keys unique to the game
+  (`<slug>.level`), never `best` or `save`. The app's copy wins over the WebView's at start.
 - Save after each meaningful action (move, solved clue, piece locked, room
   entered), not only on exit: players kill the app without warning. Resume an
   in-progress game on the next launch where it makes sense.

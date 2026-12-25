@@ -28,6 +28,7 @@ import platform.Foundation.dataWithContentsOfFile
 import platform.UIKit.UIColor
 import platform.UIKit.UIScrollViewContentInsetAdjustmentBehavior
 import platform.WebKit.WKAudiovisualMediaTypeNone
+import platform.WebKit.WKContentWorld
 import platform.WebKit.WKFrameInfo
 import platform.WebKit.WKNavigation
 import platform.WebKit.WKNavigationAction
@@ -118,10 +119,20 @@ actual fun GameHost(
         modifier = modifier,
         onRelease = { webView ->
             GameKeyboard.detach(webView)
+            // Snapshot IndexedDB into the app's store (GAME_BRIDGE_JS) before tearing down;
+            // the completion handler keeps the web view alive until the promise settles.
+            webView.callAsyncJavaScript(
+                "if (window.__cartridgeFlush) await window.__cartridgeFlush();",
+                arguments = emptyMap<Any?, Any?>(),
+                inFrame = null,
+                inContentWorld = WKContentWorld.pageWorld,
+            ) { _, _ ->
+                // Only now: the flush writes through the prompt() bridge, which needs the UIDelegate.
+                webView.navigationDelegate = null
+                webView.UIDelegate = null
+                webView.configuration.userContentController.removeAllUserScripts()
+            }
             webView.stopLoading()
-            webView.navigationDelegate = null
-            webView.UIDelegate = null
-            webView.configuration.userContentController.removeAllUserScripts()
         },
         // Games need raw touches with no delay; the player has no scrollable parent to share with.
         properties = UIKitInteropProperties(interactionMode = UIKitInteropInteractionMode.NonCooperative),

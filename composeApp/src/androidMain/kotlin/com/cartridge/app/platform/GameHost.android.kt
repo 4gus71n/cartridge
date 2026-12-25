@@ -195,10 +195,16 @@ actual fun GameHost(
         },
         onRelease = { webView ->
             GameKeyboard.detach(webView)
-            webView.removeJavascriptInterface(GAME_BRIDGE_NATIVE)
-            webView.stopLoading()
-            webView.loadUrl("about:blank")
-            webView.destroy()
+            // Give the bridge a moment to snapshot IndexedDB into the app's store
+            // (GAME_BRIDGE_JS) before the page goes away.
+            webView.evaluateJavascript("window.__cartridgeFlush && window.__cartridgeFlush()", null)
+            // Main-looper handler, not View.postDelayed: a detached view never runs those.
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                webView.removeJavascriptInterface(GAME_BRIDGE_NATIVE)
+                webView.stopLoading()
+                webView.loadUrl("about:blank")
+                webView.destroy()
+            }, 500)
         },
     )
 }

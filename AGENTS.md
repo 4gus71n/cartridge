@@ -110,6 +110,17 @@ before `tools/publish_game.py`. Pentaprism removed 2026-12-22 (taken down in the
 - iOS: universal links (App Review 4.7.4), offline mirror for URL-only games. SQLDelight local state (see `roadmap.md`).
 
 ## Pitfalls learned
+- **Game saves (2026-12-25):** the app's store is the source of truth: Android SharedPreferences
+  `gamesave.<slug>`, iOS NSUserDefaults suite `cartridge.gamesave.<slug>`. Keys: `kv:` (window.cartridge.storage,
+  Godot `CartridgeStore`), `ls:` (localStorage mirror), `idb:<db name>` (IndexedDB snapshot, JSON + base64).
+  `GAME_BRIDGE_JS` restores all of them over the WebView's copy at document start, because every game shares
+  one origin and the WebView copy can be another game's, stale (port 47123 → 47124 and back), or wiped.
+  Package updates, takedowns and Delete account never touch it; only uninstalling the app does.
+  Tests: `backend/.venv/bin/python tools/test_game_bridge.py` (headless Chromium) and
+  `./gradlew :composeApp:iosSimulatorArm64Test` (NSUserDefaults). On the emulator, `run-as com.cartridge.app
+  rm -rf app_webview` simulates a WebView reset; `adb shell nc -l -p 47123 -s 127.0.0.1` forces the port fallback.
+- After a package update (new sha) the first Godot boot on the 2.5 GB emulator can take 1.5–2.5 min.
+- The shell runs under Rosetta: start `idb_companion` with `arch -arm64` (an x86 companion fails on SimulatorKit).
 - To try an unpublished game in the real app: open a catalog game once, then overwrite `files/games/<slug>/` with `run-as` (the sha marker stays, so it plays the local copy). Clearing the WebView cache makes the next boot slow (~90 s seen).
 - Emulator WebView wasm is slow: time-budget any heavy work per frame.
 - Emulator `Pixel_7_Pro` ran with 2 GB RAM and gave ANRs ("isn't responding" for every app)
