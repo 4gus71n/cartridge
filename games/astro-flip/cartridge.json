@@ -1,0 +1,15 @@
+{
+  "slug": "astro-flip",
+  "version": 1,
+  "title": "Astro Flip",
+  "title_es": "Astro Flip",
+  "description": "Retro space pinball: flip, light C-O-M-E-T, start multiball.",
+  "description_es": "Pinball espacial retro: usa los flippers, enciende C-O-M-E-T y desata la multibola.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["arcade", "pinball"],
+  "poster_style": "TAP",
+  "accent_top": "#05001A",
+  "accent_bottom": "#58004C"
+}

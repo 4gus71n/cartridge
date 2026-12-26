@@ -57,6 +57,7 @@ Android app on the emulator (feed poster renders, game boots, real play works):
 | `pinpoint` | Pinpoint | Godot | 194 CC0/PD/CC-BY Wikimedia photos, 24 MB package |
 | `babel-ear` | Babel Ear | Godot | 23 languages, 225 LibriVox PD clips |
 | `tafl` | Tafl | Godot | Brandubh 7×7 + Tablut 9×9, either side vs 3-level AI or 2 players; unarmed king chosen by self-play balance |
+| `astro-flip` | Astro Flip | HTML/JS (pixel kit) | retro space pinball (2026-12-26): own table, C-O-M-E-T bank → multiball, lanes → ×5, orbit; shake-to-nudge + TILT via `devicemotion` (Android: works, verified on emulator; iOS: opt-in button → WebKit permission alert, unverified on device; no app changes) |
 
 Each game's README lists features, tests and open review points. Common gaps:
 no sound effects (except Babel Ear audio), no tablet screenshots.

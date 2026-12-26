@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Astro Flip</title>
+<link rel="stylesheet" href="juice.css">
+<link rel="stylesheet" href="pixel.css">
+<style>
+  :root { --accent: #f878f8; }
+  html, body { touch-action: none; -webkit-user-select: none; user-select: none; overflow: hidden; }
+  canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  /* CRT: faint scanlines + a dark rim over the pixel canvas. */
+  #crt { position: fixed; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,.22) 0 1px, transparent 1px 3px);
+    box-shadow: inset 0 0 60px rgba(0,0,0,.85); }
+  #mute { position: fixed; top: calc(8px + env(safe-area-inset-top)); right: 10px; min-height: 48px; padding: 0 10px; }
+  #start h2, #over h2 { font-size: 32px; }
+  #start .sub, #over .sub { color: var(--muted); }
+  #nudge { font-size: 16px; }
+  .how { color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 320px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="crt"></div>
+<button id="mute" class="btn ghost icon" aria-label="Sound">&#xE000;</button>
+<section id="start" class="overlay">
+  <h2 data-i18n="title"></h2>
+  <p class="sub"><span data-i18n="best"></span> <span id="best0">0</span></p>
+  <p class="how" data-i18n="how"></p>
+  <button id="play" class="btn" data-i18n="play"></button>
+  <button id="nudge" class="btn ghost" hidden></button>
+</section>
+<section id="over" class="overlay" hidden>
+  <h2 data-i18n="over"></h2>
+  <p id="final"></p>
+  <p class="sub" id="bestLine"></p>
+  <button id="again" class="btn" data-i18n="again"></button>
+</section>
+<script src="juice.js"></script>
+<script src="pixel.js"></script>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
