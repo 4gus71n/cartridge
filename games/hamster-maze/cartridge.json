@@ -1,0 +1,15 @@
+{
+  "slug": "hamster-maze",
+  "version": 1,
+  "title": "Hamster Home",
+  "title_es": "Hámster a casa",
+  "description": "Tap the path to help a little hamster find its way home.",
+  "description_es": "Toca el camino para llevar al hámster a su casita.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["kids", "maze", "puzzle", "casual"],
+  "poster_style": "TAP",
+  "accent_top": "#005800",
+  "accent_bottom": "#E45C10"
+}
