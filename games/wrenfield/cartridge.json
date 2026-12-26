@@ -1,0 +1,15 @@
+{
+  "slug": "wrenfield",
+  "version": 1,
+  "title": "Wrenfield House",
+  "title_es": "La casa Wrenfield",
+  "description": "1926 survival horror: switch moods to sneak, kick, leap and search a mansion where time stopped.",
+  "description_es": "Terror de supervivencia de 1926: cambia de ánimo para escabullirte, patear, saltar y buscar en una mansión donde el tiempo se detuvo.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["adventure", "horror", "3d", "story"],
+  "poster_style": "TAP",
+  "accent_top": "#0A0806",
+  "accent_bottom": "#3A1A10"
+}
