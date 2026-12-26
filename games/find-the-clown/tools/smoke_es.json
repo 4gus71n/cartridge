@@ -1,0 +1,13 @@
+{
+  "boot_wait_ms": 800, "locale": "es-ES",
+  "steps": [
+    {"wait": 100, "shot": "1-intro"},
+    {"tap": [0.5, 0.677], "wait": 500, "shot": "2-scene"},
+    {"tap": [0.9, 0.5], "wait": 200},
+    {"tap": [0.752, 0.037], "wait": 300},
+    {"tap": [0.752, 0.037], "wait": 400, "shot": "3-hint"},
+    {"tap": [0.3058, 0.8734], "wait": 1900, "shot": "4-found"},
+    {"tap": [0.5, 0.675], "wait": 500, "shot": "5-level2"},
+    {"tap": [0.7621, 0.4629], "wait": 1900, "shot": "6-found2"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "find-the-clown",
+  "version": 1,
+  "title": "Find the Clown",
+  "title_es": "Busca al Payaso",
+  "description": "Pip the clown is hiding in the crowd. Can you spot Pip?",
+  "description_es": "Pip el payaso se esconde en la multitud. ¿Lo encuentras?",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["kids", "seek-and-find", "casual"],
+  "poster_style": "TAP",
+  "accent_top": "#0F1115",
+  "accent_bottom": "#A81000"
+}
