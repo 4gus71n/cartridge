@@ -1,0 +1,15 @@
+{
+  "slug": "hunch",
+  "version": 1,
+  "title": "Hunch",
+  "title_es": "Corazonada",
+  "description": "Guess the hidden 5-letter word in 6 tries. New one daily.",
+  "description_es": "Adivina la palabra oculta de 5 letras en 6 intentos. Una nueva cada día.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["word", "puzzle", "daily"],
+  "poster_style": "TAP",
+  "accent_top": "#000000",
+  "accent_bottom": "#503000"
+}

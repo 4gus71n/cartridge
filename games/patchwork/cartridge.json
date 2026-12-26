@@ -1,0 +1,15 @@
+{
+  "slug": "patchwork",
+  "version": 1,
+  "title": "Patchwork",
+  "title_es": "Retazos",
+  "description": "A new pixel-art jigsaw every day. Drag the pieces into place.",
+  "description_es": "Un rompecabezas de pixel art nuevo cada día. Arrastra las piezas.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["jigsaw", "puzzle", "daily"],
+  "poster_style": "TAP",
+  "accent_top": "#000000",
+  "accent_bottom": "#004058"
+}

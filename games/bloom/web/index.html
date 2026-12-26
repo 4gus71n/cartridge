@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Bloom</title>
+<link rel="stylesheet" href="juice.css">
+<link rel="stylesheet" href="pixel.css">
+<style>
+  :root { --accent: #f878f8; --p: min(96px, calc((100vw - 32px) / 3.5), calc((100dvh - 400px) / 3.4)); }
+  #app { height: 100%; display: flex; flex-direction: column; align-items: center; }
+  header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; width: 100%; max-width: 520px; }
+  header .hud { flex: 1; } header .btn { min-width: 52px; padding: 0 10px; }
+  #bar { width: calc(100% - 28px); max-width: 490px; display: flex; align-items: center; gap: 0; height: 24px; position: relative; }
+  #bar i { flex: 1; height: 4px; background: #303030; }
+  #bar b { width: 16px; height: 16px; background: #000; border: 3px solid #303030; flex: none; font-size: 0; }
+  #bar b.on { background: var(--accent); border-color: #f8b8f8; }
+  #bar i.on { background: var(--accent); }
+  #bar b.goal { border-color: #f8b800; }
+  #foundBtn { margin: 12px 14px 0; width: calc(100% - 28px); max-width: 490px; min-height: 48px; display: flex; justify-content: space-between;
+    align-items: center; overflow: hidden; white-space: nowrap; text-align: left; }
+  #foundBtn span:first-child { flex: 1; min-width: 0; overflow: hidden; margin-right: 12px; color: #bcbcbc; }
+  #foundBtn span:last-child { flex: none; }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; min-height: 0; width: 100%; }
+  #word { min-height: 40px; font-size: 32px; letter-spacing: 2px; text-transform: uppercase; display: flex; align-items: center; }
+  #word .c { color: #f8b800; } #word .x { color: #7c7c7c; }
+  #word::after { content: ''; width: 4px; height: 32px; background: var(--accent); margin-left: 4px; animation: px-blink 1s steps(1) infinite; }
+  #word.shake { animation: shake .3s steps(6); }
+  @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+  #flower { position: relative; width: calc(var(--p) * 3.4); height: calc(var(--p) * 3.4); }
+  .petal { position: absolute; width: var(--p); height: var(--p); border: 0; padding: 0; font: inherit; font-size: 32px; text-transform: uppercase;
+    background: #a8006c; color: #fcfcfc; box-shadow: inset 6px 6px 0 #f878f8, inset -6px -6px 0 #58004c;
+    clip-path: polygon(25% 0, 75% 0, 75% 8%, 92% 8%, 92% 25%, 100% 25%, 100% 75%, 92% 75%, 92% 92%, 75% 92%, 75% 100%, 25% 100%, 25% 92%, 8% 92%, 8% 75%, 0 75%, 0 25%, 8% 25%, 8% 8%, 25% 8%);
+    transform: translate(-50%, -50%); transition: left .2s steps(4), top .2s steps(4); }
+  .petal.c { background: #f8b800; color: #000; box-shadow: inset 6px 6px 0 #fce0a8, inset -6px -6px 0 #ac7c00; }
+  .petal:active, .petal.hit { filter: brightness(1.35); transform: translate(-50%, -50%) scale(.92); }
+  #ctrl { display: flex; gap: 16px; padding-bottom: 18px; }
+  #ctrl .btn { min-width: 88px; min-height: 56px; }
+  #toast { position: fixed; top: 30%; left: 50%; transform: translateX(-50%); z-index: 20; background: #fcfcfc; color: #000;
+    padding: 10px 16px; text-transform: uppercase; box-shadow: 4px 4px 0 var(--accent); pointer-events: none; white-space: nowrap; }
+  #toast.good { background: #f878f8; box-shadow: 4px 4px 0 #58004c; } #toast.wow { background: #f8b800; box-shadow: 4px 4px 0 #503000; }
+  .overlay { overflow-y: auto; justify-content: safe center; background: rgba(0, 0, 0, .96); z-index: 10; }
+  .menu-btns { display: flex; flex-direction: column; gap: 16px; width: min(300px, 100%); }
+  .menu-btns .btn { min-height: 60px; display: flex; justify-content: space-between; align-items: center; }
+  .menu-btns small { color: #7c7c7c; font-size: 16px; }
+  .logo { font-size: 48px; color: #f878f8; text-shadow: 4px 4px 0 #58004c; }
+  #list { columns: 2; column-gap: 24px; width: min(330px, 100%); text-align: left; font-size: 16px; line-height: 1.7; }
+  #list .pg { color: #f8b800; } #list .bn { color: #7c7c7c; }
+  #hintGrid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 330px; font-size: 16px; color: #bcbcbc; }
+  #hintGrid span { border: 2px solid #505050; padding: 4px 6px; }
+  .help { text-align: left; max-width: 330px; } .help p { text-align: left; }
+  .btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+</style>
+</head>
+<body class="crt">
+<div id="app">
+  <header>
+    <div class="hud"><span id="rankName"></span><b id="score">0</b></div>
+    <div class="hud" style="flex:none;margin-right:6px"><span>&#xE013;</span><b id="streak">0</b></div>
+    <button id="home" class="btn ghost icon" aria-label="Menu">&#xE00B;</button>
+    <button id="mute" class="btn ghost icon" aria-label="Sound">&#xE000;</button>
+  </header>
+  <div id="bar"></div>
+  <button id="foundBtn" class="btn ghost"><span id="foundPeek"></span><span id="foundCount"></span></button>
+  <main>
+    <div id="word"></div>
+    <div id="flower"></div>
+  </main>
+  <div id="ctrl">
+    <button id="del" class="btn ghost" data-i18n="del"></button>
+    <button id="shuffle" class="btn ghost icon" aria-label="Shuffle">&#xE003;</button>
+    <button id="enter" class="btn" data-i18n="enter"></button>
+  </div>
+</div>
+<div id="toast" hidden></div>
+
+<section id="menu" class="overlay">
+  <div class="logo" data-i18n="title"></div>
+  <p data-i18n="tag"></p>
+  <div class="menu-btns">
+    <button id="playDaily" class="btn"><span data-i18n="daily"></span><small id="dailyInfo"></small></button>
+    <button id="playPractice" class="btn ghost"><span data-i18n="practice"></span><small id="practiceInfo"></small></button>
+    <button id="showHelp" class="btn ghost"><span data-i18n="how"></span><small>?</small></button>
+  </div>
+  <p id="menuStreak"></p>
+</section>
+
+<section id="found" class="overlay" hidden>
+  <h2 id="foundTitle"></h2>
+  <div id="list"></div>
+  <p data-i18n="hintsTitle" style="color:#7c7c7c"></p>
+  <div id="hintGrid"></div>
+  <div class="btns">
+    <button class="btn close-btn" data-i18n="back"></button>
+    <button id="newPractice" class="btn ghost" data-i18n="newPuzzle"></button>
+  </div>
+</section>
+
+<section id="help" class="overlay" hidden>
+  <h2 data-i18n="how"></h2>
+  <div class="help">
+    <p data-i18n="help1"></p>
+    <p data-i18n="help2"></p>
+    <p data-i18n="help3"></p>
+    <p style="color:#7c7c7c">Word list: SCOWL &copy; Kevin Atkinson et al. (LICENSE-SCOWL.txt)</p>
+  </div>
+  <button class="btn close-btn" data-i18n="ok"></button>
+</section>
+<script src="juice.js"></script>
+<script src="pixel.js"></script>
+<script src="daily.js"></script>
+<script src="words.js"></script>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "boot_wait_ms": 600,
+  "steps": [
+    {"wait": 100, "shot": "1-menu"},
+    {"tap": [0.5, 0.42], "wait": 600, "shot": "2-flower"},
+    {"tap": [0.5, 0.62], "wait": 150},
+    {"tap": [0.5, 0.62], "wait": 150},
+    {"tap": [0.5, 0.62], "wait": 150, "shot": "3-typed"},
+    {"tap": [0.5, 0.95], "wait": 500, "shot": "4-reject"},
+    {"tap": [0.5, 0.19], "wait": 500, "shot": "5-found-list"}
+  ]
+}

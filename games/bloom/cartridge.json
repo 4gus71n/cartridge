@@ -1,0 +1,15 @@
+{
+  "slug": "bloom",
+  "version": 1,
+  "title": "Bloom",
+  "title_es": "Bloom",
+  "description": "Spell words from 7 petals. Use the centre letter, find the pangram.",
+  "description_es": "Forma palabras con 7 pétalos. Usa la letra central y busca el pangrama.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["word", "puzzle", "daily"],
+  "poster_style": "TAP",
+  "accent_top": "#000000",
+  "accent_bottom": "#58004c"
+}

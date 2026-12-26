@@ -1,0 +1,15 @@
+{
+  "slug": "seek",
+  "version": 1,
+  "title": "Seek",
+  "title_es": "Busca",
+  "description": "A themed word search every day. Drag to find the hidden words.",
+  "description_es": "Una sopa de letras temática cada día. Arrastra para encontrar las palabras.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["word", "puzzle", "daily"],
+  "poster_style": "TAP",
+  "accent_top": "#000000",
+  "accent_bottom": "#005800"
+}
