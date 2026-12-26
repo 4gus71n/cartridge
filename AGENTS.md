@@ -57,7 +57,12 @@ Android app on the emulator (feed poster renders, game boots, real play works):
 | `pinpoint` | Pinpoint | Godot | 194 CC0/PD/CC-BY Wikimedia photos, 24 MB package |
 | `babel-ear` | Babel Ear | Godot | 23 languages, 225 LibriVox PD clips |
 | `tafl` | Tafl | Godot | Brandubh 7×7 + Tablut 9×9, either side vs 3-level AI or 2 players; unarmed king chosen by self-play balance |
+| `wrenfield` | Wrenfield House (ES: La casa Wrenfield) | Godot 3D | 2026-12-26: fixed-camera survival horror, 7 rooms, 4 moods (sneak/kick/jump/search), 3 creatures, 1 ending; low-res render, cut-away walls; `tools/capture.gd` makes the poster |
 | `astro-flip` | Astro Flip | HTML/JS (pixel kit) | retro space pinball (2026-12-26): own table, C-O-M-E-T bank → multiball, lanes → ×5, orbit; shake-to-nudge + TILT via `devicemotion` (Android: works, verified on emulator; iOS: opt-in button → WebKit permission alert, unverified on device; no app changes) |
+| `hunch` | Hunch (ES: Corazonada) | HTML/JS (pixel kit) | 2026-12-26: daily 5-letter word guess (6 tries) + practice, stats/streak/distribution; EN words (SCOWL, 1,964 answers), EN/ES UI |
+| `bloom` | Bloom | HTML/JS (pixel kit) | 2026-12-26: daily 7-letter word flower (centre letter, pangram +7), ranks, bonus words, hint grid; SCOWL; EN words, EN/ES UI |
+| `seek` | Seek (ES: Busca) | HTML/JS (pixel kit) | 2026-12-26: daily themed word search 10×10, 8 directions, drag or tap-tap; 32 own themes per language (EN + ES content) |
+| `patchwork` | Patchwork (ES: Retazos) | HTML/JS (pixel kit) | 2026-12-26: daily pixel-art jigsaw (20 pcs) + 12/20/48 practice; 7 procedural scene kinds, real knob cuts, peek/spread |
 
 Each game's README lists features, tests and open review points. Common gaps:
 no sound effects (except Babel Ear audio), no tablet screenshots.
@@ -67,6 +72,10 @@ the 109 hand-made classics (`data/classic_en.json`); the Mini/Midi packs and
 tier code are gone. Spanish still ships its 42 minis. Touch scrolling of the
 list is custom (`_touch_scroll` in `main.gd`): Godot's own runs at double speed
 on the web, and Buttons need `MOUSE_FILTER_PASS` to let a drag through.
+
+**NY-Post-style daily set (2026-12-26):** `hunch`, `bloom`, `seek`, `patchwork` share `_shared/daily.js` (date seeds,
+streaks, localStorage JSON; build.sh copies it) and the opt-in `.crt` scanline class in `pixel.css`. Word data
+for Hunch/Bloom is generated from SCOWL by each game's `tools/build_words.py` (licence in `web/LICENSE-SCOWL.txt`).
 
 Pipeline notes:
 - **The feed comes from Pages `catalog.json`** (written and pushed by `backend/app/catalog.py`; the
