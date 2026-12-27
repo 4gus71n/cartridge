@@ -1,0 +1,16 @@
+{
+  "boot_wait_ms": 800,
+  "steps": [
+    {"wait": 300, "shot": "1-bunker"},
+    {"tap": [0.25, 0.894], "wait": 500, "shot": "2-code"},
+    {"tap": [0.5, 0.965], "wait": 400, "shot": "2b-manual"},
+    {"tap": [0.75, 0.965], "wait": 300},
+    {"tap": [0.17, 0.965], "wait": 300},
+    {"tap": [0.75, 0.894], "wait": 400, "shot": "3-shop"},
+    {"tap": [0.17, 0.965], "wait": 300},
+    {"tap": [0.5, 0.962], "wait": 500, "shot": "4-deploy"},
+    {"tap": [0.5, 0.25], "wait": 3000, "shot": "5-run"},
+    {"tap": [0.88, 0.965], "wait": 1500, "shot": "6-result"},
+    {"tap": [0.5, 0.61], "wait": 600, "shot": "7-dawn"}
+  ]
+}

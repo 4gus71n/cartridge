@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Scavenger Protocol</title>
+<link rel="stylesheet" href="juice.css">
+<link rel="stylesheet" href="pixel.css">
+<style>
+  :root { --accent: #58d854; --warn: #f8b800; --dim: #3c3c3c; --mono: ui-monospace, 'SF Mono', Menlo, 'Roboto Mono', 'DejaVu Sans Mono', monospace; }
+  html, body { margin: 0; height: 100%; background: #000; color: var(--text); overflow: hidden; touch-action: manipulation; }
+  #app { position: relative; height: 100%; display: flex; flex-direction: column; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); box-sizing: border-box; }
+  #top { display: flex; align-items: center; gap: 6px; padding: 10px 10px 8px; border-bottom: 3px solid var(--dim); }
+  #top .stat { flex: 1; text-align: center; text-transform: uppercase; color: var(--muted); }
+  #top .stat b { display: block; font-weight: 400; font-size: 24px; color: var(--text); margin-top: 2px; }
+  #top .stat.low b { color: var(--bad); }
+  #mute { min-width: 48px; height: 48px; }
+  .screen { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 10px; box-sizing: border-box; overflow: hidden; }
+  .row { display: flex; gap: 10px; }
+  .row > .btn { flex: 1; }
+  .btn { min-height: 52px; padding: 0 10px; }
+  .btn.small { min-height: 44px; font-size: 16px; }
+  h3 { margin: 0; font-size: 16px; font-weight: 400; text-transform: uppercase; color: var(--accent); }
+  .note { color: var(--muted); text-transform: uppercase; line-height: 1.6; }
+  .scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+  /* bunker */
+  #bunkerCv { width: 100%; flex: 1; min-height: 0; display: block; background: #000; }
+  #bstatus { min-height: 40px; text-transform: uppercase; line-height: 1.5; }
+
+  /* editor */
+  #tokens { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 2px 2px 8px; flex: none; }
+  #tokens button { flex: none; min-width: 44px; height: 44px; padding: 0 10px; background: #000; color: var(--text); border: 3px solid var(--dim);
+    font-family: var(--mono); font-size: 16px; text-transform: none; }
+  #tokens button.k { color: var(--warn); }
+  #tokens button.f { color: #3cbcfc; }
+  #tokens button:active { border-color: var(--accent); }
+  #editor { flex: 1; min-height: 0; display: flex; border: 3px solid var(--text); box-shadow: 4px 4px 0 var(--accent); background: #000; }
+  #gutter { flex: none; width: 34px; padding: 8px 4px 8px 0; margin: 0; text-align: right; color: #7c7c7c; font: 14px/20px var(--mono); overflow: hidden; white-space: pre; user-select: none; }
+  #gutter .bad { color: #000; background: var(--bad); }
+  #gutter .cur { color: #000; background: var(--accent); }
+  #code { flex: 1; min-width: 0; margin: 0; padding: 8px; border: 0; outline: 0; resize: none; background: #000; color: var(--text);
+    font: 14px/20px var(--mono); white-space: pre; overflow: auto; tab-size: 4; caret-color: var(--accent); }
+  #errbar { flex: none; color: #000; background: var(--bad); font: 14px/20px var(--mono); padding: 6px 8px; word-break: break-word; }
+
+  /* deploy + workshop cards */
+  .card { border: 3px solid var(--text); box-shadow: 4px 4px 0 var(--accent); padding: 12px; margin: 0 4px 14px 0; background: #000; text-align: left; color: var(--text);
+    font: inherit; display: block; width: calc(100% - 4px); text-transform: uppercase; line-height: 1.6; }
+  .card:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--accent); }
+  .card .name { font-size: 16px; color: var(--text); }
+  .card .tags { color: var(--warn); }
+  .card .sub { color: var(--muted); }
+  .card .api { font-family: var(--mono); text-transform: none; color: #3cbcfc; }
+  .card.off { opacity: .45; }
+  .card .buy { display: inline-block; margin-top: 6px; color: #000; background: var(--accent); padding: 0 8px; }
+  .card.off .buy { background: var(--dim); color: var(--text); }
+  .card.done .buy { background: none; color: var(--accent); }
+
+  /* run */
+  #runWrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  #runCv { display: block; }
+  #runHud { display: flex; gap: 10px; align-items: center; text-transform: uppercase; }
+  #runHud .bar { flex: 1; height: 16px; border: 3px solid var(--text); position: relative; }
+  #runHud .bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+  #runHud .bar.low i { background: var(--bad); }
+  #curLine { font: 14px/20px var(--mono); white-space: pre; overflow: hidden; text-overflow: ellipsis; color: var(--accent); border: 3px solid var(--dim); padding: 4px 8px; min-height: 20px; }
+  #console { height: 72px; flex: none; overflow-y: auto; font: 13px/18px var(--mono); color: var(--muted); border: 3px solid var(--dim); padding: 4px 8px; }
+  #console .ev { color: var(--warn); } #console .bad { color: var(--bad); }
+  .speed button.on { background: var(--accent); }
+
+  /* manual */
+  #manual pre, #manual code { font-family: var(--mono); text-transform: none; color: #3cbcfc; font-size: 14px; line-height: 20px; }
+  #manual pre { margin: 6px 0 14px; white-space: pre-wrap; }
+  #manual p { margin: 0 0 10px; text-transform: uppercase; line-height: 1.6; color: var(--muted); }
+  #manual .fn { margin-bottom: 12px; }
+  #manual .fn code { color: var(--warn); }
+  #manual .fn span { display: block; color: var(--text); text-transform: none; font-family: var(--mono); font-size: 14px; line-height: 20px; }
+
+  .overlay { z-index: 20; }
+  .overlay .list { text-transform: uppercase; line-height: 1.8; }
+  .overlay .err { font: 14px/20px var(--mono); color: var(--bad); text-transform: none; max-width: 340px; word-break: break-word; }
+  #picker .grid { display: grid; grid-template-columns: repeat(3, 88px); gap: 10px; max-height: 50vh; overflow-y: auto; padding: 4px; }
+  #picker .grid button { height: 88px; background: #000; border: 3px solid var(--dim); color: var(--text); font: inherit; font-size: 16px; padding: 4px; }
+  #picker .grid button canvas { width: 48px; height: 48px; display: block; margin: 0 auto 2px; }
+  #picker .grid button.on { border-color: var(--accent); }
+</style>
+</head>
+<body class="crt">
+<div id="app">
+  <header id="top">
+    <div class="stat"><span data-i18n="day"></span><b id="sDay">1</b></div>
+    <div class="stat" id="foodStat"><span data-i18n="food"></span><b id="sFood">3</b></div>
+    <div class="stat"><span data-i18n="scrapTop"></span><b id="sScrap">0</b></div>
+    <div class="stat"><span data-i18n="circuit"></span><b id="sCirc">0</b></div>
+    <button id="mute" class="btn ghost icon" aria-label="Sound">&#xE000;</button>
+  </header>
+
+  <section id="bunker" class="screen">
+    <canvas id="bunkerCv"></canvas>
+    <div id="bstatus" class="note"></div>
+    <div class="row"><button id="goCode" class="btn ghost" data-i18n="code"></button><button id="goShop" class="btn ghost" data-i18n="workshop"></button></div>
+    <div class="row"><button id="goDeploy" class="btn" data-i18n="deploy"></button></div>
+  </section>
+
+  <section id="codeScr" class="screen" hidden>
+    <div id="tokens"></div>
+    <div id="editor"><pre id="gutter"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
+    <div id="errbar" hidden></div>
+    <div class="row"><button id="codeBack" class="btn ghost small" data-i18n="back"></button><button id="goManual" class="btn ghost small" data-i18n="manual"></button><button id="codeCheck" class="btn small" data-i18n="check"></button></div>
+  </section>
+
+  <section id="manual" class="screen" hidden>
+    <div class="scroll" id="manualBody"></div>
+    <div class="row"><button id="manualReset" class="btn ghost small" data-i18n="reset"></button><button id="manualBack" class="btn small" data-i18n="back"></button></div>
+  </section>
+
+  <section id="deploy" class="screen" hidden>
+    <h3 data-i18n="pickSite"></h3>
+    <div id="droneLine" class="note"></div>
+    <div class="scroll" id="sites"></div>
+    <div class="row"><button id="deployBack" class="btn ghost small" data-i18n="back"></button></div>
+  </section>
+
+  <section id="shop" class="screen" hidden>
+    <h3 data-i18n="workshop"></h3>
+    <div class="scroll" id="shopList"></div>
+    <div class="row"><button id="shopBack" class="btn ghost small" data-i18n="back"></button></div>
+  </section>
+
+  <section id="run" class="screen" hidden>
+    <div id="runHud"><span data-i18n="bat"></span><div class="bar" id="batBar"><i></i></div><span id="cargoTxt"></span></div>
+    <div id="runWrap"><canvas id="runCv"></canvas></div>
+    <div id="curLine"></div>
+    <div id="console"></div>
+    <div class="row speed"><button class="btn ghost small" data-s="1">1×</button><button class="btn ghost small" data-s="3">3×</button><button class="btn ghost small" data-s="10">10×</button><button class="btn small" data-s="0" data-i18n="skip"></button></div>
+  </section>
+
+  <section id="result" class="overlay" hidden>
+    <h2 id="resTitle"></h2>
+    <p id="resText"></p>
+    <div id="resLoot" class="list"></div>
+    <div id="resErr" class="err" hidden></div>
+    <button id="resOk" class="btn" data-i18n="endDay"></button>
+  </section>
+
+  <section id="dawn" class="overlay" hidden>
+    <h2 id="dawnTitle"></h2>
+    <p id="dawnText"></p>
+    <button id="dawnOk" class="btn" data-i18n="ok"></button>
+  </section>
+
+  <section id="picker" class="overlay" hidden>
+    <h2 data-i18n="decorate"></h2>
+    <div class="grid" id="pickGrid"></div>
+    <button id="pickClose" class="btn ghost" data-i18n="close"></button>
+  </section>
+</div>
+<script src="juice.js"></script>
+<script src="pixel.js"></script>
+<script src="py.js"></script>
+<script src="logic.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

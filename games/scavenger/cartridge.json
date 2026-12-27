@@ -1,0 +1,15 @@
+{
+  "slug": "scavenger",
+  "version": 1,
+  "title": "Scavenger Protocol",
+  "title_es": "Protocolo Carroñero",
+  "description": "Code your drone in Python, send it into the ruins, keep your bunker fed.",
+  "description_es": "Programa tu dron en Python, mándalo a las ruinas y no te quedes sin comida.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["programming", "roguelite", "strategy"],
+  "poster_style": "TAP",
+  "accent_top": "#000000",
+  "accent_bottom": "#1f5a1c"
+}
