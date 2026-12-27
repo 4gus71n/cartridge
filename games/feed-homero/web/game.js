@@ -1,9 +1,9 @@
-// Hungry Monster: drag (or tap) the food the monster is thinking of into its mouth.
+// Feed Homero: drag (or tap) the food Homero the Siamese cat is thinking of into his mouth.
 // Rules live in logic.js; look and feel in here (pixel kit + juice kit). No words on screen, no fail state.
 (() => {
   const { C, RAMPS } = Pixel;
   const cv = document.getElementById('cv');
-  const FED_KEY = 'hungry-monster.fed'; // unique per game: every cartridge shares one origin
+  const FED_KEY = 'feed-homero.fed'; // unique per game: every cartridge shares one origin
   // ?fed=N jumps to a stage (smoke tests, poster capture).
   let fed = Logic.resumeFed(+new URLSearchParams(location.search).get('fed') || +localStorage.getItem(FED_KEY) || 0);
 
@@ -21,7 +21,7 @@
       foodY: Math.round(h * 0.87), bx: Math.round(w * 0.6), by: Math.round(h * 0.17),
       br: Math.round(Math.min(w * 0.2, h * 0.09)) };
     L.mouthY = L.my + Math.round(R * 0.38);
-    body = null; // rebuild the monster sprite at the new size
+    body = null; // rebuild the cat sprite at the new size
   });
   const g = px.g;
 
@@ -96,33 +96,33 @@
     g.drawImage(img, Math.round(x - w / 2), Math.round(y - h / 2), w, h);
   }
 
-  // ---------- the monster (original: round teal fuzzball with stubby horns) ----------
+  // ---------- Homero: a round seal-point Siamese cat (cream fur, dark mask, ears, paws and tail; blue eyes) ----------
+  const FUR = ['#a08860', '#dcc8a0', C.cream, C.white], MASK = ['#1c0c04', '#3c2010', C.brown, '#7c5830'];
   function buildBody(R) {
-    const fur = Array.from({ length: 72 }, (_, i) => 1.5 + ((i * 37) % 11) / 4 + (i % 3 === 0 ? 1.5 : 0));
-    const pad = 6, n = 2 * (R + pad) + 1, c = document.createElement('canvas');
+    const pad = Math.round(R * 0.6), n = 2 * (R + pad) + 1, c = document.createElement('canvas');
     c.width = c.height = n;
-    const s = c.getContext('2d'), ramp = RAMPS.cyan, o = R + pad;
+    const s = c.getContext('2d'), o = R + pad;
+    const ear = side => [[side * 0.95, -0.35], [side * 0.78, -1.45], [side * 0.22, -0.88]];
+    const inEar = (side, x, y) => inPoly(ear(side), x, y);
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-      const dx = x - o, dy = (y - o) * 1.06, d = Math.hypot(dx, dy);
-      const a = Math.atan2(dy, dx), k = Math.floor(((a + Math.PI) / (2 * Math.PI)) * fur.length) % fur.length;
-      if (dy > R * 0.7 && d > R) continue; // flat-ish bottom, no fur under the feet
-      if (d > R + fur[k]) continue;
-      const nx = dx / R, ny = dy / R;
-      let v = -0.45 * nx - 0.5 * ny + 0.55 * Math.sqrt(Math.max(0, 1 - Math.min(1, nx * nx + ny * ny))) + Pixel.dither(x, y) * 0.35;
-      if (d > R - 1) v -= 0.35; // fur tips darker
-      if ((x * 5 + y * 11) % 13 === 0) v -= 0.25; // fur texture
-      const belly = (nx * nx) / 0.3 + ((ny - 0.45) ** 2) / 0.2 < 1;
-      s.fillStyle = belly ? (v > 0.3 ? C.white : '#b8f8f8') : ramp[v < 0.05 ? 0 : v < 0.35 ? 1 : v < 0.7 ? 2 : 3];
-      s.fillRect(x, y, 1, 1);
-    }
-    // stubby horns
-    const hh = Math.max(6, Math.round(R * 0.22));
-    for (const side of [-1, 1]) {
-      for (let i = 0; i < hh; i++) {
-        s.fillStyle = i < hh / 3 ? C.cream : i < (2 * hh) / 3 ? C.gold : C.tan;
-        const w = 1 + Math.round((i / hh) * R * 0.14);
-        s.fillRect(o + side * Math.round(R * 0.5 + (hh - i) * 0.35) - (w >> 1), o - R - hh + 3 + i, w + 1, 1);
+      const nx = (x - o) / R, ny = (y - o) / R, d = Math.hypot(nx * 0.94, ny * 1.04);
+      const ears = inEar(-1, nx, ny) || inEar(1, nx, ny);
+      if (d > 1 && !ears) continue;
+      // light from the top-left, dithered
+      let v = -0.45 * nx - 0.5 * ny + 0.5 * Math.sqrt(Math.max(0, 1 - Math.min(1, d * d))) + Pixel.dither(x, y) * 0.35;
+      if (d > 0.95 && !ears) v -= 0.4;
+      if ((x * 5 + y * 11) % 17 === 0) v -= 0.2; // fur texture
+      // Siamese points: dark ears and a mask over the eyes, nose and mouth, fading out at the edge
+      const mask = ((nx * nx) / 0.5 + ((ny - 0.18) ** 2) / 0.42);
+      const pointy = ears ? 1 : mask < 0.75 ? 1 : mask < 1.15 ? (Pixel.dither(x, y) > (mask - 0.75) / 0.4 ? 1 : 0) : 0;
+      const ramp = pointy ? MASK : FUR;
+      if (ears) { // pink inside each ear
+        const side = nx < 0 ? -1 : 1, inner = [[side * 0.85, -0.45], [side * 0.76, -1.22], [side * 0.36, -0.86]];
+        if (inPoly(inner, nx, ny)) { s.fillStyle = Pixel.dither(x, y) > 0.5 ? C.pink : C.rose; s.fillRect(x, y, 1, 1); continue; }
       }
+      const edge = !(ears || d <= 1) ? true : false;
+      s.fillStyle = edge ? ramp[0] : ramp[v < 0.05 ? 0 : v < 0.35 ? 1 : v < 0.7 ? 2 : 3];
+      s.fillRect(x, y, 1, 1);
     }
     return { c, o };
   }
@@ -130,42 +130,53 @@
   const mon = { bob: 0, sx: 1, sy: 1, sway: 0, mouth: 0.25, mouthTo: 0.25, face: 'normal', blink: 0, nextBlink: 2,
     look: [0, 0], dance: 0, bleh: 0, chew: 0 };
 
+  function drawTail(cx, cy, now) {
+    const { R } = L, swish = Math.sin(now / (mon.dance > 0 ? 120 : 600)) * 0.5;
+    for (let i = 0; i <= 24; i++) {
+      const t = i / 24, a = -0.2 - t * 2.2 + swish * t;
+      const x = cx + R * 0.7 + Math.cos(a) * R * 0.55 * t * 1.6, y = cy + R * 0.85 - Math.sin(-a) * R * 0.9 * t;
+      ellipse(x, y, R * 0.12, R * 0.12, t > 0.55 ? MASK[1] : FUR[1]);
+    }
+  }
+
   function drawMonster(now) {
     const { R, mx, my } = L;
     if (!body) body = buildBody(R);
     const cx = mx + mon.sway, cy = my + mon.bob;
-    // feet + shadow
-    ellipse(mx, my + R + 3, R * 0.95, 3, '#002828');
-    for (const side of [-1, 1]) {
-      const hop = mon.dance > 0 && ((now / 180 | 0) % 2 === (side > 0 ? 0 : 1)) ? -2 : 0;
-      ellipse(cx + side * R * 0.45, my + R + hop, R * 0.25, R * 0.12, '#008888');
-      ellipse(cx + side * R * 0.45, my + R - 1 + hop, R * 0.18, R * 0.06, '#00e8d8');
-    }
-    // squash/stretch anchored at the feet
+    ellipse(mx, my + R + 3, R * 0.95, 3, '#202020'); // shadow
+    drawTail(cx, cy, now);
+    // squash/stretch anchored at the bottom
     const bw = body.c.width * mon.sx, bh = body.c.height * mon.sy;
     g.drawImage(body.c, Math.round(cx - bw / 2), Math.round(cy + body.c.height - body.o - bh), Math.round(bw), Math.round(bh));
-    // arms: little nubs that wave while dancing
+    // dark front paws; they wave while dancing
     for (const side of [-1, 1]) {
       const up = mon.dance > 0 ? Math.round(Math.sin(now / 90 + side) * 4) - 4 : 0;
-      ellipse(cx + side * (R + 2), cy + R * 0.2 + up, R * 0.16, R * 0.22, '#008888');
+      ellipse(cx + side * R * 0.42, my + R - 1 + up, R * 0.22, R * 0.13, MASK[1]);
+      ellipse(cx + side * R * 0.42, my + R - 3 + up, R * 0.12, R * 0.05, MASK[3]);
     }
-    // eyes
-    const ey = cy - R * 0.3, er = Math.round(R * 0.23);
+    // whiskers
+    g.fillStyle = C.white;
+    for (const side of [-1, 1]) for (const k of [-1, 0, 1]) {
+      for (let i = 0; i < R * 0.55; i++) g.fillRect(Math.round(cx + side * (R * 0.5 + i)), Math.round(L.mouthY + mon.bob - R * 0.12 + k * 3 + (i * k) / 6), 1, 1);
+    }
+    // big blue Siamese eyes
+    const ey = cy - R * 0.22, er = Math.round(R * 0.22);
     for (const side of [-1, 1]) {
       const ex = cx + side * R * 0.38;
-      if (mon.face === 'happy') { arc(ex, ey + 2, er * 0.8, C.ink, true); continue; }
+      if (mon.face === 'happy') { arc(ex, ey + 2, er * 0.8, C.cream, true); continue; }
       if (mon.face === 'bleh') { cross(ex, ey, er * 0.7, side); continue; }
-      ellipse(ex, ey, er + 1, er + 1, '#004040');
-      ellipse(ex, ey, er, er, C.white);
-      if (mon.blink > 0) { ellipse(ex, ey, er + 1, er + 1, '#00e8d8'); g.fillStyle = '#004040'; g.fillRect(Math.round(ex - er), Math.round(ey), er * 2 + 1, 1); continue; }
-      const [lx, ly] = mon.look, m = Math.hypot(lx - ex, ly - ey) || 1, pr = Math.max(2, Math.round(er * 0.5));
-      const pxx = ex + ((lx - ex) / m) * (er - pr) * 0.8, pyy = ey + ((ly - ey) / m) * (er - pr) * 0.8;
-      ellipse(pxx, pyy, pr, pr, C.ink);
-      g.fillStyle = C.white; g.fillRect(Math.round(pxx - pr * 0.4), Math.round(pyy - pr * 0.5), 1, 1);
+      ellipse(ex, ey, er + 1, er + 1, MASK[0]);
+      ellipse(ex, ey, er, er, C.ice);
+      if (mon.blink > 0) { ellipse(ex, ey, er + 1, er + 1, MASK[2]); g.fillStyle = MASK[0]; g.fillRect(Math.round(ex - er), Math.round(ey), er * 2 + 1, 1); continue; }
+      const [lx, ly] = mon.look, m = Math.hypot(lx - ex, ly - ey) || 1, ir = Math.max(3, Math.round(er * 0.75));
+      const pxx = ex + ((lx - ex) / m) * (er - ir) * 0.8, pyy = ey + ((ly - ey) / m) * (er - ir) * 0.8;
+      ellipse(pxx, pyy, ir, ir, C.blue);
+      ellipse(pxx, pyy, Math.max(1, ir * 0.35), ir * 0.8, C.ink); // slit pupil
+      g.fillStyle = C.white; g.fillRect(Math.round(pxx - ir * 0.5), Math.round(pyy - ir * 0.55), 2, 2);
     }
-    // cheeks
-    g.fillStyle = C.pink;
-    for (const side of [-1, 1]) g.fillRect(Math.round(cx + side * R * 0.66 - 2), Math.round(cy + R * 0.05), 4, 2);
+    // little pink nose
+    const ny = L.mouthY + mon.bob - R * 0.2, nw = Math.max(2, Math.round(R * 0.09));
+    for (let i = 0; i <= nw; i++) { g.fillStyle = C.pink; g.fillRect(Math.round(cx - nw + i), Math.round(ny + i), (nw - i) * 2 + 1, 1); }
     drawMouth(cx, L.mouthY + mon.bob, now);
   }
 
@@ -194,18 +205,20 @@
       return;
     }
     const open = mon.mouth;
-    if (open < 0.12) { arc(cx, cy - 2, w * 0.8, '#580000', false); return; }
+    if (open < 0.12) { // cat mouth: a little "w"
+      arc(cx - w * 0.3, cy - 3, w * 0.3, MASK[0], false); arc(cx + w * 0.3, cy - 3, w * 0.3, MASK[0], false); return;
+    }
     const ry = Math.max(2, R * 0.34 * open);
-    ellipse(cx, cy, w + 1, ry + 1, '#004040');
+    ellipse(cx, cy, w + 1, ry + 1, MASK[0]);
     ellipse(cx, cy, w, ry, '#580000');
     ellipse(cx, cy + ry * 0.55, w * 0.62, ry * 0.42, C.pink);
-    g.fillStyle = C.white; // two little fangs
+    g.fillStyle = C.white; // two little cat fangs
     const tw = Math.max(2, Math.round(R * 0.08)), th = Math.max(2, Math.round(ry * 0.35));
     g.fillRect(Math.round(cx - w * 0.5), Math.round(cy - ry + 1), tw, th);
     g.fillRect(Math.round(cx + w * 0.5 - tw), Math.round(cy - ry + 1), tw, th);
   }
 
-  // ---------- thought bubble ----------
+  // ---------- thought bubble (trail rises from the top of his head) ----------
   function drawBubble(now) {
     const { bx, br, mx, my, R } = L, by = L.by + Math.round(Math.sin(now / 500) * 1.5);
     const puffs = [[0, 0, 1], [-0.75, 0.15, 0.62], [0.75, 0.15, 0.62], [-0.4, -0.55, 0.55], [0.4, -0.55, 0.55], [0, 0.55, 0.6]];
@@ -213,7 +226,7 @@
       for (const [ox, oy, k] of puffs) ellipse(bx + ox * br, by + oy * br, br * k + (pass ? 0 : 1), br * k * 0.85 + (pass ? 0 : 1), pass ? C.white : C.silver);
     }
     // trail of little bubbles down to the monster's head
-    const hx = mx + R * 0.45, hy = my - R - 4;
+    const hx = mx + R * 0.1, hy = my - R - 4;
     ellipse(hx + (bx - hx) * 0.3, hy + (by + br - hy) * 0.35, 2, 2, C.white);
     ellipse(hx + (bx - hx) * 0.6, hy + (by + br - hy) * 0.68, 3, 3, C.white);
     if (!round) return;
@@ -283,7 +296,10 @@
   cv.addEventListener('pointerdown', e => {
     if (busy || drag) return;
     const [x, y] = toPx(e);
-    if (y < L.ground - foodR() * 2.2) return;
+    if (y < L.ground - foodR() * 2.2) { // pet Homero: he meows and wiggles
+      if (Math.hypot(x - L.mx, y - L.my) < L.R) { Juice.sfx('meow', { pitch: 0.9 + Math.random() * 0.4 }); mon.sx = 1.1; mon.sy = 0.9; hearts.push({ x: L.mx, y: L.my - L.R, t: 0 }); }
+      return;
+    }
     // whole column under a food is its hit area: huge targets for little fingers
     const f = foods.find(o => o.mode === 'home' && Math.abs(o.x - x) <= L.w / foods.length / 2);
     if (!f) return;
@@ -348,7 +364,7 @@
     stars5++;
     const party = stars5 >= 5;
     mon.face = 'happy'; mon.mouthTo = 0.7; mon.dance = party ? 2.6 : 1.4;
-    Juice.sfx('win');
+    Juice.sfx('meow', { pitch: 1.1 }); setTimeout(() => Juice.sfx('win'), 380);
     for (let i = 0; i < (party ? 10 : 4); i++) hearts.push({ x: L.mx + (Math.random() - 0.5) * L.R * 2, y: L.my - L.R * 0.5, t: -i * 0.12 });
     if (party) {
       setTimeout(() => Juice.sfx('coin'), 350);
@@ -366,7 +382,7 @@
 
   function bleh(f) {
     mon.face = 'bleh'; mon.bleh = 0.9; mon.mouthTo = 0.25;
-    Juice.sfx('lose', { pitch: 0.75, volume: 0.8 });
+    Juice.sfx('meow', { pitch: 0.7, volume: 0.8 });
     Juice.haptic('light');
     fx.burst(L.mx, L.mouthY + 4, [C.lime, C.mint], 6, 30, 30);
     f.mode = 'back';

@@ -1,0 +1,15 @@
+{
+  "slug": "feed-homero",
+  "version": 1,
+  "title": "Feed Homero",
+  "title_es": "Dale de comer a Homero",
+  "description": "Feed Homero the Siamese cat the food he's dreaming of. For little ones.",
+  "description_es": "Dale a Homero, el gato siamés, la comida que está soñando. Para los más chicos.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["kids", "toddler", "colors", "shapes", "cat"],
+  "poster_style": "TAP",
+  "accent_top": "#101830",
+  "accent_bottom": "#ac7c00"
+}

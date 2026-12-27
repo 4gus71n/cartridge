@@ -1,7 +1,7 @@
 /* Cartridge juice kit: game feel for plain HTML/JS cartridges. No deps, works offline.
  * Copied into each game's export by its tools/build.sh, never edit the copy.
  *
- *   Juice.sfx('pop')                 procedural sound: tap pop coin hit error whoosh win lose key beep modem
+ *   Juice.sfx('pop')                 procedural sound: tap pop coin hit error whoosh win lose key beep meow modem
  *   Juice.haptic('light')            light | medium | heavy | success | error (Android only)
  *   Juice.burst(x, y, {color})       particle burst in viewport px (overlay canvas)
  *   Juice.floatText(x, y, '+10')     rising, fading label
@@ -40,6 +40,7 @@
     lose: [392, 330, 262].map((f, i) => ['triangle', f, f * 0.97, i * 0.14, 0.26, 0.25]),
     key: [['square', 1800, 1500, 0, 0.018, 0.05], ['noise', 0, 0, 0, 0.012, 0.05]],
     beep: [['square', 1250, 1250, 0, 0.09, 0.12]],
+    meow: [['triangle', 520, 880, 0, 0.14, 0.3], ['triangle', 880, 440, 0.12, 0.3, 0.3], ['sine', 1040, 700, 0.04, 0.3, 0.08]],
     modem: [['sine', 1200, 1200, 0, 0.22, 0.12], ['sine', 2100, 2100, 0.22, 0.14, 0.1], ['noise', 0, 0, 0.36, 0.3, 0.06],
       ['square', 980, 1650, 0.66, 0.18, 0.06], ['sine', 1650, 1650, 0.84, 0.2, 0.08]],
   };

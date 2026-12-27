@@ -1,4 +1,4 @@
-// Hungry Monster rules: pure, no DOM. Tested by tests/logic.test.js.
+// Feed Homero rules: pure, no DOM. Tested by tests/logic.test.js.
 (function (root) {
   'use strict';
 
@@ -27,7 +27,7 @@
     return a;
   }
 
-  // One round: what the monster wants and the foods on the table (exactly one matches).
+  // One round: what Homero wants and the foods on the table (exactly one matches).
   // prev = last round's want, so the same request never repeats twice in a row.
   function makeRound(fed, rng = Math.random, prev = null) {
     const stage = stageFor(fed), n = foodCount(fed);

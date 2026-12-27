@@ -1,5 +1,5 @@
 """Poster: 720x1280 shot of a real 'both' round with a food held near the open mouth.
-Usage: backend/.venv/bin/python games/hungry-monster/tools/capture_poster.py"""
+Usage: backend/.venv/bin/python games/feed-homero/tools/capture_poster.py"""
 import functools, http.server, pathlib, threading
 from playwright.sync_api import sync_playwright
 
