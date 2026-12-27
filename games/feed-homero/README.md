@@ -18,7 +18,7 @@ start of the stage reached. `?fed=N` jumps to a stage (smoke tests, poster).
 
 ## Code map
 - `web/logic.js` (pure rules: stages, rounds, matching), tested by `tests/logic.test.js`.
-- `web/game.js` (canvas pixel art drawn in code: cat, foods, bubble, blanket; input; animations; sounds via the
+- `web/game.js` (16-bit console style art drawn in code: 200-px canvas, hue-shifted 8-tone shading in 15-bit colour; cat, foods, bubble, blanket; input; animations; sounds via the
   shared juice kit).
 - `tools/build.sh`, `tools/run_tests.sh` (gate), `tools/stage_smoke.py` (web_smoke against `?fed=N`),
   `tools/party_smoke.json` (22 taps that reach the 5-star party), `tools/capture_poster.py` (720×1280 poster).
