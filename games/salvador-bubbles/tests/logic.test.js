@@ -2,7 +2,8 @@ const test = require('node:test');
 const assert = require('node:assert');
 const L = require('../web/logic.js');
 
-const W = 98, TOP = 14, BOTTOM = 150, FROM = [40, 190];
+const W = 195, TOP = 34, BOTTOM = 296, FROM = [92, 360];
+const toward = (x, y) => L.clampAngle(Math.atan2(x - FROM[0], FROM[1] - y));
 
 test('difficulty starts tiny (numbers 1-3, 3 bubbles) and grows; colour levels appear', () => {
   assert.deepStrictEqual(L.levelSpec(1), { mode: 'num', kinds: 3, count: 3 });
@@ -15,7 +16,7 @@ test('difficulty starts tiny (numbers 1-3, 3 bubbles) and grows; colour levels a
 });
 
 test('levels use every kind, stay in the area, never overlap', () => {
-  for (const [w, top, bottom] of [[W, TOP, BOTTOM], [110, 14, 87], [130, 14, 220]]) {
+  for (const [w, top, bottom] of [[W, TOP, BOTTOM], [180, 34, 194], [200, 34, 184]]) {
     for (let lv = 1; lv <= 15; lv++) for (let seed = 0; seed < 20; seed++) {
       const { bubbles } = L.makeLevel(lv, seed, w, top, bottom), spec = L.levelSpec(lv);
       assert.strictEqual(bubbles.length, spec.count);
@@ -38,13 +39,10 @@ test('the loaded ball always matches a bubble on screen', () => {
   assert.strictEqual(L.pickBall([]), 0);
 });
 
-test('tapping a bubble aims at it; tapping by the machine aims at a match', () => {
-  const bubbles = [{ x: 20, y: 40, k: 1 }, { x: 70, y: 60, k: 2 }];
-  assert.deepStrictEqual(L.aimFor(bubbles, 1, 73, 64, BOTTOM), { x: 70, y: 60, target: 1 });
-  assert.strictEqual(L.aimFor(bubbles, 2, 50, 200, BOTTOM).target, 1);
-  assert.strictEqual(L.aimFor(bubbles, 1, 50, 100, BOTTOM).target, -1);
-  assert.ok(Math.abs(L.aimAngle(FROM, [FROM[0], 0])) < 1e-9);
-  assert.strictEqual(L.aimAngle(FROM, [200, FROM[1] + 50]), 1.25);
+test('aim is clamped above flat', () => {
+  assert.strictEqual(L.clampAngle(0.3), 0.3);
+  assert.strictEqual(L.clampAngle(9), L.MAX_ANGLE);
+  assert.strictEqual(L.clampAngle(-9), -L.MAX_ANGLE);
 });
 
 function fly(ball, bubbles, w = W) {
@@ -58,24 +56,24 @@ function fly(ball, bubbles, w = W) {
 }
 
 test('a matching ball pops; a different one passes through and flies away', () => {
-  const bubbles = [{ x: 40, y: 100, k: 3 }, { x: 40, y: 40, k: 2 }];
+  const bubbles = [{ x: 92, y: 200, k: 3 }, { x: 92, y: 80, k: 2 }];
   const a = fly(L.launch(FROM, 0, 2), bubbles);
   assert.strictEqual(a.popped, 1);
   assert.deepStrictEqual(a.through, [0]);
   const b = fly(L.launch(FROM, 0, 5), bubbles);
   assert.strictEqual(b.popped, -1); assert.ok(b.gone); assert.deepStrictEqual(b.through, [0, 1]);
-  assert.ok(fly(L.launch(FROM, -1.25, 6), [], 98).gone, 'shallow shots bounce off walls and still leave');
+  assert.ok(fly(L.launch(FROM, -1.25, 6), [], W).gone, 'shallow shots bounce off walls and still leave');
 });
 
-test('a bot that taps a matching bubble clears every level (never stuck)', () => {
+test('a bot that steers at a matching bubble clears every level (never stuck)', () => {
   for (let lv = 1; lv <= 15; lv++) {
     const s = L.makeLevel(lv, lv * 7, W, TOP, BOTTOM), r = L.rng(lv);
     let shots = 0;
     while (s.bubbles.length) {
       assert.ok(++shots < 100, 'stuck on level ' + lv);
       const ball = L.pickBall(s.bubbles, r);
-      const i = s.bubbles.findIndex(b => b.k === ball), aim = L.aimFor(s.bubbles, ball, s.bubbles[i].x, s.bubbles[i].y, BOTTOM);
-      const res = fly(L.launch(FROM, L.aimAngle(FROM, [aim.x, aim.y]), ball), s.bubbles);
+      const b = s.bubbles.find(o => o.k === ball);
+      const res = fly(L.launch(FROM, toward(b.x, b.y), ball), s.bubbles);
       if (res.popped >= 0) s.bubbles.splice(res.popped, 1);
     }
   }

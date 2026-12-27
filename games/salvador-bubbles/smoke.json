@@ -1,13 +1,13 @@
 {
-  "boot_wait_ms": 1500,
+  "boot_wait_ms": 1800,
   "steps": [
     {"wait": 100, "shot": "1-boot"},
-    {"tap": [0.75, 0.93], "wait": 250, "shot": "2-lever-fire"},
-    {"wait": 1300, "shot": "3-popped"},
-    {"tap": [0.5, 0.93], "wait": 1400},
-    {"tap": [0.3, 0.93], "wait": 900, "shot": "4-party"},
-    {"wait": 3500, "shot": "5-level-2"},
-    {"tap": [0.1, 0.12], "wait": 1500, "shot": "6-miss-tap"},
-    {"wait": 6000, "shot": "7-idle-hint"}
+    {"swipe": [0.15, 0.9, 0.24, 0.9], "wait": 300, "shot": "2-steer-right"},
+    {"tap": [0.75, 0.93], "wait": 150, "shot": "3-lever-tap-fire"},
+    {"wait": 1200, "shot": "4-after-shot"},
+    {"swipe": [0.15, 0.9, 0.02, 0.9], "wait": 300, "shot": "5-steer-left"},
+    {"swipe": [0.78, 0.86, 0.78, 0.98], "wait": 120, "shot": "6-lever-pull"},
+    {"tap": [0.5, 0.3], "wait": 1500, "shot": "7-sky-tap-does-nothing"},
+    {"wait": 5000, "shot": "8-idle-hint"}
   ]
 }

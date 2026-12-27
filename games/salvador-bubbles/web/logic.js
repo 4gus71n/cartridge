@@ -1,9 +1,9 @@
 // Pure game rules for Salvador's Bubbles: no DOM, so tests/logic.test.js can run them in node.
 // World units are canvas pixels. A bubble has a kind 1..6 (a number, or a colour index in colour levels).
 (function (root) {
-  const R = 9;        // bubble radius
-  const BALL_R = 8;   // dice/brush ball radius
-  const SPEED = 210;  // ball speed, px per second
+  const R = 17;       // bubble radius
+  const BALL_R = 11;  // dice/brush ball radius
+  const SPEED = 380;  // ball speed, px per second
 
   // Gentle ramp: numbers 1-3 with few bubbles first, colour levels every third level.
   const SPECS = [
@@ -64,22 +64,9 @@
     return bubbles[Math.floor(rand() * bubbles.length)].k;
   }
 
-  // Firing angle from the barrel to a point (0 = straight up, + = right), never lower than ~10° above flat.
+  // Steering-wheel aim: 0 = straight up, + = right, never lower than ~18° above flat.
   const MAX_ANGLE = 1.25;
-  function aimAngle(from, to) {
-    const a = Math.atan2(to[0] - from[0], from[1] - to[1]);
-    return Math.max(-MAX_ANGLE, Math.min(MAX_ANGLE, a));
-  }
-
-  // Where a tap aims: a bubble under (or near) the finger, else a matching bubble when the tap is down by the
-  // machine (pulling the lever), else the tapped point. Returns { x, y, target } (target = bubble index or -1).
-  function aimFor(bubbles, ball, x, y, areaBottom) {
-    let best = -1, bd = R + 7;
-    bubbles.forEach((b, i) => { const d = Math.hypot(b.x - x, b.y - y); if (d < bd) { bd = d; best = i; } });
-    if (best < 0 && y > areaBottom + R) best = bubbles.findIndex(b => b.k === ball);
-    if (best >= 0) return { x: bubbles[best].x, y: bubbles[best].y, target: best };
-    return { x, y, target: -1 };
-  }
+  const clampAngle = a => Math.max(-MAX_ANGLE, Math.min(MAX_ANGLE, a));
 
   function launch(from, angle, kind) {
     return { x: from[0], y: from[1], vx: Math.sin(angle) * SPEED, vy: -Math.cos(angle) * SPEED, k: kind, through: [] };
@@ -90,7 +77,7 @@
   // A non-matching bubble never pops: the ball passes through it (reported once).
   function step(ball, bubbles, dt, w) {
     const res = { popped: -1, through: [], gone: false };
-    const n = Math.max(1, Math.ceil(SPEED * dt / 2));
+    const n = Math.max(1, Math.ceil(SPEED * dt / 3));
     for (let s = 0; s < n; s++) {
       ball.x += ball.vx * dt / n; ball.y += ball.vy * dt / n;
       if (ball.x < BALL_R && ball.vx < 0) { ball.x = BALL_R; ball.vx = -ball.vx; }
@@ -106,7 +93,7 @@
     return res;
   }
 
-  const Logic = { R, BALL_R, SPEED, SPECS, levelSpec, rng, slots, makeLevel, pickBall, aimAngle, aimFor, launch, step };
+  const Logic = { R, BALL_R, SPEED, SPECS, levelSpec, rng, slots, makeLevel, pickBall, MAX_ANGLE, clampAngle, launch, step };
   root.Logic = Logic;
   if (typeof module !== 'undefined') module.exports = Logic;
 })(typeof window !== 'undefined' ? window : globalThis);
