@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Salvador's Bubbles</title>
+<link rel="stylesheet" href="juice.css">
+<link rel="stylesheet" href="pixel.css">
+<style>
+  :root { --accent: #3cbcfc; }
+  html, body { height: 100%; margin: 0; background: #000; overflow: hidden; }
+  #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #mute { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 12px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<button id="mute" class="btn ghost icon" aria-label="Sound">&#xE000;</button>
+<script src="juice.js"></script>
+<script src="pixel.js"></script>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

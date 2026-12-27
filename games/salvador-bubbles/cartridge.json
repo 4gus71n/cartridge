@@ -1,0 +1,15 @@
+{
+  "slug": "salvador-bubbles",
+  "version": 1,
+  "title": "Salvador's Bubbles",
+  "title_es": "Las burbujas de Salvador",
+  "description": "Pull the lever and pop the bubble with the same number or colour. For little ones.",
+  "description_es": "Tira de la palanca y revienta la burbuja con el mismo número o color. Para los más chicos.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["kids", "toddler", "numbers", "colors", "bubbles"],
+  "poster_style": "TAP",
+  "accent_top": "#000000",
+  "accent_bottom": "#0088d8"
+}
