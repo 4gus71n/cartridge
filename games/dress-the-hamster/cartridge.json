@@ -1,0 +1,15 @@
+{
+  "slug": "dress-the-hamster",
+  "version": 1,
+  "title": "Dress the Hamster",
+  "title_es": "Viste al hámster",
+  "description": "Hats, glasses, capes and boots for a dancing hamster. Snap photos!",
+  "description_es": "Sombreros, gafas, capas y botas para un hámster bailarín. ¡Saca fotos!",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["kids", "toddler", "dress-up"],
+  "poster_style": "TAP",
+  "accent_top": "#3CBCFC",
+  "accent_bottom": "#E45C10"
+}
