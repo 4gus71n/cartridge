@@ -1,0 +1,15 @@
+{
+  "slug": "rainbow-train",
+  "version": 1,
+  "title": "Rainbow Train",
+  "title_es": "Tren arcoíris",
+  "description": "Tap a paint pot, tap a car: paint the train and send it off with a toot. For little ones.",
+  "description_es": "Toca un bote de pintura y luego un vagón: pinta el tren y despídelo con un ¡tuu! Para peques.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["kids", "toddler", "colors", "casual"],
+  "poster_style": "TAP",
+  "accent_top": "#7CC8F8",
+  "accent_bottom": "#5DBB63"
+}
