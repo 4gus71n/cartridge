@@ -1,23 +1,8 @@
 {
- "boot_wait_ms": 3200,
- "steps": [
-  {"wait": 200, "shot": "2-arrived"},
-  {"tap": [0.183, 0.684], "wait": 400, "shot": "3-pot-red"},
-  {"tap": [0.211, 0.41], "wait": 120, "shot": "4-splash"},
-  {"tap": [0.5, 0.881], "wait": 300},
-  {"tap": [0.389, 0.41], "wait": 300},
-  {"tap": [0.5, 0.684], "wait": 300},
-  {"tap": [0.567, 0.41], "wait": 700, "shot": "5-party"},
-  {"wait": 7500, "shot": "6-train2"},
-  {"tap": [0.211, 0.41], "wait": 300},
-  {"tap": [0.389, 0.41], "wait": 300},
-  {"tap": [0.389, 0.41], "wait": 300},
-  {"tap": [0.567, 0.41], "wait": 800, "shot": "7-train2-done"},
-  {"wait": 7500, "shot": "8-hint-train"},
-  {"tap": [0.106, 0.41], "wait": 300},
-  {"tap": [0.283, 0.41], "wait": 300},
-  {"tap": [0.461, 0.41], "wait": 300},
-  {"tap": [0.639, 0.41], "wait": 700, "shot": "9-hint-party"},
-  {"tap": [0.5, 0.2], "wait": 200, "shot": "10-sky-tap"}
- ]
+  "boot_wait_ms": 1800,
+  "steps": [
+    {"wait": 200, "shot": "1-arrived"},
+    {"tap": [0.5, 0.75], "wait": 300, "shot": "2-pot"},
+    {"tap": [0.5, 0.45], "wait": 400, "shot": "3-car"}
+  ]
 }

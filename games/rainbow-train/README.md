@@ -1,37 +1,40 @@
 # Rainbow Train
 
-A colouring toy for toddlers (about 3 years old). A smiling train chugs in with sleepy grey cars. Tap a
-paint pot, then tap a car: it fills with colour, splashes and wakes up smiling. When every car has colour
-the train cheers (confetti, toot) and chugs away, and a new train arrives. Every third train carries
-balloons that show a colour pattern; matching it earns gold stars, but any colour still counts.
+A colouring toy for toddlers (about 3 years old), in the 8-bit pixel style (`games/DESIGN.md`). A little
+steam train puffs into a starry night station with sleepy grey wagons. Tap a paint pot, then tap a wagon:
+if the pot fits, the wagon fills with colour and wakes up smiling. When every wagon is painted there's
+confetti and a tune, the train toots and leaves, and the next one arrives.
 
-## Controls
-Single taps only, no text to read, no fail states, no timers.
-- Tap a paint pot to pick that colour (default red, so tapping a car works straight away).
-- Tap a car to paint it. Tapping a car that already has the picked colour moves to the next colour.
-- Tap the engine for a toot. Taps anywhere else make sparkles. Speaker button (top right) mutes.
-- After 5 s with no taps, a grey car and the picked pot hop to show what to do next.
+## Train kinds (cycle balloon → number → letter)
+- **Balloon**: each wagon carries a coloured balloon; paint it with the same colour (6 pots).
+- **Number**: wagons and pots show numbers; paint each wagon with the pot showing its number.
+- **Letter**: the same with letters.
+Trains 1-3 have 3 wagons, then 4. Numbers start at 1-5 and letters at A-F, and the full sets (1-9, A-Z
+without Q) open up from train 7. Number and letter trains have up to 2 decoy pots.
 
-## Rules
-Rounds 1-2 have 3 cars, later rounds 4. Rounds 3, 6, 9... show a hint pattern (ABAB, rainbow run, or all
-one colour). Trains painted and mute are saved through `CartridgeStore`.
-
-## Content
-All art is drawn in code (`_draw`), and all sounds are made in code (`scripts/sfx.gd`). No third-party
-assets. There is no in-game text, so there are no i18n strings; the title and description in
-`cartridge.json` are EN/ES.
+## Toddler rules
+Single taps, big targets (the whole pot cell counts, and so does a wagon's balloon), no fail state, no timer.
+- A wrong pot only makes the wagon wiggle and stay grey, and the right pot blinks.
+- Tapping a wagon before any pot "arms" it, and the next pot tap paints it.
+- After 5 s idle, the right pot hops, then the wagon it fits.
+- Tap the engine for a toot. Every 5 trains, a bigger confetti party. Mute button top right.
+- Progress (train number) is saved in localStorage (`rainbow-train.n`).
 
 ## Code map
-- `scripts/train_logic.gd` rules (cars, selected pot, hint patterns), no scene dependency.
-- `scripts/main.gd` state machine (arrive, wait, party, leave), input, particles, all drawing.
-- `scripts/sfx.gd` sounds: toot, splash, chug, one note per pot, cheer, sparkle.
-- `scripts/settings.gd` mute + trains count. `scripts/cartridge_store.gd` copied from `_shared`.
+- `web/logic.js` pure rules: `makeTrain(n)` (deterministic per train number), `paint`, `complete`, `hint`.
+- `web/game.js` pixel renderer + state (`in → idle → party → out → newTrain`), input, sounds (Juice).
+  `window.__rt()` exposes state and tap coordinates for the bot.
+- `tools/build.sh` fills `export/web/` with `web/` plus the shared juice/pixel kit.
 
 ## Testing
-- `tools/run_tests.sh` → GREEN (`logic_check` 14 rules; `scene_check` boots the real scene, paints a
-  train and checks the party, the departure and the next train).
-- `web_smoke.py` with `smoke.json` plays 3 trains, including a hint train.
-- Poster: `godot --path . --resolution 720x1280 --script tools/capture.gd -- $PWD/poster.png`.
+- `tools/run_tests.sh` → GREEN (`node --test tests/*.test.js` + shared kit tests).
+- `tools/web_smoke.py games/rainbow-train/export/web <out>` uses `smoke.json`.
+- `tools/bot.py <out> [--poster]` (Playwright): a wrong tap, then solves balloon, number and letter
+  trains, plus 4-wagon trains of each kind. `--poster` rewrites `poster.png` (720×1280).
+
+## Content
+All art is drawn in code, and sounds come from the shared Juice synth. No third-party assets. No words
+in game (numbers and letters are the content); title/description in `cartridge.json` are EN/ES.
 
 ## Ideas for v2
-Engine colour choice, a sticker book of finished trains, tablet layout tuning.
+Colour names spoken aloud, shapes trains, a sticker book of finished trains.
