@@ -1,4 +1,4 @@
-// Hamster Home renderer: a garden hedge maze of 12-px tiles, 9 tiles across, camera follows the hamster.
+// Hamster Home renderer: a garden hedge maze of 12-px tiles, the whole maze width on screen, camera follows the hamster.
 // Rules (maze, taps, paths) live in logic.js. Look: games/DESIGN.md.
 (() => {
   const T = { en: { yay: 'Yay!' }, es: { yay: '¡Bien!' } };
@@ -6,7 +6,7 @@
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
 
   const $ = id => document.getElementById(id), C = Pixel.C;
-  const TS = 12, VIEW = 9, STEP_MS = 140;
+  const TS = 12, MIN_VIEW = 9, STEP_MS = 110;
   const KEY = 'hamster-maze.';
   const cv = $('c'), g = cv.getContext('2d'), fx = Pixel.particles();
 
@@ -68,9 +68,9 @@
   // ---- state ----
   let level = Math.max(1, +localStorage.getItem(KEY + 'level') || 1);
   let total = +localStorage.getItem(KEY + 'seeds') || 0;
-  let m, tiles, glow, queue = [], pending = null, from, to, stepAt = 0, face = 1;
-  let cam = { x: 0, y: 0 }, view = { w: VIEW * TS, h: 200, k: 1 }, marks = [], target = null;
-  let won = false, wonAt = 0, tapped = false, shakeAt = -1e9;
+  let m, tiles, queue = [], pending = null, from, to, stepAt = 0, face = 1;
+  let cam = { x: 0, y: 0 }, view = { w: MIN_VIEW * TS, h: 200, k: 1 }, marks = [], target = null;
+  let won = false, wonAt = 0, tapped = false;
 
   const syncMute = () => { $('mute').textContent = Juice.muted ? Pixel.ICON.soundOff : Pixel.ICON.soundOn; };
   syncMute();
@@ -86,7 +86,6 @@
     m = Logic.create(level);
     tiles = bake(m);
     from = to = { ...m.pos }; queue = []; pending = null; target = null; won = false; marks = [];
-    glow = Logic.reachable(m);
     $('level').textContent = level; $('seeds').textContent = total; $('win').hidden = true;
     fit(); snapCam();
     tune(['C5', 'E5', 'G5', 'E5', 'C6']);
@@ -94,8 +93,9 @@
 
   function fit() {
     const box = $('board').getBoundingClientRect();
-    view.k = box.width / (VIEW * TS);
-    view.w = VIEW * TS; view.h = Math.max(TS * 5, Math.min(m.H * TS, Math.floor(box.height / view.k)));
+    const cols = Math.max(MIN_VIEW, m.W);
+    view.k = box.width / (cols * TS);
+    view.w = cols * TS; view.h = Math.max(TS * 5, Math.min(m.H * TS, Math.floor(box.height / view.k)));
     cv.width = view.w; cv.height = view.h;
     cv.style.width = box.width + 'px'; cv.style.height = view.h * view.k + 'px';
     g.imageSmoothingEnabled = false;
@@ -129,12 +129,7 @@
     const at = m.pos; m.pos = queue.length || now - stepAt < STEP_MS ? to : m.pos;
     const r = Logic.tap(m, p.x, p.y);
     m.pos = at;
-    if (r.miss) {
-      marks.push({ x: p.x * TS, y: p.y * TS, at: now, bad: true });
-      Juice.sfx('tap', { pitch: 0.5, volume: 0.5 }); Juice.haptic('light');
-      shakeAt = now;
-      return;
-    }
+    if (!r.path.length) return; // tapped where it already stands
     tapped = true;
     target = { x: r.x, y: r.y, at: now };
     Juice.sfx('pop', { volume: 0.6 }); Juice.haptic('light');
@@ -153,7 +148,6 @@
   }
   function arrive(now) {
     const ev = Logic.step(m, to);
-    glow = Logic.reachable(m);
     if (target && target.x === to.x && target.y === to.y) target = null;
     if (ev.includes('seed')) {
       total++; localStorage.setItem(KEY + 'seeds', total);
@@ -196,15 +190,6 @@
     g.save(); g.translate(-ox, -oy);
     g.drawImage(tiles, 0, 0);
 
-    // Out-of-reach path is dimmed with a dither, so the tappable area around the hamster glows.
-    const x0 = Math.max(0, Math.floor(ox / TS)), y0 = Math.max(0, Math.floor(oy / TS));
-    const x1 = Math.min(m.W, Math.ceil((ox + view.w) / TS)), y1 = Math.min(m.H, Math.ceil((oy + view.h) / TS));
-    g.fillStyle = 'rgba(60,36,0,0.42)';
-    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
-      if (m.grid[y][x] || (!won && glow.has(y * m.W + x))) continue;
-      g.fillRect(x * TS, y * TS, TS, TS);
-    }
-
     // Home (exit) with a bobbing heart above it.
     Pixel.sprite(g, HOUSE, m.exit.x * TS + 6, m.exit.y * TS + 6, HOC);
     if (!won) Pixel.text(g, Pixel.ICON.heart, m.exit.x * TS + 3, m.exit.y * TS - 9 + ((now / 300 | 0) % 2), 1, C.pink);
@@ -226,14 +211,13 @@
     // Hamster.
     const h = hamPos(now), walking = now - stepAt < STEP_MS || queue.length;
     let hx = Math.round((h.x + 0.5) * TS), hy = Math.round((h.y + 0.5) * TS) - 1;
-    if (now - shakeAt < 300) hx += Math.round(Math.sin((now - shakeAt) / 30) * 1.5);
     if (won) { const tt = (now - wonAt) / 220; hy -= Math.round(Math.abs(Math.sin(tt)) * 5); }
     let rows = walking ? HAM[(now / 90 | 0) % 2] : won ? HAM_HAPPY : (now % 3200 < 140 ? HAM_BLINK : HAM[0]);
     if (face < 0) rows = rows.map(r => [...r].reverse().join(''));
     g.fillStyle = 'rgba(80,48,0,0.4)'; g.fillRect(hx - 4, hy + 5, 9, 2);
     if (!won || now - wonAt < 1500) outlined(rows, hx, hy, HC);
 
-    // First-time hint: a bouncing arrow over a glowing tile next to the hamster.
+    // First-time hint: a bouncing arrow a few tiles along the way home.
     if (!tapped && !walking) {
       const n = Logic.neighbours(m.grid, m.pos.x, m.pos.y).find(p => p.x > m.pos.x || p.y > m.pos.y) || Logic.neighbours(m.grid, m.pos.x, m.pos.y)[0];
       if (n) {
@@ -242,14 +226,11 @@
       }
     }
 
-    // Tap feedback: grey puff for a tap that's too far, "+1" for a seed.
+    // "+1" when a seed is picked up.
     marks = marks.filter(k => now - k.at < 600);
     for (const k of marks) {
       const a = (now - k.at) / 600;
-      if (k.bad) {
-        g.fillStyle = C.silver; const r = 2 + Math.round(a * 4);
-        for (const [dx, dy] of [[r, 0], [-r, 0], [0, r], [0, -r]]) g.fillRect(Math.round(k.x + dx), Math.round(k.y + dy), 1, 1);
-      } else Pixel.text(g, '+1', Math.round(k.x - 6), Math.round(k.y - a * 10), 1, C.gold);
+      Pixel.text(g, '+1', Math.round(k.x - 6), Math.round(k.y - a * 10), 1, C.gold);
     }
     fx.step(dt); fx.draw(g);
     g.restore();
@@ -262,8 +243,8 @@
     return {
       level, total, won, pos: m.pos, exit: m.exit, W: m.W, H: m.H, seeds: m.seeds.length, got: m.got,
       idle: !queue.length && !pending && now - stepAt >= STEP_MS && Math.abs(goal.x - cam.x) < 0.5 && Math.abs(goal.y - cam.y) < 0.5,
-      route: Logic.path(m, m.pos, m.exit), glow: [...glow],
-      client: [r.left, r.top, view.k, Math.round(cam.x), Math.round(cam.y), TS],
+      route: Logic.path(m, m.pos, m.exit),
+      client: [r.left, r.top, view.k, Math.round(cam.x), Math.round(cam.y), TS], view: [view.w, view.h],
     };
   };
 

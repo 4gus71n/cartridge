@@ -1,5 +1,5 @@
-"""Play Hamster Home for real in headless Chromium: tap glowing tiles until home, 3 levels, check the win
-screen, a too-far tap, save on reload and the ES build. --poster rewrites poster.png (720x1280) mid-game.
+"""Play Hamster Home for real in headless Chromium: tap the furthest visible tile on the way home, 3 levels,
+check the win screen, one tap straight home, save on reload and the ES build. --poster rewrites poster.png (720x1280) mid-game.
 
 Usage: backend/.venv/bin/python games/hamster-maze/tools/bot.py <out_dir> [--poster]   (run tools/build.sh first)
 """
@@ -36,14 +36,16 @@ def tap_tile(pg, x, y):
 
 
 def wait_idle(pg):
-    pg.wait_for_function("window.__hm().idle || window.__hm().won", timeout=10000)
+    pg.wait_for_function("window.__hm().idle || window.__hm().won", timeout=30000)
 
 
 def hop(pg):
-    """One tap: the furthest glowing tile on the way home."""
+    """One tap: the furthest on-screen tile on the way home."""
     s = st(pg)
-    glow = set(s["glow"])
-    tip = next(p for p in reversed(s["route"]) if p["y"] * s["W"] + p["x"] in glow)
+    _, _, _, cx, cy, ts = s["client"]; vw, vh = s["view"]
+    seen = lambda p: cx <= p["x"] * ts and (p["x"] + 1) * ts <= cx + vw and cy <= p["y"] * ts and (p["y"] + 1) * ts <= cy + vh
+    tip = next((p for p in reversed(s["route"]) if seen(p)), None)
+    assert tip, {k: s[k] for k in ("pos", "route", "client", "view", "level", "won")}
     tap_tile(pg, tip["x"], tip["y"]); pg.wait_for_timeout(60); wait_idle(pg)
 
 
@@ -65,13 +67,16 @@ with sync_playwright() as p:
     ctx, pg = open_page(b)
     pg.screenshot(path=str(out / "1-level1.png"))
     s = st(pg)
-    tap_tile(pg, s["W"] - 2, s["H"] - 2)               # home is too far at the start: ignored
-    pg.wait_for_timeout(100)
-    assert st(pg)["pos"] == s["pos"], "far tap must not move the hamster"
-    pg.screenshot(path=str(out / "2-far-tap.png"))
-    play_level(pg, "3-level1-won.png")
+    tap_tile(pg, s["exit"]["x"], s["exit"]["y"])       # one tap on home walks the whole way
+    pg.wait_for_timeout(500)
+    pg.screenshot(path=str(out / "2-walking-home.png"))
+    wait_idle(pg)
+    assert st(pg)["won"], "one tap on home must get there"
+    pg.wait_for_selector("#win:not([hidden])", timeout=4000); pg.wait_for_timeout(300)
+    pg.screenshot(path=str(out / "3-level1-won.png"))
+    pg.click("#next"); pg.wait_for_timeout(300)
     play_level(pg)
-    hop(pg); hop(pg)
+    r = st(pg)["route"]; tap_tile(pg, r[len(r) // 2]["x"], r[len(r) // 2]["y"]); pg.wait_for_timeout(60); wait_idle(pg)
     pg.screenshot(path=str(out / "4-level3-mid.png"))
     seeds = st(pg)["total"]
     pg.reload(); pg.wait_for_timeout(500)
@@ -81,7 +86,7 @@ with sync_playwright() as p:
     ctx.close()
 
     ctx, pg = open_page(b, level=12)                    # a big maze: the camera scrolls
-    hop(pg); hop(pg); hop(pg)
+    hop(pg)
     pg.screenshot(path=str(out / "6-level12.png"))
     ctx.close()
 

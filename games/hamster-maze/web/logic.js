@@ -1,9 +1,6 @@
 // Pure maze rules: no DOM, so tests/logic.test.js can run them in node.
 // Grid: 0 = floor, 1 = wall. Cells sit on odd coordinates; start top-left, exit bottom-right.
 (function (root) {
-  const REACH = 6;     // a tap must be within this many tiles (each axis) of the hamster
-  const MAX_PATH = 14; // ...and reachable in this many steps, so the hamster never wanders off-screen
-
   function rng(seed) { // mulberry32
     let a = seed >>> 0;
     return () => {
@@ -37,12 +34,19 @@
       grid[ny * 2 + 1][nx * 2 + 1] = 0;
       stack.push([nx, ny]);
     }
+    // Home goes on the dead end farthest from the start, so it caps a hallway and never blocks a pass.
+    const start = { x: 1, y: 1 }, dist = bfs(grid, W, start);
+    let exit = null;
+    for (let y = 1; y < H; y += 2) for (let x = 1; x < W; x += 2) {
+      if (neighbours(grid, x, y).length === 1 && (x !== 1 || y !== 1) && (!exit || dist[y * W + x] > dist[exit.y * W + exit.x])) exit = { x, y };
+    }
     // Knock out a few extra walls so there are loops: fewer long dead ends for little players.
+    // Never next to home, so it stays a dead end.
     for (let i = 0; i < (cw * ch) / 8; i++) {
       const x = 1 + ((r() * (W - 2)) | 0), y = 1 + ((r() * (H - 2)) | 0);
+      if (Math.abs(x - exit.x) + Math.abs(y - exit.y) === 1) continue;
       if (grid[y][x] && ((x % 2 === 0 && y % 2 === 1) || (x % 2 === 1 && y % 2 === 0))) grid[y][x] = 0;
     }
-    const start = { x: 1, y: 1 }, exit = { x: W - 2, y: H - 2 };
     // Seeds on dead ends first (rewarding exploration), then random cells.
     const cells = [];
     for (let y = 1; y < H; y += 2) for (let x = 1; x < W; x += 2) {
@@ -57,6 +61,14 @@
   function neighbours(grid, x, y) {
     return [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => ({ x: x + dx, y: y + dy }))
       .filter(p => grid[p.y] && grid[p.y][p.x] === 0);
+  }
+  function bfs(grid, W, from) {
+    const dist = new Map([[from.y * W + from.x, 0]]);
+    for (let q = [from]; q.length;) {
+      const p = q.shift(), d = dist.get(p.y * W + p.x);
+      for (const n of neighbours(grid, p.x, p.y)) if (!dist.has(n.y * W + n.x)) { dist.set(n.y * W + n.x, d + 1); q.push(n); }
+    }
+    return Object.fromEntries(dist);
   }
   const open = (m, x, y) => !!(m.grid[y] && m.grid[y][x] === 0);
 
@@ -80,36 +92,16 @@
     return null;
   }
 
-  // Where a tap at tile (tx, ty) (fractional) sends the hamster. A tap on a wall snaps to the nearest
-  // floor tile next to it. Returns { path } or { miss: 'far' | 'wall' }.
+  // Where a tap at tile (tx, ty) (fractional) sends the hamster: anywhere in the maze. A tap on a hedge
+  // goes to the nearest path tile. Returns { path, x, y }.
   function tap(m, tx, ty) {
-    const x = Math.floor(tx), y = Math.floor(ty);
-    const cands = open(m, x, y) ? [{ x, y }] : [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]
-      .map(([dx, dy]) => ({ x: x + dx, y: y + dy }))
-      .filter(p => open(m, p.x, p.y))
-      .sort((a, b) => Math.hypot(a.x + 0.5 - tx, a.y + 0.5 - ty) - Math.hypot(b.x + 0.5 - tx, b.y + 0.5 - ty));
-    for (const c of cands) {
-      if (Math.max(Math.abs(c.x - m.pos.x), Math.abs(c.y - m.pos.y)) > REACH) continue;
-      const p = path(m, m.pos, c, MAX_PATH);
-      if (p) return { path: p, x: c.x, y: c.y };
+    let best = null, bd = Infinity;
+    for (let y = 0; y < m.H; y++) for (let x = 0; x < m.W; x++) {
+      if (!open(m, x, y)) continue;
+      const d = Math.hypot(x + 0.5 - tx, y + 0.5 - ty);
+      if (d < bd) { bd = d; best = { x, y }; }
     }
-    return { miss: cands.length ? 'far' : 'wall', x, y };
-  }
-
-  // Tiles the player can tap right now (drawn as a soft glow).
-  function reachable(m) {
-    const out = new Set(), key = p => p.y * m.W + p.x;
-    let frontier = [m.pos];
-    out.add(key(m.pos));
-    for (let d = 0; d < MAX_PATH && frontier.length; d++) {
-      const next = [];
-      for (const p of frontier) for (const n of neighbours(m.grid, p.x, p.y)) {
-        if (out.has(key(n)) || Math.max(Math.abs(n.x - m.pos.x), Math.abs(n.y - m.pos.y)) > REACH) continue;
-        out.add(key(n)); next.push(n);
-      }
-      frontier = next;
-    }
-    return out;
+    return { path: path(m, m.pos, best), x: best.x, y: best.y };
   }
 
   // Move one tile. Returns events: 'seed' when a seed is picked up, 'exit' when home.
@@ -122,7 +114,7 @@
     return ev;
   }
 
-  const Logic = { REACH, MAX_PATH, rng, size, create, path, tap, reachable, step, neighbours };
+  const Logic = { rng, size, create, path, tap, step, neighbours };
   root.Logic = Logic;
   if (typeof module !== 'undefined') module.exports = Logic;
 })(typeof window !== 'undefined' ? window : globalThis);

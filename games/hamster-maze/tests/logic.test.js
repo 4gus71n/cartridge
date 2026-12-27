@@ -25,29 +25,28 @@ test('exit and every seed are reachable from the start', () => {
   }
 });
 
-test('taps: near floor walks, wall snaps to floor, far is ignored', () => {
-  const m = L.create(1);
-  const r = L.tap(m, 3.5, 1.5);
-  assert.ok(r.path && r.path.length >= 1, JSON.stringify(r));
-  assert.strictEqual(L.tap(m, 0.5, 0.5).miss, undefined, 'corner wall snaps to the start area');
-  const big = L.create(20);
-  assert.strictEqual(L.tap(big, big.exit.x + 0.5, big.exit.y + 0.5).miss, 'far');
-  for (const k of L.reachable(m)) {
-    const x = k % m.W, y = (k / m.W) | 0;
-    assert.ok(L.tap(m, x + 0.5, y + 0.5).path, 'every glowing tile is tappable');
+test('home is a dead end at the end of a hallway', () => {
+  for (let lv = 1; lv <= 40; lv++) {
+    const m = L.create(lv);
+    assert.strictEqual(L.neighbours(m.grid, m.exit.x, m.exit.y).length, 1, 'level ' + lv);
+    assert.ok(L.path(m, m.start, m.exit).length >= 6, 'home is not next to the start');
   }
 });
 
-test('a bot tapping glowing tiles always gets home and collects seeds on its path', () => {
+test('taps go anywhere: floor walks there, hedge snaps to the nearest path tile', () => {
+  const big = L.create(20);
+  const r = L.tap(big, big.exit.x + 0.5, big.exit.y + 0.5);
+  assert.deepStrictEqual(r.path[r.path.length - 1], big.exit, 'far tap walks all the way');
+  const w = L.tap(big, 0.2, 0.2);
+  assert.ok(!big.grid[w.y][w.x] && w.path, 'corner hedge snaps to floor');
+});
+
+test('a bot tapping home wins every level and keeps seed count', () => {
   for (let lv = 1; lv <= 20; lv++) {
     const m = L.create(lv), seeds = m.seeds.length;
-    let won = false, taps = 0;
-    while (!won && taps++ < 500) {
-      const full = L.path(m, m.pos, m.exit), glow = L.reachable(m);
-      const target = [...full].reverse().find(p => glow.has(p.y * m.W + p.x));
-      const r = L.tap(m, target.x + 0.5, target.y + 0.5);
-      for (const p of r.path) if (L.step(m, p).includes('exit')) won = true;
-    }
+    const r = L.tap(m, m.exit.x + 0.5, m.exit.y + 0.5);
+    let won = false;
+    for (const p of r.path) if (L.step(m, p).includes('exit')) won = true;
     assert.ok(won, 'won level ' + lv);
     assert.strictEqual(m.got + m.seeds.length, seeds);
   }
