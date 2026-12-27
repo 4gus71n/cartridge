@@ -1,0 +1,12 @@
+{
+  "boot_wait_ms": 900,
+  "steps": [
+    {"wait": 300, "shot": "1-boot"},
+    {"swipe": [0.125, 0.87, 0.5, 0.58], "wait": 50, "shot": "2-drag-release"},
+    {"wait": 1600, "shot": "3-after-first"},
+    {"tap": [0.5, 0.87], "wait": 400, "shot": "4-tap-mid"},
+    {"wait": 1600},
+    {"tap": [0.833, 0.87], "wait": 400, "shot": "5-tap-right"},
+    {"wait": 2600, "shot": "6-later"}
+  ]
+}

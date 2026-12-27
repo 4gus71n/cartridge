@@ -1,0 +1,15 @@
+{
+  "slug": "hungry-monster",
+  "version": 1,
+  "title": "Hungry Monster",
+  "title_es": "Monstruo Hambriento",
+  "description": "Feed the fuzzy monster the food it's dreaming of. For little ones.",
+  "description_es": "Dale al monstruo peludo la comida que está soñando. Para los más chicos.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["kids", "toddler", "colors", "shapes"],
+  "poster_style": "TAP",
+  "accent_top": "#001818",
+  "accent_bottom": "#008888"
+}
