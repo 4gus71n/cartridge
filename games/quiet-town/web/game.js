@@ -9,22 +9,22 @@
       cont: 'Continue', new: 'New life', deadT: 'You didn\'t make it', survived: d => `You survived ${d} day${d === 1 ? '' : 's'} on your own.`,
       sky: { cloudy: 'CLOUDS', rain: 'RAIN', storm: 'STORM' }, rain: 'RAIN', take: 'Take', takeAll: 'Take all', store: 'Store', empty: 'Empty.', bagT: 'Bag', slots: (n, m) => `${n}/${m} slots`,
       craftT: 'Build', skillsT: 'Skills', cookT: 'Cook', books: 'Books read', none: 'none yet', lv: 'LV', make: 'Make', cookB: 'Cook',
-      spoils: d => `good until day ${d}`, spoiledL: 'SPOILED', needs: 'needs', tools: 'tools', fuel: 'uses 1 stick (fire) or power (stove)',
+      spoils: d => `good until day ${d}`, battery: n => `battery ${n}%`, uses: n => `${n} uses left`, spoiledL: 'SPOILED', needs: 'needs', tools: 'tools', fuel: 'uses 1 stick (fire) or power (stove)',
       unreach: 'Can\'t get there', yourBag: 'Your bag', placeTip: 'Tap a yellow tile to build. Tap elsewhere to stop',
-      verbs: { eat: 'Eat', drink: 'Drink', read: 'Read', drop: 'Drop' },
+      verbs: { eat: 'Eat', drink: 'Drink', read: 'Read', drop: 'Drop', on: 'On', off: 'Off', load: 'New batteries' },
       a: { open: 'Look inside', drink: 'Drink', fill: 'Fill bottles', fish: 'Fish (30m)', cook: 'Cook', sleep: 'Sleep', sticks: 'Gather sticks',
-        douse: 'Put out the fire', open_door: 'Open', close: 'Close', catch: 'Grab it', add_hen: 'Put chickens in', eggs: 'Collect eggs', bait: 'Bait it', collect: 'Take the catch', remove: 'Take down', chop: 'Chop down (1h)', stone: 'Take stones', pick: 'Pick berries', water: 'Water it', harvest: 'Harvest', plant: 'Plant' },
+        burn: 'Set on fire', douse: 'Put out the fire', open_door: 'Open', close: 'Close', catch: 'Grab it', add_hen: 'Put chickens in', eggs: 'Collect eggs', bait: 'Bait it', collect: 'Take the catch', remove: 'Take down', chop: 'Chop down (1h)', stone: 'Take stones', pick: 'Pick berries', water: 'Water it', harvest: 'Harvest', plant: 'Plant' },
       plantA: id => `Plant ${name(id)}`,
       why: { no_bottle: 'no empty bottles', no_rod: 'needs a fishing rod', no_water: 'the water is off', no_power: 'no power',
         no_fuel: 'needs a stick', later: 'try again later', no_axe: 'needs an axe', not_ripe: 'not ripe yet', empty: 'empty',
         no_seeds: 'no seeds', watered: 'already watered today', no_water_bottle: 'needs a water bottle', need_book: 'learn it from a book',
-        need_carp: 'needs more carpentry', need_skill: 'needs more skill', too_far: 'it ran off', no_hen: 'catch a chicken first', no_eggs: 'no eggs yet (1 per hen a day)', no_hens: 'no chickens inside', baited: 'already baited', no_bait: 'needs berries or a carrot', need_items: 'missing materials', need_tool: 'missing a tool', cant: 'can\'t' },
+        need_carp: 'needs more carpentry', need_skill: 'needs more skill', need_fire: 'needs a lighter or fire drill', too_far: 'it ran off', no_hen: 'catch a chicken first', no_eggs: 'no eggs yet (1 per hen a day)', no_hens: 'no chickens inside', baited: 'already baited', no_bait: 'needs berries or a carrot', need_items: 'missing materials', need_tool: 'missing a tool', cant: 'can\'t' },
       k: { water: 'Creek', sink: 'Sink', stove: 'Stove', campfire: 'Campfire', bed: 'Bed', tree: 'Tree', stump: 'Stump', rock: 'Rocks',
         wall: 'Log wall', trap: 'Snare trap', chicken: 'Chicken', coop: 'Chicken coop', door: 'Door', bush: 'Berry bush', barrel: 'Rain barrel', plot: 'Garden plot', fridge: 'Fridge', pantry: 'Pantry', shelf: 'Shelf',
         cooler: 'Cooler', toolbox: 'Toolbox', bookshelf: 'Bookshelf', rack: 'Hardware rack', crate: 'Storage crate' },
-      r: { campfire: 'Campfire', rod: 'Fishing rod', axe: 'Stone axe', plot: 'Garden plot', crate: 'Storage crate', barrel: 'Rain barrel', wall: 'Log wall', trap: 'Snare trap', coop: 'Chicken coop', door: 'Door' },
+      r: { campfire: 'Campfire', rod: 'Fishing rod', axe: 'Stone axe', plot: 'Garden plot', crate: 'Storage crate', barrel: 'Rain barrel', wall: 'Log wall', trap: 'Snare trap', coop: 'Chicken coop', door: 'Door', drill: 'Fire drill' },
       rd: { campfire: 'Cook and boil water. Careful: wood next to it can catch fire!', rod: 'Catch fish in the creek.', axe: 'Chop trees into logs.',
-        plot: 'Grow vegetables from seeds. Water daily.', crate: 'Store 24 stacks of stuff.', barrel: 'Collects rain to drink.', wall: 'Fence in your base. Place several.', trap: 'Catches rabbits and squirrels. Near trees, with bait.', coop: 'Keep chickens you catch. 1 egg per hen a day.', door: 'Put one in a gap in your walls.' },
+        plot: 'Grow vegetables from seeds. Water daily.', crate: 'Store 24 stacks of stuff.', barrel: 'Collects rain to drink.', wall: 'Fence in your base. Place several.', trap: 'Catches rabbits and squirrels. Near trees, with bait.', coop: 'Keep chickens you catch. 1 egg per hen a day.', door: 'Put one in a gap in your walls.', drill: 'Start fires without a lighter (slow).' },
       c: { boil: 'Boil water', fish_c: 'Grill fish', meat_c: 'Roast meat', eggs_c: 'Fry eggs', rice_c: 'Cook rice', stew: 'Veggie stew' },
       bk: { fish: 'Fishing Basics', farm: 'Home Gardening', rain: 'Catching Rain', wood: 'Woodworking 101', cook: 'Campfire Recipes' },
       crop: { carrot: 'carrots', potato: 'potatoes', tomato: 'tomatoes' },
@@ -47,7 +47,7 @@
         stored: p => `Stored ${name(p.id)}`, bag_full: 'Your bag is full', crate_full: 'The crate is full', dropped: p => `Dropped ${name(p.id)}`,
         know_book: 'You already know this', read: p => `Learned: ${T.en.bk[p.book]}`, yuck: 'Yuck! It was spoiled',
         ate: p => `${name(p.id)}. Better.`, ate_bad: 'That was a bad idea', crafted: p => `Built: ${T.en.r[p.r]}`,
-        cooked: p => `+${p.n} ${name(p.id)}`, need_grass: 'That goes on grass', no_room: 'No room here', removed: 'Taken down', fire_start: p => `FIRE! The ${t.k[p.k] ? t.k[p.k].toLowerCase() : 'wood'} is burning`, rain_out: 'The rain puts out a fire', lightning: 'CRACK! Lightning hit a tree', forecast: p => ({ cloudy: 'The sky looks grey for tomorrow', rain: 'Smells like rain tomorrow', storm: 'A storm is coming tomorrow' })[p.k], too_hot: 'Too hot! Step away from the fire', doused: 'Fire out', trap_caught: 'Something rustles in a trap!', caught_hen: 'Got the chicken!', hen_fled: 'Bok! It flaps away', hens_in: p => `${p.n} chicken${p.n > 1 ? 's' : ''} in the coop`, baited_trap: 'Trap baited',
+        cooked: p => `+${p.n} ${name(p.id)}`, need_grass: 'That goes on grass', no_room: 'No room here', removed: 'Taken down', light_on: 'Flashlight on', light_off: 'Flashlight off', loaded: 'Fresh batteries', battery_dead: 'The flashlight dies', lighter_empty: 'The lighter is empty', fire_start: p => `FIRE! The ${t.k[p.k] ? t.k[p.k].toLowerCase() : 'wood'} is burning`, rain_out: 'The rain puts out a fire', lightning: 'CRACK! Lightning hit a tree', forecast: p => ({ cloudy: 'The sky looks grey for tomorrow', rain: 'Smells like rain tomorrow', storm: 'A storm is coming tomorrow' })[p.k], too_hot: 'Too hot! Step away from the fire', doused: 'Fire out', trap_caught: 'Something rustles in a trap!', caught_hen: 'Got the chicken!', hen_fled: 'Bok! It flaps away', hens_in: p => `${p.n} chicken${p.n > 1 ? 's' : ''} in the coop`, baited_trap: 'Trap baited',
       },
     },
     es: {
@@ -56,22 +56,22 @@
       cont: 'Continuar', new: 'Nueva vida', deadT: 'No lo lograste', survived: d => `Sobreviviste ${d} día${d === 1 ? '' : 's'} solo.`,
       sky: { cloudy: 'NUBES', rain: 'LLUVIA', storm: 'TORMENTA' }, rain: 'LLUVIA', take: 'Tomar', takeAll: 'Tomar todo', store: 'Guardar', empty: 'Vacío.', bagT: 'Mochila', slots: (n, m) => `${n}/${m} lugares`,
       craftT: 'Armar', skillsT: 'Saberes', cookT: 'Cocinar', books: 'Libros leídos', none: 'ninguno', lv: 'NV', make: 'Hacer', cookB: 'Cocinar',
-      spoils: d => `bueno hasta el día ${d}`, spoiledL: 'PODRIDO', needs: 'necesita', tools: 'herramientas', fuel: 'usa 1 rama (fogata) o luz (cocina)',
+      spoils: d => `bueno hasta el día ${d}`, battery: n => `batería ${n}%`, uses: n => `quedan ${n} usos`, spoiledL: 'PODRIDO', needs: 'necesita', tools: 'herramientas', fuel: 'usa 1 rama (fogata) o luz (cocina)',
       unreach: 'No puedes llegar', yourBag: 'Tu mochila', placeTip: 'Toca un cuadro amarillo para construir. Toca otro lado para parar',
-      verbs: { eat: 'Comer', drink: 'Beber', read: 'Leer', drop: 'Tirar' },
+      verbs: { eat: 'Comer', drink: 'Beber', read: 'Leer', drop: 'Tirar', on: 'Prender', off: 'Apagar', load: 'Pilas nuevas' },
       a: { open: 'Mirar adentro', drink: 'Beber', fill: 'Llenar botellas', fish: 'Pescar (30m)', cook: 'Cocinar', sleep: 'Dormir', sticks: 'Juntar ramas',
-        douse: 'Apagar el fuego', open_door: 'Abrir', close: 'Cerrar', catch: 'Agarrarla', add_hen: 'Meter gallinas', eggs: 'Juntar huevos', bait: 'Poner carnada', collect: 'Sacar la presa', remove: 'Desarmar', chop: 'Talar (1h)', stone: 'Juntar piedras', pick: 'Juntar moras', water: 'Regar', harvest: 'Cosechar', plant: 'Plantar' },
+        burn: 'Prenderle fuego', douse: 'Apagar el fuego', open_door: 'Abrir', close: 'Cerrar', catch: 'Agarrarla', add_hen: 'Meter gallinas', eggs: 'Juntar huevos', bait: 'Poner carnada', collect: 'Sacar la presa', remove: 'Desarmar', chop: 'Talar (1h)', stone: 'Juntar piedras', pick: 'Juntar moras', water: 'Regar', harvest: 'Cosechar', plant: 'Plantar' },
       plantA: id => `Plantar ${name(id)}`,
       why: { no_bottle: 'sin botellas vacías', no_rod: 'necesitas una caña', no_water: 'no hay agua', no_power: 'no hay luz',
         no_fuel: 'necesita una rama', later: 'más tarde', no_axe: 'necesitas un hacha', not_ripe: 'todavía no', empty: 'vacío',
         no_seeds: 'sin semillas', watered: 'ya regada hoy', no_water_bottle: 'necesitas agua', need_book: 'apréndelo de un libro',
-        need_carp: 'necesitas más carpintería', need_skill: 'te falta práctica', too_far: 'se escapó', no_hen: 'primero atrapa una gallina', no_eggs: 'sin huevos aún (1 por gallina al día)', no_hens: 'no hay gallinas', baited: 'ya tiene carnada', no_bait: 'necesita moras o una zanahoria', need_items: 'faltan materiales', need_tool: 'falta una herramienta', cant: 'no se puede' },
+        need_carp: 'necesitas más carpintería', need_skill: 'te falta práctica', need_fire: 'necesitas encendedor o taladro de fuego', too_far: 'se escapó', no_hen: 'primero atrapa una gallina', no_eggs: 'sin huevos aún (1 por gallina al día)', no_hens: 'no hay gallinas', baited: 'ya tiene carnada', no_bait: 'necesita moras o una zanahoria', need_items: 'faltan materiales', need_tool: 'falta una herramienta', cant: 'no se puede' },
       k: { water: 'Arroyo', sink: 'Pileta', stove: 'Cocina', campfire: 'Fogata', bed: 'Cama', tree: 'Árbol', stump: 'Tocón', rock: 'Piedras',
         wall: 'Pared de troncos', trap: 'Trampa', chicken: 'Gallina', coop: 'Gallinero', door: 'Puerta', bush: 'Arbusto de moras', barrel: 'Barril de lluvia', plot: 'Huerta', fridge: 'Heladera', pantry: 'Alacena', shelf: 'Estante',
         cooler: 'Heladera de súper', toolbox: 'Caja de herramientas', bookshelf: 'Biblioteca', rack: 'Estante de ferretería', crate: 'Cajón' },
-      r: { campfire: 'Fogata', rod: 'Caña de pescar', axe: 'Hacha de piedra', plot: 'Huerta', crate: 'Cajón', barrel: 'Barril de lluvia', wall: 'Pared de troncos', trap: 'Trampa', coop: 'Gallinero', door: 'Puerta' },
+      r: { campfire: 'Fogata', rod: 'Caña de pescar', axe: 'Hacha de piedra', plot: 'Huerta', crate: 'Cajón', barrel: 'Barril de lluvia', wall: 'Pared de troncos', trap: 'Trampa', coop: 'Gallinero', door: 'Puerta', drill: 'Taladro de fuego' },
       rd: { campfire: 'Cocina y hierve agua. ¡Ojo: la madera al lado puede prenderse!', rod: 'Pesca en el arroyo.', axe: 'Tala árboles para sacar troncos.',
-        plot: 'Cultiva verduras. Riégala cada día.', crate: 'Guarda 24 pilas de cosas.', barrel: 'Junta lluvia para beber.', wall: 'Cerca tu base. Pon varias.', trap: 'Atrapa conejos y ardillas. Cerca de árboles, con carnada.', coop: 'Guarda las gallinas que atrapes. 1 huevo por gallina al día.', door: 'Ponla en un hueco de tus paredes.' },
+        plot: 'Cultiva verduras. Riégala cada día.', crate: 'Guarda 24 pilas de cosas.', barrel: 'Junta lluvia para beber.', wall: 'Cerca tu base. Pon varias.', trap: 'Atrapa conejos y ardillas. Cerca de árboles, con carnada.', coop: 'Guarda las gallinas que atrapes. 1 huevo por gallina al día.', door: 'Ponla en un hueco de tus paredes.', drill: 'Prende fuego sin encendedor (lento).' },
       c: { boil: 'Hervir agua', fish_c: 'Asar pescado', meat_c: 'Asar carne', eggs_c: 'Freír huevos', rice_c: 'Cocinar arroz', stew: 'Guiso de verduras' },
       bk: { fish: 'Pesca básica', farm: 'Huerta en casa', rain: 'Juntar la lluvia', wood: 'Carpintería 101', cook: 'Recetas de fogón' },
       crop: { carrot: 'zanahorias', potato: 'papas', tomato: 'tomates' },
@@ -94,7 +94,7 @@
         stored: p => `Guardaste ${name(p.id)}`, bag_full: 'La mochila está llena', crate_full: 'El cajón está lleno', dropped: p => `Tiraste ${name(p.id)}`,
         know_book: 'Ya lo sabes', read: p => `Aprendiste: ${T.es.bk[p.book]}`, yuck: '¡Puaj! Estaba podrido',
         ate: p => `${name(p.id)}. Mejor.`, ate_bad: 'Mala idea', crafted: p => `Construiste: ${T.es.r[p.r]}`,
-        cooked: p => `+${p.n} ${name(p.id)}`, need_grass: 'Eso va en el pasto', no_room: 'No hay lugar aquí', removed: 'Desarmado', fire_start: p => `¡FUEGO! Se quema: ${t.k[p.k] ? t.k[p.k].toLowerCase() : 'madera'}`, rain_out: 'La lluvia apaga un fuego', lightning: '¡CRAC! Un rayo le dio a un árbol', forecast: p => ({ cloudy: 'Mañana parece nublado', rain: 'Huele a lluvia para mañana', storm: 'Mañana viene una tormenta' })[p.k], too_hot: '¡Quema! Aléjate del fuego', doused: 'Fuego apagado', trap_caught: '¡Algo se mueve en una trampa!', caught_hen: '¡Atrapaste la gallina!', hen_fled: '¡Cocoró! Se escapa', hens_in: p => `${p.n} gallina${p.n > 1 ? 's' : ''} en el gallinero`, baited_trap: 'Carnada puesta',
+        cooked: p => `+${p.n} ${name(p.id)}`, need_grass: 'Eso va en el pasto', no_room: 'No hay lugar aquí', removed: 'Desarmado', light_on: 'Flashlight on', light_off: 'Flashlight off', loaded: 'Fresh batteries', battery_dead: 'The flashlight dies', lighter_empty: 'The lighter is empty', light_on: 'Linterna prendida', light_off: 'Linterna apagada', loaded: 'Pilas nuevas', battery_dead: 'Se acabaron las pilas', lighter_empty: 'El encendedor se vació', fire_start: p => `¡FUEGO! Se quema: ${t.k[p.k] ? t.k[p.k].toLowerCase() : 'madera'}`, rain_out: 'La lluvia apaga un fuego', lightning: '¡CRAC! Un rayo le dio a un árbol', forecast: p => ({ cloudy: 'Mañana parece nublado', rain: 'Huele a lluvia para mañana', storm: 'Mañana viene una tormenta' })[p.k], too_hot: '¡Quema! Aléjate del fuego', doused: 'Fuego apagado', trap_caught: '¡Algo se mueve en una trampa!', caught_hen: '¡Atrapaste la gallina!', hen_fled: '¡Cocoró! Se escapa', hens_in: p => `${p.n} gallina${p.n > 1 ? 's' : ''} en el gallinero`, baited_trap: 'Carnada puesta',
       },
     },
   };
@@ -201,7 +201,7 @@
 
   // ---------- state ----------
   let live = false, s = null, walk = null, target = null, paused = true, accum = 0, saveAt = 0, sheet = null, banner = [];
-  const hero = { from: { x: 0, y: 0 }, at: -1e9 };
+  const hero = { from: { x: 0, y: 0 }, at: -1e9, dir: { x: 0, y: 1 } };
   const audio = (k, o) => Juice.sfx(k, o);
 
   function start(state, persist = true) {
@@ -287,6 +287,7 @@
   }
   function itemRow(it, buttons) {
     const r = el('div', 'row'), n = el('div', 'name', `${name(it.id)}${it.n > 1 ? ' ×' + it.n : ''}`);
+    if (it.u !== undefined) n.appendChild(el('small', it.u ? '' : 'bad', it.id === 'flashlight' ? t.battery(Math.round(it.u / L.ITEMS.flashlight.charge * 100)) : t.uses(it.u)));
     if (it.s !== undefined) n.appendChild(L.spoiled(s, it) ? el('small', 'bad', t.spoiledL) : el('small', '', t.spoils(it.s)));
     r.appendChild(n); buttons.forEach(b => r.appendChild(b));
     return r;
@@ -402,6 +403,7 @@
       if (p && p.length) { walk = p; target = o; return; }
     }
     if (o.x !== s.x) s.face = o.x > s.x ? 1 : -1;
+    hero.dir = { x: Math.sign(o.x - s.x), y: Math.sign(o.y - s.y) };
     open('act', o);
   }
 
@@ -415,6 +417,7 @@
     if (door && door.k === 'door' && !door.open) { door.open = 1; audio('key', { volume: 0.5 }); }
     hero.from = { x: s.x, y: s.y }; hero.at = now;
     if (n.x !== s.x) s.face = n.x > s.x ? 1 : -1;
+    hero.dir = { x: n.x - s.x, y: n.y - s.y };
     s.x = n.x; s.y = n.y;
     if (L.tile(s, s.x, s.y) === 'k') s.flags.shop = 1;
     audio('tap', { pitch: walk.length & 1 ? 0.7 : 0.8, volume: 0.06 });
@@ -525,7 +528,11 @@
       const lit = L.powerOn(s) && !(L.flicker(s) && Math.sin(now / 90) + Math.sin(now / 37) > 1.2);
       if (lit) { dg.fillStyle = 'rgba(0,0,0,.85)'; for (const r of L.world(s).rooms) dg.fillRect(r.x * TS - cam.x + TS, r.y * TS - cam.y + TS, (r.w - 2) * TS, (r.h - 2) * TS); }
       const glow = (x, y, r) => { dg.fillStyle = 'rgba(0,0,0,.45)'; hole(dg, x, y, r); dg.fillStyle = 'rgba(0,0,0,.6)'; hole(dg, x, y, Math.round(r * 0.6)); };
-      glow(Math.round(hx - cam.x), Math.round(hy - cam.y), 14);
+      glow(Math.round(hx - cam.x), Math.round(hy - cam.y), s.light ? 18 : 14);
+      if (s.light) { // flashlight beam in the walking direction
+        dg.fillStyle = 'rgba(0,0,0,.8)';
+        for (let i = 1; i <= 5; i++) hole(dg, Math.round(hx - cam.x + hero.dir.x * i * 7), Math.round(hy - cam.y + hero.dir.y * i * 7), 4 + i * 2);
+      }
       for (const o of list) if (o.fire) glow(o.x * TS - cam.x + 4, o.y * TS - cam.y + 2, 18 + ((now / 120 | 0) % 2));
       for (const o of list) if (o.k === 'campfire') glow(o.x * TS - cam.x + 4, o.y * TS - cam.y + 4, 15 + ((now / 150 | 0) % 2));
       g.drawImage(dk, 0, 0);

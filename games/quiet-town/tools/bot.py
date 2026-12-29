@@ -48,7 +48,7 @@ with sync_playwright() as p:
     go("tree"); press("Gather" if lang == "en" else "Juntar"); shot("06-tree")
     pg.click("#sclose")
     # Top up materials and build a campfire through the UI.
-    ev("__qt.L.give(__qt.s, 'stick', 5); __qt.L.give(__qt.s, 'stone', 3)")
+    ev("__qt.L.give(__qt.s, 'stick', 5); __qt.L.give(__qt.s, 'stone', 3); __qt.L.give(__qt.s, 'lighter', 1)")
     pg.click("#bCraft"); pg.wait_for_timeout(300); shot("07-craft")
     def place(rid):
         sp = ev(f"__qt.L.placeSpots(__qt.s, '{rid}')[0]")
@@ -109,6 +109,12 @@ with sync_playwright() as p:
     # Day 14 night: power out, only the player and the fire glow.
     ev("const s = __qt.s; s.t = s.powerOff + 60 + 5 * 60; s.hunger = s.thirst = 90; __qt.set(s)"); pg.wait_for_timeout(600)
     ev("const s = __qt.s, d = __qt.L.dayOf(s.t); s.t = (d - 1) * 1440 + 23 * 60; __qt.set(s)"); pg.wait_for_timeout(600); shot("12-night-no-power")
+    ev("const s = __qt.s; __qt.L.give(s, 'flashlight', 1); s.x = 14; s.y = 16; __qt.set(s)")
+    pg.click("#bBag"); pg.wait_for_timeout(300)
+    pg.locator("#sheet .row", has_text="Flashlight" if lang == "en" else "Linterna").locator("button", has_text="On" if lang == "en" else "Prender").click()
+    pg.click("#sclose"); x, y = ev("__qt.tap(18, 16)"); pg.mouse.click(x, y); pg.wait_for_timeout(1200)
+    assert ev("__qt.s.light") == 1, "flashlight not on"
+    shot("12b-flashlight")
     # Starve to death.
     ev("const s = __qt.s; s.hunger = 0; s.thirst = 0; s.health = 0.1; __qt.set(s)"); pg.wait_for_timeout(4000)
     assert pg.is_visible("#dead"), "death screen missing"

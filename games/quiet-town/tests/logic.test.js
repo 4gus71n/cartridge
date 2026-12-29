@@ -71,6 +71,8 @@ test('fill bottles at the sink, creek water is dirty, boiling at a campfire clea
   L.act(s, { k: 'water', x: 42, y: 20 }, 'fill');
   assert.strictEqual(L.count(s.inv, 'dirty'), 1);
   L.give(s, 'stick', 3); L.give(s, 'stone', 3);
+  assert.strictEqual(L.canCraft(s, 'campfire').why, 'need_fire');
+  L.give(s, 'lighter', 1);
   const ev = L.craft(s, 'campfire');
   assert.ok(ev.some(e => e.k === 'crafted'));
   const fire = objOf(s, 'campfire');
@@ -287,4 +289,33 @@ test('weather: clear, cloudy, rain and storm days; storms strike trees; evening 
   const f = fresh(5); let fd = 2; while (L.weatherOf(f, fd + 1).kind === 'clear') fd++;
   f.t = (fd - 1) * L.DAY + 18 * 60; f.hunger = f.thirst = 100;
   assert.ok(L.tick(f, 120).some(e => e.k === 'forecast'));
+});
+
+test('lighter and flashlight: lighters run out, fire drill never does, flashlight drains and reloads', () => {
+  const s = fresh();
+  const home = s.objs.find(o => o.k === 'pantry');
+  assert.ok(home.items.some(i => i.id === 'lighter' && i.u === 12), 'a lighter at home');
+  L.give(s, 'lighter', 1); L.give(s, 'lighter', 1);
+  assert.strictEqual(s.inv.filter(i => i.id === 'lighter').length, 2, 'lighters do not stack');
+  s.x = 20; s.y = 12; const tree = { id: s.objs.length, k: 'tree', x: 21, y: 12 }; s.objs.push(tree); s.rev++;
+  assert.ok(L.actions(s, tree).some(a => a.id === 'burn'));
+  L.act(s, tree, 'burn');
+  assert.ok(tree.fire && s.inv.find(i => i.id === 'lighter').u === 11);
+  s.inv = [{ id: 'lighter', n: 1, u: 1 }]; L.give(s, 'stick', 3); L.give(s, 'stone', 3);
+  const ev = L.craft(s, 'campfire');
+  assert.ok(ev.some(e => e.k === 'lighter_empty') && !s.inv.some(i => i.id === 'lighter'));
+  assert.strictEqual(L.canSpark(s), false);
+  L.give(s, 'drill', 1); assert.strictEqual(L.canSpark(s), true);
+  // Flashlight.
+  s.inv = []; L.give(s, 'flashlight', 1); L.give(s, 'batteries', 1);
+  const fl = s.inv[0];
+  assert.deepStrictEqual(L.itemVerbs(s, fl), ['on', 'drop']);
+  L.use(s, 0, 'on'); assert.strictEqual(s.light, 1);
+  s.hunger = s.thirst = 100; L.tick(s, 300);
+  assert.strictEqual(fl.u, 180);
+  L.use(s, 0, 'load'); assert.strictEqual(fl.u, 480); assert.strictEqual(L.count(s.inv, 'batteries'), 0);
+  const evs = []; for (let i = 0; i < 6; i++) { s.hunger = s.thirst = s.health = 100; evs.push(...L.tick(s, 100)); }
+  assert.ok(evs.some(e => e.k === 'battery_dead') && !s.light && fl.u === 0);
+  // Containers keep charges when moving items.
+  const crate = { id: 999, k: 'crate', items: [] }; L.storeIn(s, crate, 0); assert.strictEqual(crate.items[0].u, 0);
 });

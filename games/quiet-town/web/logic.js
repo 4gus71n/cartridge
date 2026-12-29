@@ -58,6 +58,10 @@
     stick: I('Stick', 'Rama'), log: I('Log', 'Tronco'), stone: I('Stone', 'Piedra'),
     nails: I('Nails', 'Clavos'), rope: I('Rope', 'Soga'),
     axe: I('Axe', 'Hacha', { tool: 1 }), hammer: I('Hammer', 'Martillo', { tool: 1 }),
+    flashlight: I('Flashlight', 'Linterna', { tool: 1, charge: 480 }),
+    batteries: I('Batteries', 'Pilas'),
+    lighter: I('Lighter', 'Encendedor', { tool: 1, charge: 12 }),
+    drill: I('Fire drill', 'Taladro de fuego', { tool: 1 }),
     shovel: I('Shovel', 'Pala', { tool: 1 }), rod: I('Fishing rod', 'Caña de pescar', { tool: 1 }),
     book_fish: I('Fishing Basics', 'Pesca básica', { book: 'fish' }),
     book_farm: I('Home Gardening', 'Huerta en casa', { book: 'farm' }),
@@ -71,7 +75,8 @@
   };
   // need: items consumed, tools: kept, book: must be read, carp: carpentry level.
   const RECIPES = {
-    campfire: { need: { stick: 3, stone: 3 }, mins: 30, place: 'campfire', xp: 5 },
+    campfire: { need: { stick: 3, stone: 3 }, spark: 1, mins: 30, place: 'campfire', xp: 5 },
+    drill: { need: { stick: 3, rope: 1 }, skill: ['forage', 2], mins: 45, give: 'drill', xp: 5 },
     rod: { need: { stick: 2, rope: 1 }, book: 'fish', mins: 30, give: 'rod', xp: 5 },
     axe: { need: { stick: 2, stone: 2, rope: 1 }, carp: 1, mins: 45, give: 'axe', xp: 6 },
     plot: { need: { stick: 4 }, tools: ['shovel'], book: 'farm', mins: 60, place: 'plot', xp: 6 },
@@ -135,7 +140,7 @@
     const home = { x: 1, y: 13 };
     house(1, 13, 10, 8, true, {
       fridge: [['milk', 1, 4], ['cheese', 1, 5], ['eggs', 1, 4], ['ham', 1, 3], ['apple', 2, 6], ['bread', 1, 3]],
-      pantry: [['water', 2], ['beans', 2], ['soup', 1], ['bottle', 2], ['rice', 1]],
+      pantry: [['water', 2], ['beans', 2], ['soup', 1], ['bottle', 2], ['rice', 1], ['lighter', 1]],
       books: [['book_fish', 1]], tools: [['rope', 1], ['nails', 4]],
     });
     house(1, 22, 10, 8, false, { books: [['book_farm', 1]] });
@@ -154,11 +159,11 @@
     add('shelf', 30, 14, { fixed: [['water', 5]], nolo: 1 });
     // Hardware store: racks with tools, seeds and the rain book.
     room(19, 35, 11, 8, 'k', true, 2);
-    add('rack', 20, 41, { fixed: [['axe', 1], ['rope', 2]] });
+    add('rack', 20, 41, { fixed: [['axe', 1], ['rope', 2], ['flashlight', 1]] });
     add('rack', 22, 41, { fixed: [['shovel', 1], ['seed_carrot', 4]] });
     add('rack', 24, 41, { fixed: [['seed_tomato', 4], ['seed_potato', 4]] });
     add('rack', 26, 41, { fixed: [['hammer', 1], ['nails', 20]] });
-    add('rack', 28, 41, { fixed: [['book_rain', 1], ['bottle', 4]] });
+    add('rack', 28, 41, { fixed: [['book_rain', 1], ['bottle', 4], ['batteries', 4], ['lighter', 2]] });
     for (const x of [21, 22, 26, 27]) add('rack', x, 38, { fixed: [], nolo: 0 });
 
     // Nature: woods at the edges, a park by the creek, a few trees in yards. Keep doors and walls clear.
@@ -207,12 +212,12 @@
     pantry: [['beans', 2], ['soup', 2], ['tuna', 2], ['crackers', 1], ['peanut', 1], ['soda', 2], ['rice', 2], ['water', 2], ['bottle', 2]],
     shelf: [['beans', 3], ['soup', 3], ['tuna', 3], ['crackers', 2], ['peanut', 2], ['rice', 2], ['soda', 3]],
     cooler: [['milk', 2], ['cheese', 2], ['ham', 2], ['yogurt', 2], ['juice', 2], ['eggs', 2], ['apple', 3], ['bread', 2], ['potato', 3], ['tomato', 2]],
-    toolbox: [['nails', 5], ['rope', 1], ['bottle', 1]],
+    toolbox: [['nails', 5], ['rope', 1], ['bottle', 1], ['flashlight', 1], ['batteries', 2], ['lighter', 1]],
     bookshelf: [], rack: [['nails', 4], ['rope', 1], ['bottle', 1]], crate: [],
   };
   function fill(o, r) {
     const items = [];
-    const put = (id, n, s) => { const d = ITEMS[id]; items.push(d.rot ? { id, n, s: s || 2 + Math.floor(r() * 7) } : { id, n }); };
+    const put = (id, n, s) => { const d = ITEMS[id]; if (d.charge) for (let i = 0; i < n; i++) items.push({ id, n: 1, u: d.charge }); else items.push(d.rot ? { id, n, s: s || 2 + Math.floor(r() * 7) } : { id, n }); };
     for (const [id, n, s] of o.fixed || []) put(id, n, s);
     const table = LOOT[o.k], picks = o.nolo || !table.length ? 0 : o.fixed && o.fixed.length ? Math.floor(r() * 2) : 1 + Math.floor(r() * 4);
     for (let i = 0; i < picks; i++) { const [id, max] = table[Math.floor(r() * table.length)]; put(id, 1 + Math.floor(r() * max)); }
@@ -220,7 +225,7 @@
   }
   function merge(items) {
     const out = [];
-    for (const it of items) { const m = out.find(o => o.id === it.id && o.s === it.s); if (m) m.n += it.n; else out.push({ ...it }); }
+    for (const it of items) { const m = it.u === undefined && out.find(o => o.id === it.id && o.s === it.s && o.u === undefined); if (m) m.n += it.n; else out.push({ ...it }); }
     return out;
   }
 
@@ -322,8 +327,10 @@
   const match = (id, it) => id === 'veg' ? ITEMS[it.id].veg : id === 'game' ? ITEMS[it.id].game : it.id === id;
   const count = (list, id) => list.filter(i => match(id, i)).reduce((n, i) => n + i.n, 0);
   const spoiled = (s, it) => it.s !== undefined && dayOf(s.t) > it.s;
+  // Charged things (flashlight battery, lighter uses) never stack: each keeps its own `u`.
   function give(s, id, n = 1, sp, list = s.inv, max = SLOTS) {
     const d = ITEMS[id], ss = sp !== undefined ? sp : d.rot ? dayOf(s.t) + d.rot : undefined;
+    if (d.charge) { if (list.length + n > max) return false; for (let i = 0; i < n; i++) list.push({ id, n: 1, u: d.charge }); return true; }
     const m = list.find(i => i.id === id && i.s === ss);
     if (m) { m.n += n; return true; }
     if (list.length >= max) return false;
@@ -370,6 +377,11 @@
         for (const o of s.objs) { if (o.k === 'barrel') o.w = Math.min(10, (o.w || 0) + 1); if (o.k === 'plot' && o.crop) o.wet = 1; }
       wander(s);
       burn(s, out);
+      if (s.light) {
+        const fl = s.inv.find(i => i.id === 'flashlight' && i.u > 0);
+        if (fl) fl.u = Math.max(0, fl.u - step);
+        if (!fl || !fl.u) { s.light = 0; out.push(msg('battery_dead')); }
+      }
       if (storming(s)) {
         const r = rng(Math.imul(s.seed, 40503) + s.t * 17);
         if (r() < 0.05) {
@@ -444,7 +456,20 @@
 
   // ---------- actions on world things ----------
   // Each: { id, ok, why } — `why` is a message key shown on disabled buttons.
+  // Making fire: a lighter (12 uses) or a fire drill (slow, never runs out).
+  const lighterOf = s => s.inv.find(i => i.id === 'lighter' && i.u > 0);
+  const canSpark = s => !!lighterOf(s) || hasTool(s, 'drill');
+  function spark(s, out) {
+    const l = lighterOf(s);
+    if (l) { l.u--; if (!l.u) { s.inv.splice(s.inv.indexOf(l), 1); out.push(msg('lighter_empty')); } }
+    else out.push(...tick(s, 20));
+  }
   function actions(s, o) {
+    const list = baseActions(s, o);
+    if (FLAMMABLE.includes(o.k) && !o.fire && canSpark(s)) list.push({ id: 'burn', ok: true, why: null });
+    return list;
+  }
+  function baseActions(s, o) {
     const A = (id, ok = true, why) => ({ id, ok, why: ok ? null : why });
     const bottles = count(s.inv, 'bottle') > 0;
     if (o.fire) return [A('douse', count(s.inv, 'water') + count(s.inv, 'dirty') > 0, 'no_water_bottle')];
@@ -549,6 +574,7 @@
         for (const [k, n] of Object.entries(REFUND[o.k])) give(s, k, n);
         out.push(msg('removed', { k: o.k })); o.k = 'gone'; s.rev++; spend(10); break;
       }
+      case 'burn': spark(s, out); ignite(s, o, out); spend(5); break;
       case 'douse': {
         take(s, count(s.inv, 'dirty') ? 'dirty' : 'water', 1); give(s, 'bottle', 1);
         o.fire = 0; out.push(msg('doused')); spend(5); break;
@@ -591,14 +617,16 @@
   function takeFrom(s, o, idx) {
     const it = o.items[idx];
     if (!it) return [msg('cant')];
-    if (!give(s, it.id, it.n, it.s)) return [msg('bag_full')];
+    if (it.u !== undefined) { if (s.inv.length >= SLOTS) return [msg('bag_full')]; s.inv.push(it); }
+    else if (!give(s, it.id, it.n, it.s)) return [msg('bag_full')];
     o.items.splice(idx, 1);
     return [msg('took', { id: it.id, n: it.n })];
   }
   function storeIn(s, o, idx) {
     const it = s.inv[idx];
     if (!it || o.k !== 'crate') return [msg('cant')];
-    if (!give(s, it.id, it.n, it.s, o.items, CRATE_SLOTS)) return [msg('crate_full')];
+    if (it.u !== undefined) { if (o.items.length >= CRATE_SLOTS) return [msg('crate_full')]; o.items.push(it); }
+    else if (!give(s, it.id, it.n, it.s, o.items, CRATE_SLOTS)) return [msg('crate_full')];
     s.inv.splice(idx, 1);
     return [msg('stored', { id: it.id, n: it.n })];
   }
@@ -609,6 +637,7 @@
     if ((d.drink || 0) > (d.food || 0)) v.push('drink');
     else if (d.food) v.push('eat');
     if (d.book) v.push('read');
+    if (it.id === 'flashlight') { if (it.u > 0) v.push(s.light ? 'off' : 'on'); if (it.u < d.charge && count(s.inv, 'batteries')) v.push('load'); }
     v.push('drop');
     return v;
   }
@@ -616,7 +645,10 @@
     const it = s.inv[idx], out = [];
     if (!it) return [msg('cant')];
     const d = ITEMS[it.id];
-    if (verb === 'drop') { s.inv.splice(idx, 1); return [msg('dropped', { id: it.id })]; }
+    if (verb === 'drop') { if (it.id === 'flashlight') s.light = 0; s.inv.splice(idx, 1); return [msg('dropped', { id: it.id })]; }
+    if (verb === 'on' && it.u > 0) { s.light = 1; return [msg('light_on')]; }
+    if (verb === 'off') { s.light = 0; return [msg('light_off')]; }
+    if (verb === 'load' && count(s.inv, 'batteries')) { take(s, 'batteries', 1); it.u = d.charge; return [msg('loaded')]; }
     if (verb === 'read') {
       if (s.books.includes(d.book)) return [msg('know_book')];
       s.books.push(d.book); take(s, it.id, 1);
@@ -648,6 +680,7 @@
     if (R.skill && lvl(s, R.skill[0]) < R.skill[1]) return { ok: false, why: 'need_skill' };
     if (!has(s, R.need)) return { ok: false, why: 'need_items' };
     if ((R.tools || []).some(tl => !hasTool(s, tl))) return { ok: false, why: 'need_tool' };
+    if (R.spark && !canSpark(s)) return { ok: false, why: 'need_fire' };
     return { ok: true };
   }
   // Placed builds go on a free tile around the player (plots only on grass, never on doors or bridges).
@@ -667,6 +700,7 @@
     }
     else if (s.inv.length >= SLOTS && !count(s.inv, R.give)) return [msg('bag_full')];
     for (const [id, n] of Object.entries(R.need)) take(s, id, n);
+    if (R.spark) spark(s, out);
     if (R.place) {
       const ob = { id: s.objs.length, k: R.place, x: spot.x, y: spot.y };
       if (rid === 'crate') ob.items = [];
@@ -717,7 +751,7 @@
     rng, buildWorld, world, newGame, tile, objAt, free, passable, path, tapTarget, walkTile,
     dayOf, hourOf, level, lvl, waterOn, powerOn, sputter, flicker, raining, rainOf, weatherOf, storming, sky, darkness, growDays,
     count, give, take, spoiled, tick, actions, act, takeFrom, storeIn, itemVerbs, use,
-    canCraft, craft, canPlace, placeSpots, canCook, cook, save, load, ignite, FLAMMABLE,
+    canCraft, craft, canPlace, placeSpots, canSpark, canCook, cook, save, load, ignite, FLAMMABLE,
   };
   root.Logic = Logic;
   if (typeof module !== 'undefined') module.exports = Logic;
