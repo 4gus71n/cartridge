@@ -125,8 +125,8 @@ with sync_playwright() as p:
       s.hunger = 64; s.thirst = 48; s.health = 88; s.books = ['fish', 'farm']; s.flags = { ate: 1, built_campfire: 1, shop: 1 };
       const put = (k, x, y, o = {}) => { s.objs.push({ id: s.objs.length, k, x, y, ...o }); };
       put('campfire', 13, 16); put('plot', 12, 18, { crop: 'tomato', g: 4, wet: 1 }); put('plot', 13, 18, { crop: 'carrot', g: 2 });
-      put('plot', 14, 18, { crop: 'potato', g: 4, wet: 1 }); put('barrel', 15, 15, { w: 6 }); put('crate', 12, 15, { items: [] });
-      s.inv = [{ id: 'water', n: 2 }, { id: 'rod', n: 1 }]; s.objs.find(o => o.k === 'fridge').seen = 1; s.rev++; __qt.set(s); })()""")
+      put('plot', 14, 18, { crop: 'potato', g: 4, wet: 1 }); put('barrel', 15, 15, { w: 6 }); put('crate', 16, 17, { items: [] });
+      s.inv = [{ id: 'water', n: 2 }, { id: 'rod', n: 1 }]; s.fog = s.fog.map((v, i) => Math.hypot(i % 48 - 14, Math.floor(i / 48) - 15) < 10 ? 1 : 0); s.objs.find(o => o.k === 'fridge').seen = 1; s.rev++; __qt.set(s); })()""")
     pg.wait_for_timeout(3000); shot("poster")
     b.close()
 srv.shutdown()

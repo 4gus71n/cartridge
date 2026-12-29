@@ -319,3 +319,16 @@ test('lighter and flashlight: lighters run out, fire drill never does, flashligh
   // Containers keep charges when moving items.
   const crate = { id: 999, k: 'crate', items: [] }; L.storeIn(s, crate, 0); assert.strictEqual(crate.items[0].u, 0);
 });
+
+test('fog of war: start sees home and a bit of yard; walking reveals; houses stay dark until you enter', () => {
+  const s = fresh();
+  assert.ok(L.seen(s, s.x, s.y) && L.seen(s, 1, 13) && L.seen(s, 10, 20), 'whole home room');
+  assert.ok(!L.seen(s, 42, 40) && !L.seen(s, 25, 17), 'far away and the supermarket unseen');
+  s.x = 24; s.y = 12; L.reveal(s);
+  assert.ok(L.seen(s, 24, 9) && L.seen(s, 24, 13), 'road and the shop wall around you');
+  assert.ok(!L.seen(s, 24, 15), 'but not inside the shop');
+  s.x = 24; s.y = 15; L.reveal(s);
+  assert.ok(L.seen(s, 20, 20) && L.seen(s, 30, 14), 'inside: the whole shop');
+  const back = L.load(L.save(s)); assert.ok(L.seen(back, 30, 14));
+  const old = fresh(); delete old.fog; assert.ok(L.seen(L.load(JSON.stringify(old)), old.x, old.y), 'old saves get fog');
+});

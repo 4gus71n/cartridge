@@ -208,6 +208,7 @@
     s = state; walk = null; target = null; accum = 0;
     hero.from = { x: s.x, y: s.y }; hero.at = -1e9;
     if (bakedSeed !== s.seed) { baked = bake(s); bakedSeed = s.seed; }
+    L.reveal(s);
     hud();
     if (!persist) return;
     live = true; $('intro').hidden = true; $('dead').hidden = true; paused = false;
@@ -419,6 +420,7 @@
     if (n.x !== s.x) s.face = n.x > s.x ? 1 : -1;
     hero.dir = { x: n.x - s.x, y: n.y - s.y };
     s.x = n.x; s.y = n.y;
+    L.reveal(s);
     if (L.tile(s, s.x, s.y) === 'k') s.flags.shop = 1;
     audio('tap', { pitch: walk.length & 1 ? 0.7 : 0.8, volume: 0.06 });
   }
@@ -536,6 +538,15 @@
       for (const o of list) if (o.fire) glow(o.x * TS - cam.x + 4, o.y * TS - cam.y + 2, 18 + ((now / 120 | 0) % 2));
       for (const o of list) if (o.k === 'campfire') glow(o.x * TS - cam.x + 4, o.y * TS - cam.y + 4, 15 + ((now / 150 | 0) % 2));
       g.drawImage(dk, 0, 0);
+    }
+    // Fog of war: unexplored tiles are black, with a dithered fringe next to explored ground.
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      if (L.seen(s, x, y)) continue;
+      const X = x * TS - cam.x, Y = y * TS - cam.y;
+      if (L.seen(s, x - 1, y) || L.seen(s, x + 1, y) || L.seen(s, x, y - 1) || L.seen(s, x, y + 1)) {
+        g.fillStyle = '#000';
+        for (let j = 0; j < TS; j++) for (let i = 0; i < TS; i++) if (Pixel.dither(X + i + cam.x, Y + j + cam.y) > -0.25) g.fillRect(X + i, Y + j, 1, 1);
+      } else px(g, X, Y, TS, TS, '#000');
     }
     fx.step(dt); fx.draw(g);
   }

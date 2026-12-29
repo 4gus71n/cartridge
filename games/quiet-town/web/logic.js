@@ -238,13 +238,34 @@
       return ob;
     });
     const bed = objs.find(o => o.k === 'bed');
-    return {
+    const s = {
       v: 1, seed, t: 8 * 60, x: bed.x, y: bed.y - 1, face: -1,
       hunger: 70, thirst: 60, health: 100, inv: [], xp: { forage: 0, fish: 0, farm: 0, cook: 0, carp: 0 }, books: [],
       objs, waterOff: 6 * DAY + Math.floor(r() * 12) * 60, powerOff: 13 * DAY + Math.floor(r() * 12) * 60,
-      flags: {}, dead: false, rev: 0,
+      flags: {}, dead: false, rev: 0, fog: new Array(W * H).fill(0),
     };
+    reveal(s);
+    return s;
   }
+
+  // ---------- fog of war ----------
+  // You only see what you've explored. Outside: a circle around you, but not into buildings you haven't entered.
+  // Inside a building: the whole room (and a little around you).
+  const roomAt = (s, x, y) => world(s).rooms.find(r => x > r.x && x < r.x + r.w - 1 && y > r.y && y < r.y + r.h - 1);
+  function reveal(s, R = 5) {
+    if (!s.fog) s.fog = new Array(W * H).fill(0);
+    const here = roomAt(s, s.x, s.y);
+    if (here) for (let y = here.y; y < here.y + here.h; y++) for (let x = here.x; x < here.x + here.w; x++) s.fog[y * W + x] = 1;
+    const r = here ? 2 : R;
+    for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      const x = s.x + dx, y = s.y + dy;
+      if (x < 0 || y < 0 || x >= W || y >= H || dx * dx + dy * dy > r * r + 1) continue;
+      const rm = roomAt(s, x, y);
+      if (rm && rm !== here) continue;
+      s.fog[y * W + x] = 1;
+    }
+  }
+  const seen = (s, x, y) => x >= 0 && y >= 0 && x < W && y < H && !!s.fog[y * W + x];
 
   // ---------- queries ----------
   const level = xp => LV.filter(v => xp >= v).length - 1;
@@ -740,6 +761,7 @@
     let s;
     try { s = JSON.parse(str); } catch (e) { return null; }
     if (!s || s.v !== 1 || !Array.isArray(s.objs) || s.dead) return null;
+    if (!s.fog) reveal(s);
     // Saves from before doors existed: hang the town's doors.
     if (!s.objs.some(o => o.k === 'door'))
       for (const o of buildWorld(s.seed).objs) if (o.k === 'door' && !s.objs.some(q => q.k !== 'gone' && q.x === o.x && q.y === o.y)) s.objs.push({ id: s.objs.length, k: 'door', x: o.x, y: o.y });
@@ -748,7 +770,7 @@
 
   const Logic = {
     W, H, DAY, ITEMS, SKILLS, RECIPES, PLACED, COOK, CONTAINERS, SLOTS, LV,
-    rng, buildWorld, world, newGame, tile, objAt, free, passable, path, tapTarget, walkTile,
+    rng, buildWorld, world, newGame, reveal, seen, roomAt, tile, objAt, free, passable, path, tapTarget, walkTile,
     dayOf, hourOf, level, lvl, waterOn, powerOn, sputter, flicker, raining, rainOf, weatherOf, storming, sky, darkness, growDays,
     count, give, take, spoiled, tick, actions, act, takeFrom, storeIn, itemVerbs, use,
     canCraft, craft, canPlace, placeSpots, canSpark, canCook, cook, save, load, ignite, FLAMMABLE,

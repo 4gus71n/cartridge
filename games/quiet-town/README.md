@@ -16,6 +16,17 @@ No zombies, no enemies: just you, the clock and your stomach.
 - Skills rise by doing (Foraging, Fishing, Farming, Cooking, Carpentry, levels 0–5): more berries, better catch odds,
   faster crops, bigger meals. Books unlock recipes (rod, plot, crate, rain barrel, stew); Carpentry gates the axe, crate, barrel.
 - Rain (~1/3 of days) fills barrels and waters plots. Plots need water every day; 4 days to grow (3 at Farming 3).
+- Build mode: BUILD → Make on a placeable → tap a yellow tile around you. Log walls keep placing while you have logs;
+  walls, doors and traps can be taken down for part of their materials.
+- Snare traps (Foraging 1, on grass): more trees around and bait (berries/carrot) = better odds; catches rabbits or squirrels → roast meat.
+- Chickens wander the park and yards; grab one (it may flap away), build a coop (Carpentry 1, hammer), put hens in: 1 egg per hen a day.
+- Doors on every house and shop: closed doors open as you walk through; tap to open/close; build your own doors.
+- Fire: a campfire next to wood (trees, walls, doors, crates, coop, furniture) can set it alight; fire spreads to
+  neighbours, burns things down (trees → black stumps, contents lost), hurts you up close. Douse with a water bottle; rain puts it out.
+- Weather per day: clear, cloudy, rain, storm (lightning can set a tree on fire). Forecast for tomorrow at 19:00.
+- Lighter (12 uses; one at home) needed to light a campfire or set wood on fire; fire drill (Foraging 2) is the slow
+  fallback. Flashlight: beam in your walking direction at night, battery drains, swap in batteries.
+- Fog of war: you see only what you've explored; buildings stay dark until you step inside.
 - Autosaves to localStorage `quiet-town.save` every 5 s and on every action. `?lang=es` forces Spanish.
 
 ## Map
