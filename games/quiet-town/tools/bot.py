@@ -88,6 +88,13 @@ with sync_playwright() as p:
     assert ev("__qt.s.objs.some(o => o.k === 'door' && o.built)"), "door not built"
     assert ev("__qt.s.objs.filter(o => o.k === 'door' && o.open).length") >= 1, "home door never opened on the way out"
     shot("08e-door")
+    # Fire: light the walls and the tree next to them, watch it spread, douse one with a bottle.
+    ev("const s = __qt.s; const sp = __qt.L.placeSpots(s, 'wall').slice(0, 3); __qt.L.give(s, 'log', 6); sp.forEach(p => __qt.L.craft(s, 'wall', p)); s.objs.filter(o => o.k === 'wall').slice(0, 1).forEach(o => __qt.L.ignite(s, o, [])); __qt.L.give(s, 'water', 2); __qt.set(s)")
+    pg.wait_for_timeout(2500); shot("08f-fire")
+    assert ev("__qt.s.objs.some(o => o.fire)"), "nothing burning"
+    go("wall"); press("Put out" if lang == "en" else "Apagar"); pg.wait_for_timeout(300)
+    pg.locator("#sheet").screenshot(path=str(out / "08g-doused.png")) if pg.is_visible("#sheet") else None
+    if pg.is_visible("#sheet"): pg.click("#sclose")
     assert ev("__qt.s.objs.some(o => o.k === 'campfire')"), "campfire not built"
     shot("08-campfire")
     pg.click("#bSkills"); pg.wait_for_timeout(300); shot("09-skills"); pg.click("#sclose")

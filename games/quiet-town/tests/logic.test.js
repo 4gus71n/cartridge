@@ -237,3 +237,29 @@ test('doors: every house and shop door has one, closed doors still let you path 
   const back = L.load(JSON.stringify(old));
   assert.strictEqual(back.objs.filter(o => o.k === 'door').length, 13);
 });
+
+test('fire: a campfire next to wood sets it alight, fire spreads, burns out, douses with water, rain puts it out', () => {
+  const s = fresh(21); s.x = 20; s.y = 12;
+  // Clear rain so the test is about fire (rain checked separately below).
+  const dry = () => { while (L.raining(s) || L.rainOf(s, L.dayOf(s.t))) s.t += L.DAY; };
+  dry();
+  const put = (k, x, y) => { const o = { id: s.objs.length, k, x, y }; s.objs.push(o); s.rev++; return o; };
+  const fire = put('campfire', 22, 13), w1 = put('wall', 23, 13), w2 = put('wall', 24, 13), w3 = put('wall', 25, 13);
+  for (let i = 0; i < 60 && w3.k !== 'gone'; i++) { s.hunger = s.thirst = s.health = 100; L.tick(s, 10); }
+  assert.ok([w1, w2, w3].every(w => w.k === 'gone' && w.burnt), 'the wall line burned down');
+  assert.strictEqual(fire.k, 'campfire', 'the campfire itself stays');
+  // A tree burns to a black stump; dousing stops it.
+  const tree = put('tree', 20, 15), tree2 = put('tree', 30, 15);
+  L.ignite(s, tree, []);
+  assert.strictEqual(L.actions(s, tree)[0].id, 'douse');
+  L.give(s, 'water', 1);
+  L.act(s, tree, 'douse');
+  assert.ok(!tree.fire && tree.k === 'tree' && L.count(s.inv, 'bottle') >= 1);
+  L.ignite(s, tree2, []); s.hunger = s.thirst = s.health = 100; L.tick(s, 130);
+  assert.ok(tree2.k === 'stump' && tree2.burnt);
+  // Rain puts fires out.
+  let d = L.dayOf(s.t) + 1; while (!L.rainOf(s, d)) d++;
+  const rn = L.rainOf(s, d), t3 = put('tree', 34, 15);
+  s.t = rn.start + 1; L.ignite(s, t3, []); s.hunger = s.thirst = s.health = 100; L.tick(s, Math.min(100, rn.len - 10));
+  assert.ok(t3.k === 'tree' && !t3.fire, 'rain saved the tree');
+});

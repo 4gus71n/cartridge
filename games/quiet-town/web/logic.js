@@ -96,6 +96,9 @@
   const COLD = ['fridge', 'cooler'];
   const SLOTS = 16, CRATE_SLOTS = 24;
   const GRASS = ['plot', 'trap'];
+  // Wooden things burn. A campfire next to one can set it alight; fire spreads to neighbours and rain puts it out.
+  const FLAMMABLE = ['tree', 'bush', 'wall', 'door', 'crate', 'coop', 'trap', 'bench', 'barrel', 'bookshelf', 'pantry', 'bed', 'sofa', 'rack', 'plant'];
+  const BURN_MINS = 120;
   const REFUND = { wall: { log: 1 }, door: { log: 1, nails: 1 }, trap: { stick: 2, rope: 1 } };
 
   // ---------- world ----------
@@ -358,6 +361,7 @@
       if (rn && Math.floor(t0 / 60) !== Math.floor(s.t / 60))
         for (const o of s.objs) { if (o.k === 'barrel') o.w = Math.min(10, (o.w || 0) + 1); if (o.k === 'plot' && o.crop) o.wet = 1; }
       wander(s);
+      burn(s, out);
       if (Math.floor(t0 / 60) !== Math.floor(s.t / 60)) hourly(s, Math.floor(s.t / 60), out);
       if (dayOf(t0) !== dayOf(s.t)) {
         for (const o of s.objs) if (o.k === 'plot' && o.crop) { if (o.wet) o.g = (o.g || 0) + 1; o.wet = 0; }
@@ -379,6 +383,29 @@
     }
   }
   // Loose chickens peck around: every 10 game minutes each may step to a free grass tile (never onto you).
+  function ignite(s, o, out) {
+    if (!FLAMMABLE.includes(o.k) || o.fire) return false;
+    if (!s.objs.some(q => q.fire)) out.push(msg('fire_start', { k: o.k }));
+    o.fire = s.t; return true;
+  }
+  function burn(s, out) {
+    const wet = raining(s), lit = s.objs.filter(o => o.fire || o.k === 'campfire');
+    if (!lit.length) return;
+    let hot = false;
+    for (const o of lit) {
+      const r = rng(Math.imul(s.seed, 2654435761) + s.t * 31 + o.id * 977);
+      if (o.fire && wet && r() < 0.3) { o.fire = 0; out.push(msg('rain_out')); continue; }
+      if (o.k === 'campfire' && wet) continue;
+      const p = o.k === 'campfire' ? 0.15 : wet ? 0.05 : 0.2;
+      for (const [dx, dy] of AROUND) { const q = objAt(s, o.x + dx, o.y + dy); if (q && r() < p) ignite(s, q, out); }
+      if (o.fire && Math.max(Math.abs(o.x - s.x), Math.abs(o.y - s.y)) <= 1) hot = true;
+      if (o.fire && s.t - o.fire >= BURN_MINS) {
+        o.fire = 0; delete o.items; delete o.hens;
+        o.k = o.k === 'tree' ? 'stump' : 'gone'; o.burnt = 1; s.rev++;
+      }
+    }
+    if (hot) { s.health = clamp(s.health - 4); if (!s.flags.hotWarned || s.t - s.flags.hotWarned > 60) { s.flags.hotWarned = s.t; out.push(msg('too_hot')); } }
+  }
   function wander(s) {
     for (const o of s.objs) {
       if (o.k !== 'chicken') continue;
@@ -400,6 +427,7 @@
   function actions(s, o) {
     const A = (id, ok = true, why) => ({ id, ok, why: ok ? null : why });
     const bottles = count(s.inv, 'bottle') > 0;
+    if (o.fire) return [A('douse', count(s.inv, 'water') + count(s.inv, 'dirty') > 0, 'no_water_bottle')];
     switch (o.k) {
       case 'water': return [A('drink'), A('fill', bottles, 'no_bottle'), A('fish', hasTool(s, 'rod'), 'no_rod')];
       case 'sink': return [A('drink', waterOn(s), 'no_water'), A('fill', waterOn(s) && bottles, waterOn(s) ? 'no_bottle' : 'no_water')];
@@ -500,6 +528,10 @@
       case 'remove': {
         for (const [k, n] of Object.entries(REFUND[o.k])) give(s, k, n);
         out.push(msg('removed', { k: o.k })); o.k = 'gone'; s.rev++; spend(10); break;
+      }
+      case 'douse': {
+        take(s, count(s.inv, 'dirty') ? 'dirty' : 'water', 1); give(s, 'bottle', 1);
+        o.fire = 0; out.push(msg('doused')); spend(5); break;
       }
       case 'open_door': o.open = 1; out.push(msg('door_opened')); break;
       case 'close': o.open = 0; out.push(msg('door_closed')); break;
@@ -665,7 +697,7 @@
     rng, buildWorld, world, newGame, tile, objAt, free, passable, path, tapTarget, walkTile,
     dayOf, hourOf, level, lvl, waterOn, powerOn, sputter, flicker, raining, rainOf, darkness, growDays,
     count, give, take, spoiled, tick, actions, act, takeFrom, storeIn, itemVerbs, use,
-    canCraft, craft, canPlace, placeSpots, canCook, cook, save, load,
+    canCraft, craft, canPlace, placeSpots, canCook, cook, save, load, ignite, FLAMMABLE,
   };
   root.Logic = Logic;
   if (typeof module !== 'undefined') module.exports = Logic;
