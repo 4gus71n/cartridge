@@ -173,3 +173,22 @@ test('log walls: place on a chosen tile next to you, block walking, take down fo
   assert.ok(L.free(s, 14, 15) && L.count(s.inv, 'log') === 1);
   assert.strictEqual(L.objAt(s, 14, 15), null);
 });
+
+test('traps: need foraging 1, go on grass, catch game over time (bait helps), meat cooks', () => {
+  const s = fresh(); s.x = 13; s.y = 15;
+  L.give(s, 'stick', 8); L.give(s, 'rope', 2); L.give(s, 'berries', 2);
+  assert.strictEqual(L.canCraft(s, 'trap').why, 'need_skill');
+  s.xp.forage = 10;
+  L.craft(s, 'trap', { x: 14, y: 15 });
+  const trap = L.objAt(s, 14, 15);
+  assert.ok(trap && trap.k === 'trap');
+  L.act(s, trap, 'bait'); assert.ok(trap.bait);
+  for (let i = 0; i < 20 && !trap.catch; i++) { s.hunger = s.thirst = 100; L.tick(s, L.DAY); }
+  assert.ok(trap.catch === 'rabbit' || trap.catch === 'squirrel');
+  L.act(s, trap, 'collect');
+  assert.strictEqual(L.count(s.inv, 'game'), 1); assert.strictEqual(trap.catch, null);
+  L.give(s, 'stick', 1);
+  s.objs.push({ id: s.objs.length, k: 'campfire', x: 12, y: 15 }); s.rev++;
+  L.cook(s, s.objs[s.objs.length - 1], 'meat_c');
+  assert.strictEqual(L.count(s.inv, 'meat_c'), 1);
+});

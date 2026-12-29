@@ -46,6 +46,9 @@
     carrot: I('Carrot', 'Zanahoria', { food: 10, drink: 3, rot: 6, veg: 1 }),
     potato: I('Potato', 'Papa', { food: 7, rot: 8, veg: 1 }),
     tomato: I('Tomato', 'Tomate', { food: 8, drink: 8, rot: 5, veg: 1 }),
+    rabbit: I('Raw rabbit', 'Conejo crudo', { food: 10, hurt: 10, rot: 1, game: 1 }),
+    squirrel: I('Raw squirrel', 'Ardilla cruda', { food: 8, hurt: 10, rot: 1, game: 1 }),
+    meat_c: I('Roast meat', 'Carne asada', { food: 45, rot: 2, cooked: 1 }),
     stew: I('Veggie stew', 'Guiso de verduras', { food: 55, drink: 20, rot: 2, cooked: 1 }),
     seed_carrot: I('Carrot seeds', 'Semillas de zanahoria', { seed: 'carrot' }),
     seed_potato: I('Potato seeds', 'Semillas de papa', { seed: 'potato' }),
@@ -73,18 +76,22 @@
     crate: { need: { log: 4, nails: 6 }, tools: ['hammer'], book: 'wood', carp: 1, mins: 90, place: 'crate', xp: 10 },
     barrel: { need: { log: 3, nails: 4 }, tools: ['hammer'], book: 'rain', carp: 2, mins: 90, place: 'barrel', xp: 10 },
     wall: { need: { log: 2 }, mins: 20, place: 'wall', xp: 2 },
+    trap: { need: { stick: 4, rope: 1 }, skill: ['forage', 1], mins: 30, place: 'trap', xp: 4 },
   };
-  const PLACED = { campfire: I('Campfire', 'Fogata'), plot: I('Garden plot', 'Huerta'), crate: I('Storage crate', 'Cajón'), barrel: I('Rain barrel', 'Barril de lluvia'), wall: I('Log wall', 'Pared de troncos') };
+  const PLACED = { campfire: I('Campfire', 'Fogata'), plot: I('Garden plot', 'Huerta'), crate: I('Storage crate', 'Cajón'), barrel: I('Rain barrel', 'Barril de lluvia'), wall: I('Log wall', 'Pared de troncos'), trap: I('Snare trap', 'Trampa') };
   // Cooking at a campfire (1 stick of fuel) or the stove (needs power). 'veg' = any vegetable.
   const COOK = {
     boil: { need: { dirty: 1 }, all: true, give: 'water' },
     fish_c: { need: { fish: 1 }, give: 'fish_c', xp: 5 },
+    meat_c: { need: { game: 1 }, give: 'meat_c', xp: 5 },
     rice_c: { need: { rice: 1, water: 1 }, give: 'rice_c', ret: 'bottle', xp: 4 },
     stew: { need: { veg: 2, water: 1 }, give: 'stew', ret: 'bottle', book: 'cook', xp: 8 },
   };
   const CONTAINERS = ['fridge', 'pantry', 'shelf', 'cooler', 'toolbox', 'bookshelf', 'rack', 'crate'];
   const COLD = ['fridge', 'cooler'];
   const SLOTS = 16, CRATE_SLOTS = 24;
+  const GRASS = ['plot', 'trap'];
+  const REFUND = { wall: { log: 1 }, trap: { stick: 2, rope: 1 } };
 
   // ---------- world ----------
   // Tiles: g grass, r road, f wood floor, k shop floor, # wall, d door, w creek, b bridge.
@@ -291,7 +298,9 @@
   }
 
   // ---------- inventory ----------
-  const count = (list, id) => list.filter(i => id === 'veg' ? ITEMS[i.id].veg : i.id === id).reduce((n, i) => n + i.n, 0);
+  // 'veg' and 'game' are wildcards for any vegetable / any trapped animal.
+  const match = (id, it) => id === 'veg' ? ITEMS[it.id].veg : id === 'game' ? ITEMS[it.id].game : it.id === id;
+  const count = (list, id) => list.filter(i => match(id, i)).reduce((n, i) => n + i.n, 0);
   const spoiled = (s, it) => it.s !== undefined && dayOf(s.t) > it.s;
   function give(s, id, n = 1, sp, list = s.inv, max = SLOTS) {
     const d = ITEMS[id], ss = sp !== undefined ? sp : d.rot ? dayOf(s.t) + d.rot : undefined;
@@ -303,7 +312,7 @@
   }
   function take(s, id, n = 1, list = s.inv) {
     // Oldest (soonest to spoil) first.
-    const pool = list.filter(i => id === 'veg' ? ITEMS[i.id].veg : i.id === id).sort((a, b) => (a.s || 1e9) - (b.s || 1e9));
+    const pool = list.filter(i => match(id, i)).sort((a, b) => (a.s || 1e9) - (b.s || 1e9));
     for (const it of pool) {
       const k = Math.min(n, it.n); it.n -= k; n -= k;
       if (!it.n) list.splice(list.indexOf(it), 1);
@@ -339,12 +348,24 @@
       if (rn && !raining(s, t0)) out.push(msg('rain'));
       if (rn && Math.floor(t0 / 60) !== Math.floor(s.t / 60))
         for (const o of s.objs) { if (o.k === 'barrel') o.w = Math.min(10, (o.w || 0) + 1); if (o.k === 'plot' && o.crop) o.wet = 1; }
+      if (Math.floor(t0 / 60) !== Math.floor(s.t / 60)) hourly(s, Math.floor(s.t / 60), out);
       if (dayOf(t0) !== dayOf(s.t)) {
         for (const o of s.objs) if (o.k === 'plot' && o.crop) { if (o.wet) o.g = (o.g || 0) + 1; o.wet = 0; }
         out.push(msg('new_day', { d: dayOf(s.t) }));
       }
     }
     return out;
+  }
+  // Once per game hour: traps may catch something (more trees around and bait = better odds).
+  function hourly(s, hour, out) {
+    for (const o of s.objs) {
+      if (o.k !== 'trap' || o.catch) continue;
+      const r = rng(s.seed ^ (hour * 131 + o.id * 7919));
+      let trees = 0;
+      for (const q of s.objs) if ((q.k === 'tree' || q.k === 'bush') && Math.abs(q.x - o.x) <= 2 && Math.abs(q.y - o.y) <= 2) trees++;
+      const p = (0.01 + 0.012 * Math.min(5, trees)) * (o.bait ? 2.5 : 1);
+      if (r() < p) { o.catch = r() < 0.55 ? 'rabbit' : 'squirrel'; o.bait = 0; out.push(msg('trap_caught')); }
+    }
   }
   function gain(s, k, n, out) {
     const before = lvl(s, k); s.xp[k] += n;
@@ -366,6 +387,11 @@
       case 'tree': return [A('sticks', s.t >= (o.cd || 0), 'later'), A('chop', hasTool(s, 'axe'), 'no_axe')];
       case 'stump': return [];
       case 'wall': return [A('remove')];
+      case 'trap': {
+        if (o.catch) return [A('collect')];
+        const bait = count(s.inv, 'berries') + count(s.inv, 'carrot') > 0;
+        return [o.bait ? A('bait', false, 'baited') : A('bait', bait, 'no_bait'), A('remove')];
+      }
       case 'rock': return [A('stone', s.t >= (o.cd || 0), 'later')];
       case 'bush': return [A('pick', s.t >= (o.ready || 0), 'not_ripe')];
       case 'barrel': return [A('drink', (o.w || 0) > 0, 'empty'), A('fill', (o.w || 0) > 0 && bottles, (o.w || 0) > 0 ? 'no_bottle' : 'empty')];
@@ -446,7 +472,15 @@
         o.crop = null; o.g = 0; o.wet = 0;
         out.push(msg('got', { id: crop, n })); gain(s, 'farm', 8, out); spend(15); break;
       }
-      case 'remove': o.k = 'gone'; s.rev++; give(s, 'log', 1); out.push(msg('removed')); spend(10); break;
+      case 'remove': {
+        for (const [k, n] of Object.entries(REFUND[o.k])) give(s, k, n);
+        out.push(msg('removed', { k: o.k })); o.k = 'gone'; s.rev++; spend(10); break;
+      }
+      case 'bait': take(s, count(s.inv, 'berries') ? 'berries' : 'carrot', 1); o.bait = 1; out.push(msg('baited_trap')); spend(5); break;
+      case 'collect': {
+        if (!give(s, o.catch, 1)) return [msg('bag_full')];
+        out.push(msg('got', { id: o.catch, n: 1 })); o.catch = null; gain(s, 'forage', 5, out); spend(10); break;
+      }
       case 'cook': break; // game opens the cook list
     }
     return out;
@@ -511,6 +545,7 @@
     const R = RECIPES[rid];
     if (R.book && !s.books.includes(R.book)) return { ok: false, why: 'need_book' };
     if (R.carp && lvl(s, 'carp') < R.carp) return { ok: false, why: 'need_carp' };
+    if (R.skill && lvl(s, R.skill[0]) < R.skill[1]) return { ok: false, why: 'need_skill' };
     if (!has(s, R.need)) return { ok: false, why: 'need_items' };
     if ((R.tools || []).some(tl => !hasTool(s, tl))) return { ok: false, why: 'need_tool' };
     return { ok: true };
@@ -519,7 +554,7 @@
   const AROUND = [[0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
   function canPlace(s, rid, x, y) {
     const ch = tile(s, x, y);
-    return Math.max(Math.abs(x - s.x), Math.abs(y - s.y)) === 1 && free(s, x, y) && ch !== 'd' && ch !== 'b' && (rid !== 'plot' || ch === 'g');
+    return Math.max(Math.abs(x - s.x), Math.abs(y - s.y)) === 1 && free(s, x, y) && ch !== 'd' && ch !== 'b' && (!GRASS.includes(rid) || ch === 'g');
   }
   const placeSpots = (s, rid) => AROUND.map(([dx, dy]) => ({ x: s.x + dx, y: s.y + dy })).filter(p => canPlace(s, rid, p.x, p.y));
   function craft(s, rid, at) {
@@ -528,7 +563,7 @@
     let spot = null;
     if (R.place) {
       spot = at ? (canPlace(s, rid, at.x, at.y) ? at : null) : placeSpots(s, rid)[0];
-      if (!spot) return [msg(rid === 'plot' ? 'need_grass' : 'no_room')];
+      if (!spot) return [msg(GRASS.includes(rid) ? 'need_grass' : 'no_room')];
     }
     else if (s.inv.length >= SLOTS && !count(s.inv, R.give)) return [msg('bag_full')];
     for (const [id, n] of Object.entries(R.need)) take(s, id, n);

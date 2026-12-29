@@ -58,6 +58,12 @@ with sync_playwright() as p:
     pg.locator("#sheet .row", has_text="Log wall" if lang == "en" else "Pared de troncos").locator("button").click(); pg.wait_for_timeout(300)
     for _ in range(3): place("wall")
     assert ev("__qt.s.objs.filter(o => o.k === 'wall').length") == 3, "walls not built"
+    ev("__qt.s.xp.forage = 12; __qt.L.give(__qt.s, 'stick', 4); __qt.L.give(__qt.s, 'rope', 1)")
+    pg.click("#bCraft"); pg.wait_for_timeout(300)
+    pg.locator("#sheet .row", has_text="Snare trap" if lang == "en" else "Trampa").locator("button").click(); pg.wait_for_timeout(300)
+    place("trap")
+    assert ev("__qt.s.objs.some(o => o.k === 'trap')"), "trap not built"
+    ev("__qt.s.objs.find(o => o.k === 'trap').catch = 'rabbit'"); pg.wait_for_timeout(300); shot("08b-trap")
     assert ev("__qt.s.objs.some(o => o.k === 'campfire')"), "campfire not built"
     shot("08-campfire")
     pg.click("#bSkills"); pg.wait_for_timeout(300); shot("09-skills"); pg.click("#sclose")
