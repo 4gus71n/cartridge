@@ -1,0 +1,78 @@
+"""Plays Quiet Town in headless Chromium with real taps: new life, walk to the fridge, take all, eat from the bag,
+gather sticks/stones, build a campfire, then jumps the clock to see water/power cut, night and death. Screenshots
+everything. Usage: backend/.venv/bin/python games/quiet-town/tools/bot.py <export_dir> <out_dir> [es]"""
+import http.server, pathlib, sys, threading
+from playwright.sync_api import sync_playwright
+
+web, out = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
+lang = sys.argv[3] if len(sys.argv) > 3 else "en"
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), type("Q", (http.server.SimpleHTTPRequestHandler,), {"log_message": lambda *a: None, "__init__": lambda s, *a, **k: http.server.SimpleHTTPRequestHandler.__init__(s, *a, directory=str(web), **k)}))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+errors = []
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    pg = b.new_page(viewport={"width": 360, "height": 640}, device_scale_factor=2, has_touch=True)
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    pg.on("console", lambda m: m.type == "error" and errors.append(m.text))
+    pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/index.html?lang={lang}")
+    pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(1200)
+    shot = lambda n: pg.screenshot(path=str(out / f"{n}.png"))
+    ev = lambda js: pg.evaluate(js)
+    shot("01-intro")
+    pg.click("#bNew"); pg.wait_for_timeout(500)
+    ev("__qt.set(__qt.L.newGame(4242))"); pg.wait_for_timeout(300)
+    shot("02-wake")
+
+    def go(kind, nth=0):
+        o = ev(f"(() => {{ const s = __qt.s; return s.objs.filter(o => o.k === '{kind}').sort((a, b) => Math.abs(a.x - s.x) + Math.abs(a.y - s.y) - Math.abs(b.x - s.x) - Math.abs(b.y - s.y))[{nth}]; }})()")
+        x, y = ev(f"__qt.tap({o['x']}, {o['y']})")
+        pg.mouse.click(x, y)
+        for _ in range(200):
+            if ev("__qt.sheet") == "act": return o
+            pg.wait_for_timeout(100)
+        raise SystemExit(f"never reached {kind} {o}")
+
+    def press(text):
+        pg.locator("#sheet button", has_text=text).first.click(); pg.wait_for_timeout(250)
+
+    go("fridge"); shot("03-fridge-actions")
+    press("Look" if lang == "en" else "Mirar"); shot("04-fridge-open")
+    press("Take all" if lang == "en" else "Tomar todo")
+    pg.click("#bBag"); pg.wait_for_timeout(300); shot("05-bag")
+    pg.locator("#sheet button", has_text="Eat" if lang == "en" else "Comer").first.click(); pg.wait_for_timeout(300)
+    assert ev("__qt.s.flags.ate") == 1, "eating failed"
+    pg.click("#sclose")
+    go("rock"); press("Take" if lang == "en" else "Juntar"); pg.click("#sclose")
+    go("tree"); press("Gather" if lang == "en" else "Juntar"); shot("06-tree")
+    pg.click("#sclose")
+    # Top up materials and build a campfire through the UI.
+    ev("__qt.L.give(__qt.s, 'stick', 5); __qt.L.give(__qt.s, 'stone', 3)")
+    pg.click("#bCraft"); pg.wait_for_timeout(300); shot("07-craft")
+    pg.locator("#sheet .row", has_text="Campfire" if lang == "en" else "Fogata").locator("button").click(); pg.wait_for_timeout(400)
+    assert ev("__qt.s.objs.some(o => o.k === 'campfire')"), "campfire not built"
+    shot("08-campfire")
+    pg.click("#bSkills"); pg.wait_for_timeout(300); shot("09-skills"); pg.click("#sclose")
+    # Day 7: water off; evening with lights on.
+    ev("const s = __qt.s; s.t = s.waterOff + 12 * 60; s.hunger = s.thirst = 90; __qt.set(s)"); pg.wait_for_timeout(600); shot("10-water-off-evening")
+    ev("const s = __qt.s; s.x = 9; s.y = 18; __qt.set(s)"); pg.wait_for_timeout(300)
+    go("sink"); shot("11-sink-dry"); pg.click("#sclose")
+    # Day 14 night: power out, only the player and the fire glow.
+    ev("const s = __qt.s; s.t = s.powerOff + 60 + 5 * 60; s.hunger = s.thirst = 90; __qt.set(s)"); pg.wait_for_timeout(600)
+    ev("const s = __qt.s, d = __qt.L.dayOf(s.t); s.t = (d - 1) * 1440 + 23 * 60; __qt.set(s)"); pg.wait_for_timeout(600); shot("12-night-no-power")
+    # Starve to death.
+    ev("const s = __qt.s; s.hunger = 0; s.thirst = 0; s.health = 0.1; __qt.set(s)"); pg.wait_for_timeout(4000)
+    assert pg.is_visible("#dead"), "death screen missing"
+    shot("13-dead")
+    # Poster: day 9 afternoon, a little base in the front yard.
+    pg.click("#bAgain"); pg.wait_for_timeout(300)
+    ev("""(() => { const L = __qt.L, s = L.newGame(4242); s.t = 8 * 1440 + 15 * 60; s.x = 14; s.y = 16; s.face = -1;
+      s.hunger = 64; s.thirst = 48; s.health = 88; s.books = ['fish', 'farm']; s.flags = { ate: 1, built_campfire: 1, shop: 1 };
+      const put = (k, x, y, o = {}) => { s.objs.push({ id: s.objs.length, k, x, y, ...o }); };
+      put('campfire', 13, 16); put('plot', 12, 18, { crop: 'tomato', g: 4, wet: 1 }); put('plot', 13, 18, { crop: 'carrot', g: 2 });
+      put('plot', 14, 18, { crop: 'potato', g: 4, wet: 1 }); put('barrel', 15, 15, { w: 6 }); put('crate', 12, 15, { items: [] });
+      s.inv = [{ id: 'water', n: 2 }, { id: 'rod', n: 1 }]; s.objs.find(o => o.k === 'fridge').seen = 1; s.rev++; __qt.set(s); })()""")
+    pg.wait_for_timeout(3000); shot("poster")
+    b.close()
+srv.shutdown()
+print("errors:", errors or "none")
+sys.exit(1 if errors else 0)

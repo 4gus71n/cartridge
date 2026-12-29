@@ -1,0 +1,15 @@
+{
+  "slug": "quiet-town",
+  "version": 1,
+  "title": "Quiet Town",
+  "title_es": "Pueblo Callado",
+  "description": "Everyone's gone. The water and power are next. Learn to survive on your own.",
+  "description_es": "No queda nadie. El agua y la luz son las siguientes. Aprende a sobrevivir solo.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["survival", "sandbox", "chill", "crafting"],
+  "poster_style": "TAP",
+  "accent_top": "#005800",
+  "accent_bottom": "#0058f8"
+}

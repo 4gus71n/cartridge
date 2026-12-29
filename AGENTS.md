@@ -65,6 +65,7 @@ Android app on the emulator (feed poster renders, game boots, real play works):
 | `patchwork` | Patchwork (ES: Retazos) | HTML/JS (pixel kit) | 2026-12-26: daily pixel-art jigsaw (20 pcs) + 12/20/48 practice; 7 procedural scene kinds, real knob cuts, peek/spread |
 | `scavenger` | Scavenger Protocol (ES: Protocolo Carroñero) | HTML/JS (pixel kit) | 2026-12-27: bunker survival programming game; own Python-subset interpreter (`web/py.js`), procedural dungeons (4 tiers: rad, patrol bots, locked vaults), modules unlock API functions, decor, starve = full restart (script kept) |
 | `hide-and-sneak` | Hide & Sneak (ES: Ladrón Escondido) | HTML/JS (pixel kit) | 2026-12-29: endless cop-and-robber hide and seek in an 80s top-down house (user's reference map, portrait); tap to walk, robber hides in furniture (eyes only), flushed when the cop stands next to him; `tools/bot.py` plays 5 rounds |
+| `quiet-town` | Quiet Town (ES: Pueblo Callado) | HTML/JS (pixel kit) | 2026-12-29: chill open-town survival, alone; water off ~day 7, power ~day 14 (fridge food spoils), scavenge 9 houses + supermarket + hardware store, books unlock recipes, 5 skills by doing, campfire/rod/plot/crate/rain barrel, night lighting, rain, death restarts; `tools/bot.py` plays it |
 
 Each game's README lists features, tests and open review points. Common gaps:
 no sound effects (except Babel Ear audio), no tablet screenshots.

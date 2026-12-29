@@ -1,0 +1,160 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const L = require('../web/logic.js');
+
+const fresh = (seed = 7) => L.newGame(seed);
+const objOf = (s, k) => s.objs.find(o => o.k === k);
+
+test('world: every object is reachable from the start, start tile is free', () => {
+  for (const seed of [1, 2, 3, 42, 999]) {
+    const s = fresh(seed);
+    assert.ok(L.free(s, s.x, s.y), 'start tile free');
+    for (const o of s.objs) {
+      if (o.deco) continue;
+      const p = L.path(s, (x, y) => Math.abs(x - o.x) + Math.abs(y - o.y) === 1);
+      assert.ok(p, `seed ${seed}: ${o.k} at ${o.x},${o.y} unreachable`);
+    }
+  }
+});
+
+test('world: creek reachable, town has the promised buildings and key items', () => {
+  const s = fresh(3);
+  assert.ok(L.tapTarget(s, 42, 20).path, 'creek reachable');
+  const kinds = k => s.objs.filter(o => o.k === k).length;
+  assert.strictEqual(kinds('bed'), 9, 'home + 8 houses');
+  assert.ok(kinds('shelf') >= 12 && kinds('cooler') >= 6 && kinds('rack') >= 9);
+  assert.ok(kinds('tree') > 40 && kinds('bush') > 5 && kinds('rock') > 5);
+  const all = s.objs.flatMap(o => o.items || []).map(i => i.id);
+  for (const id of ['book_fish', 'book_farm', 'book_rain', 'book_wood', 'book_cook', 'axe', 'shovel', 'hammer', 'rope', 'seed_carrot'])
+    assert.ok(all.includes(id), id);
+  const fridge = objOf(s, 'fridge');
+  assert.ok(fridge.items.length >= 6 && fridge.items.every(i => i.s >= 3));
+});
+
+test('stats drain; starving and thirst kill in a few days; eating restores', () => {
+  const s = fresh();
+  L.tick(s, L.DAY);
+  assert.ok(s.hunger < 70 && s.thirst < 60 && !s.dead);
+  const ev = L.tick(s, 5 * L.DAY);
+  assert.ok(s.dead && ev.some(e => e.k === 'dead'));
+  const s2 = fresh(); s2.hunger = 10; L.give(s2, 'beans', 1);
+  L.use(s2, 0, 'eat');
+  assert.ok(s2.hunger > 40 && s2.inv.length === 0);
+});
+
+test('water sputters then shuts off ~day 7; power flickers then off ~day 14, fridge food spoils', () => {
+  const s = fresh(5), sink = objOf(s, 'sink');
+  assert.ok(L.waterOn(s) && L.powerOn(s));
+  const ev = []; s.hunger = s.thirst = 100;
+  while (s.t < 15 * L.DAY) { s.hunger = s.thirst = s.health = 100; ev.push(...L.tick(s, 600)); }
+  const order = ev.map(e => e.k).filter(k => ['sputter', 'water_off', 'flicker', 'power_off'].includes(k));
+  assert.deepStrictEqual(order, ['sputter', 'water_off', 'flicker', 'power_off']);
+  assert.ok(L.dayOf(s.waterOff) === 7 && L.dayOf(s.powerOff) === 14);
+  assert.ok(!L.waterOn(s) && !L.powerOn(s));
+  assert.strictEqual(L.actions(s, sink)[0].ok, false);
+  const fridge = objOf(s, 'fridge');
+  assert.ok(fridge.items.filter(i => i.s !== undefined).every(i => i.s <= 15));
+});
+
+test('spoiled food hurts', () => {
+  const s = fresh(); L.give(s, 'milk', 1, 1); s.t = 3 * L.DAY;
+  const h = s.health; const ev = L.use(s, 0, 'drink');
+  assert.strictEqual(ev[0].k, 'yuck'); assert.ok(s.health < h);
+});
+
+test('fill bottles at the sink, creek water is dirty, boiling at a campfire cleans it', () => {
+  const s = fresh(), sink = objOf(s, 'sink');
+  L.give(s, 'bottle', 2);
+  L.act(s, sink, 'fill');
+  assert.strictEqual(L.count(s.inv, 'water'), 2);
+  L.give(s, 'bottle', 1);
+  L.act(s, { k: 'water', x: 42, y: 20 }, 'fill');
+  assert.strictEqual(L.count(s.inv, 'dirty'), 1);
+  L.give(s, 'stick', 3); L.give(s, 'stone', 3);
+  const ev = L.craft(s, 'campfire');
+  assert.ok(ev.some(e => e.k === 'crafted'));
+  const fire = objOf(s, 'campfire');
+  assert.ok(fire && Math.abs(fire.x - s.x) <= 1 && Math.abs(fire.y - s.y) <= 1);
+  assert.strictEqual(L.cook(s, fire, 'boil')[0].k, 'no_fuel'); L.give(s, 'stick', 1);
+  L.cook(s, fire, 'boil');
+  assert.strictEqual(L.count(s.inv, 'dirty'), 0); assert.strictEqual(L.count(s.inv, 'water'), 3);
+});
+
+test('books unlock recipes; carpentry level gates the crate', () => {
+  const s = fresh();
+  L.give(s, 'stick', 4); L.give(s, 'rope', 1);
+  assert.strictEqual(L.canCraft(s, 'rod').why, 'need_book');
+  L.give(s, 'book_fish', 1);
+  L.use(s, s.inv.findIndex(i => i.id === 'book_fish'), 'read');
+  assert.ok(s.books.includes('fish'));
+  L.craft(s, 'rod'); assert.ok(L.count(s.inv, 'rod'));
+  s.books.push('wood'); L.give(s, 'log', 4); L.give(s, 'nails', 6); L.give(s, 'hammer', 1);
+  s.xp.carp = 0;
+  assert.strictEqual(L.canCraft(s, 'crate').why, 'need_carp');
+  s.xp.carp = 10;
+  assert.ok(L.canCraft(s, 'crate').ok);
+});
+
+test('fishing: rod needed, catches with a seeded rng, skill rises', () => {
+  const s = fresh(), water = { k: 'water', x: 42, y: 20 };
+  assert.strictEqual(L.act(s, water, 'fish')[0].k, 'no_rod');
+  L.give(s, 'rod', 1);
+  const r = L.rng(1);
+  for (let i = 0; i < 20; i++) L.act(s, water, 'fish', r);
+  assert.ok(L.count(s.inv, 'fish') > 0 && L.lvl(s, 'fish') >= 1);
+});
+
+test('garden: plant, water daily, harvest after 4 days', () => {
+  const s = fresh(); s.books.push('farm');
+  L.give(s, 'stick', 4); L.give(s, 'shovel', 1); L.give(s, 'seed_carrot', 1); L.give(s, 'water', 6);
+  // Step outside onto grass first.
+  s.x = 13; s.y = 15;
+  const ev = L.craft(s, 'plot'); assert.ok(ev.some(e => e.k === 'crafted'), JSON.stringify(ev));
+  const plot = objOf(s, 'plot');
+  L.act(s, plot, 'plant:seed_carrot');
+  assert.strictEqual(plot.crop, 'carrot');
+  for (let d = 0; d < 4; d++) {
+    s.hunger = s.thirst = 100;
+    if (!plot.wet) L.act(s, plot, 'water');
+    L.tick(s, L.DAY);
+  }
+  assert.strictEqual(L.actions(s, plot)[0].id, 'harvest');
+  L.act(s, plot, 'harvest');
+  assert.ok(L.count(s.inv, 'carrot') >= 2 && !plot.crop);
+});
+
+test('rain fills barrels; trees give sticks then logs with an axe', () => {
+  const s = fresh(11);
+  s.objs.push({ id: s.objs.length, k: 'barrel', x: 13, y: 15, w: 0 }); s.rev++;
+  let d = 2; while (!L.rainOf(s, d)) d++;
+  const rn = L.rainOf(s, d); s.t = rn.start - 30;
+  s.hunger = s.thirst = 100; L.tick(s, rn.len + 60);
+  assert.ok(objOf(s, 'barrel').w >= 2);
+  const tree = objOf(s, 'tree');
+  L.act(s, tree, 'sticks');
+  assert.ok(L.count(s.inv, 'stick') >= 1);
+  assert.strictEqual(L.act(s, tree, 'sticks')[0].k, 'later');
+  L.give(s, 'axe', 1); L.act(s, tree, 'chop');
+  assert.strictEqual(tree.k, 'stump'); assert.strictEqual(L.count(s.inv, 'log'), 2);
+});
+
+test('containers: take to bag, store only in crates; bag has a slot limit', () => {
+  const s = fresh(), fridge = objOf(s, 'fridge'), n = fridge.items.length;
+  L.act(s, fridge, 'open'); L.takeFrom(s, fridge, 0);
+  assert.strictEqual(fridge.items.length, n - 1); assert.strictEqual(s.inv.length, 1);
+  assert.strictEqual(L.storeIn(s, fridge, 0)[0].k, 'cant');
+  const crate = { id: 999, k: 'crate', items: [] };
+  L.storeIn(s, crate, 0); assert.strictEqual(crate.items.length, 1); assert.strictEqual(s.inv.length, 0);
+  const ids = Object.keys(L.ITEMS).filter(id => !L.ITEMS[id].rot);
+  for (const id of ids) L.give(s, id, 1);
+  assert.strictEqual(s.inv.length, L.SLOTS);
+});
+
+test('sleep at night skips to 7:00; save round-trips', () => {
+  const s = fresh(); s.t = 22 * 60;
+  L.act(s, objOf(s, 'bed'), 'sleep');
+  assert.strictEqual(s.t % L.DAY, 7 * 60);
+  const back = L.load(L.save(s));
+  assert.deepStrictEqual(back, JSON.parse(JSON.stringify(s)));
+  assert.strictEqual(L.load('nope'), null);
+});
