@@ -249,11 +249,19 @@
   const sputter = s => waterOn(s) && s.t >= s.waterOff - 20 * 60;
   const flicker = s => powerOn(s) && s.t >= s.powerOff - 20 * 60;
   // Rain: a deterministic block of hours on ~a third of the days (never day 1).
-  function rainOf(s, d) {
-    if (d < 2) return null;
-    const r = rng(s.seed * 31 + d * 7919);
-    return r() < 0.35 ? { start: (d - 1) * DAY + Math.floor(r() * 20) * 60, len: (2 + Math.floor(r() * 5)) * 60 } : null;
+  // Weather, one kind per day: clear 40 %, cloudy 25 %, rain 25 %, storm 10 % (day 1 is always clear).
+  // Rain and storms fall in one block of hours; storms throw lightning that can set trees on fire.
+  function weatherOf(s, d) {
+    if (d < 2) return { kind: 'clear' };
+    const r = rng(s.seed * 31 + d * 7919), v = r();
+    const kind = v < 0.4 ? 'clear' : v < 0.65 ? 'cloudy' : v < 0.9 ? 'rain' : 'storm';
+    if (kind === 'clear' || kind === 'cloudy') return { kind };
+    return { kind, start: (d - 1) * DAY + Math.floor(r() * 20) * 60, len: (kind === 'storm' ? 2 + Math.floor(r() * 3) : 2 + Math.floor(r() * 5)) * 60 };
   }
+  function rainOf(s, d) { const w = weatherOf(s, d); return w.start === undefined ? null : w; }
+  const storming = (s, t = s.t) => raining(s, t) && weatherOf(s, dayOf(t)).kind === 'storm';
+  // What the sky looks like right now: clear | cloudy | rain | storm.
+  function sky(s, t = s.t) { const w = weatherOf(s, dayOf(t)); return raining(s, t) ? w.kind : w.kind === 'cloudy' ? 'cloudy' : w.start !== undefined && t < w.start ? 'cloudy' : 'clear'; }
   function raining(s, t = s.t) { const rn = rainOf(s, dayOf(t)); return !!rn && t >= rn.start && t < rn.start + rn.len; }
   const darkness = t => { // 0 day … 1 deep night
     const m = t % DAY / 60;
@@ -362,6 +370,18 @@
         for (const o of s.objs) { if (o.k === 'barrel') o.w = Math.min(10, (o.w || 0) + 1); if (o.k === 'plot' && o.crop) o.wet = 1; }
       wander(s);
       burn(s, out);
+      if (storming(s)) {
+        const r = rng(Math.imul(s.seed, 40503) + s.t * 17);
+        if (r() < 0.05) {
+          const trees = s.objs.filter(o => o.k === 'tree' && !o.fire);
+          const hit = trees[Math.floor(r() * trees.length)];
+          if (hit) { ignite(s, hit, []); out.push(msg('lightning', { x: hit.x, y: hit.y })); }
+        }
+      }
+      if (cross(t0, s.t, (dayOf(s.t) - 1) * DAY + 19 * 60)) {
+        const k = weatherOf(s, dayOf(s.t) + 1).kind;
+        if (k !== 'clear') out.push(msg('forecast', { k }));
+      }
       if (Math.floor(t0 / 60) !== Math.floor(s.t / 60)) hourly(s, Math.floor(s.t / 60), out);
       if (dayOf(t0) !== dayOf(s.t)) {
         for (const o of s.objs) if (o.k === 'plot' && o.crop) { if (o.wet) o.g = (o.g || 0) + 1; o.wet = 0; }
@@ -695,7 +715,7 @@
   const Logic = {
     W, H, DAY, ITEMS, SKILLS, RECIPES, PLACED, COOK, CONTAINERS, SLOTS, LV,
     rng, buildWorld, world, newGame, tile, objAt, free, passable, path, tapTarget, walkTile,
-    dayOf, hourOf, level, lvl, waterOn, powerOn, sputter, flicker, raining, rainOf, darkness, growDays,
+    dayOf, hourOf, level, lvl, waterOn, powerOn, sputter, flicker, raining, rainOf, weatherOf, storming, sky, darkness, growDays,
     count, give, take, spoiled, tick, actions, act, takeFrom, storeIn, itemVerbs, use,
     canCraft, craft, canPlace, placeSpots, canCook, cook, save, load, ignite, FLAMMABLE,
   };

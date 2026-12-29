@@ -15,7 +15,7 @@
   .svc { font-size: 8px; padding: 3px 4px; border: 2px solid currentColor; }
   .svc.off { color: #7c7c7c; text-decoration: line-through; }
   .svc.warn { animation: px-blink .6s steps(1) infinite; }
-  #sw { color: #3cbcfc; } #sp { color: #f8b800; } #wx { color: #a4e4fc; }
+  #sw { color: #3cbcfc; } #sp { color: #f8b800; } #wx { color: #a4e4fc; position: absolute; right: 8px; bottom: 8px; background: #000; pointer-events: none; }
   #mute { min-width: 48px; min-height: 48px; padding: 0; }
   #bars { display: flex; gap: 8px; padding: 4px 12px; }
   .bar { flex: 1; font-size: 8px; color: #bcbcbc; }
@@ -54,8 +54,7 @@
 <div id="app">
   <header>
     <div id="clock"></div>
-    <span id="sw" class="svc">H2O</span><span id="sp" class="svc">PWR</span><span id="wx" class="svc" hidden></span>
-    <button id="mute" class="btn ghost icon" aria-label="Sound">&#xE000;</button>
+    <span id="sw" class="svc">H2O</span><span id="sp" class="svc">PWR</span>    <button id="mute" class="btn ghost icon" aria-label="Sound">&#xE000;</button>
   </header>
   <div id="bars">
     <div class="bar" id="bh"><span data-i18n="food"></span><div><i style="background:#f8b800"></i></div></div>
@@ -63,7 +62,7 @@
     <div class="bar" id="bl"><span data-i18n="health"></span><div><i style="background:#f83800"></i></div></div>
   </div>
   <div id="hint"></div>
-  <div id="board"><canvas id="c"></canvas><div id="toasts"></div></div>
+  <div id="board"><canvas id="c"></canvas><span id="wx" class="svc" hidden></span><div id="toasts"></div></div>
   <nav>
     <button class="btn" id="bBag" data-i18n="bag"></button>
     <button class="btn" id="bCraft" data-i18n="craft"></button>

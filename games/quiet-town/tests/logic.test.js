@@ -263,3 +263,28 @@ test('fire: a campfire next to wood sets it alight, fire spreads, burns out, dou
   s.t = rn.start + 1; L.ignite(s, t3, []); s.hunger = s.thirst = s.health = 100; L.tick(s, Math.min(100, rn.len - 10));
   assert.ok(t3.k === 'tree' && !t3.fire, 'rain saved the tree');
 });
+
+test('weather: clear, cloudy, rain and storm days; storms strike trees; evening forecast', () => {
+  const s = fresh(5), kinds = new Set();
+  for (let d = 1; d <= 80; d++) kinds.add(L.weatherOf(s, d).kind);
+  assert.deepStrictEqual([...kinds].sort(), ['clear', 'cloudy', 'rain', 'storm']);
+  assert.strictEqual(L.weatherOf(s, 1).kind, 'clear');
+  let d = 2; while (L.weatherOf(s, d).kind !== 'storm') d++;
+  const w = L.weatherOf(s, d);
+  s.t = w.start - 6 * 60; s.hunger = s.thirst = 100;
+  const ev = [];
+  while (s.t < w.start + w.len) { s.hunger = s.thirst = s.health = 100; ev.push(...L.tick(s, 10)); if (L.storming(s)) assert.strictEqual(L.sky(s), 'storm'); }
+  const strikes = ev.filter(e => e.k === 'lightning').length;
+  // Over many storms, lightning shows up; check across seeds to avoid luck.
+  let total = strikes;
+  for (let seed = 30; seed < 45 && !total; seed++) {
+    const q = fresh(seed); let e = 2; while (L.weatherOf(q, e).kind !== 'storm') e++;
+    const ww = L.weatherOf(q, e); q.t = ww.start;
+    while (q.t < ww.start + ww.len) { q.hunger = q.thirst = q.health = 100; total += L.tick(q, 10).filter(x => x.k === 'lightning').length; }
+  }
+  assert.ok(total > 0, 'lightning strikes in storms');
+  // Forecast at 19:00 the evening before a non-clear day.
+  const f = fresh(5); let fd = 2; while (L.weatherOf(f, fd + 1).kind === 'clear') fd++;
+  f.t = (fd - 1) * L.DAY + 18 * 60; f.hunger = f.thirst = 100;
+  assert.ok(L.tick(f, 120).some(e => e.k === 'forecast'));
+});

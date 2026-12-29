@@ -95,6 +95,10 @@ with sync_playwright() as p:
     go("wall"); press("Put out" if lang == "en" else "Apagar"); pg.wait_for_timeout(300)
     pg.locator("#sheet").screenshot(path=str(out / "08g-doused.png")) if pg.is_visible("#sheet") else None
     if pg.is_visible("#sheet"): pg.click("#sclose")
+    # Weather: jump into a storm and a cloudy day.
+    ev("const s = __qt.s, L = __qt.L; let d = 2; while (L.weatherOf(s, d).kind !== 'storm') d++; s.t = L.weatherOf(s, d).start + 20; s.hunger = s.thirst = s.health = 90; s.objs.forEach(o => { o.fire = 0; }); __qt.set(s)")
+    pg.wait_for_timeout(1500); shot("08h-storm")
+    assert ev("__qt.L.sky(__qt.s)") == "storm"
     assert ev("__qt.s.objs.some(o => o.k === 'campfire')"), "campfire not built"
     shot("08-campfire")
     pg.click("#bSkills"); pg.wait_for_timeout(300); shot("09-skills"); pg.click("#sclose")

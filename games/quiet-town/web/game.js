@@ -7,7 +7,7 @@
       title: 'QUIET TOWN', food: 'FOOD', water: 'WATER', health: 'HEALTH', bag: 'Bag', craft: 'Build', skills: 'Skills', day: 'DAY',
       story: 'You wake up. The street is silent, the phone is dead, and nobody answers. The tap still runs and the fridge still hums... for now.',
       cont: 'Continue', new: 'New life', deadT: 'You didn\'t make it', survived: d => `You survived ${d} day${d === 1 ? '' : 's'} on your own.`,
-      rain: 'RAIN', take: 'Take', takeAll: 'Take all', store: 'Store', empty: 'Empty.', bagT: 'Bag', slots: (n, m) => `${n}/${m} slots`,
+      sky: { cloudy: 'CLOUDS', rain: 'RAIN', storm: 'STORM' }, rain: 'RAIN', take: 'Take', takeAll: 'Take all', store: 'Store', empty: 'Empty.', bagT: 'Bag', slots: (n, m) => `${n}/${m} slots`,
       craftT: 'Build', skillsT: 'Skills', cookT: 'Cook', books: 'Books read', none: 'none yet', lv: 'LV', make: 'Make', cookB: 'Cook',
       spoils: d => `good until day ${d}`, spoiledL: 'SPOILED', needs: 'needs', tools: 'tools', fuel: 'uses 1 stick (fire) or power (stove)',
       unreach: 'Can\'t get there', yourBag: 'Your bag', placeTip: 'Tap a yellow tile to build. Tap elsewhere to stop',
@@ -47,14 +47,14 @@
         stored: p => `Stored ${name(p.id)}`, bag_full: 'Your bag is full', crate_full: 'The crate is full', dropped: p => `Dropped ${name(p.id)}`,
         know_book: 'You already know this', read: p => `Learned: ${T.en.bk[p.book]}`, yuck: 'Yuck! It was spoiled',
         ate: p => `${name(p.id)}. Better.`, ate_bad: 'That was a bad idea', crafted: p => `Built: ${T.en.r[p.r]}`,
-        cooked: p => `+${p.n} ${name(p.id)}`, need_grass: 'That goes on grass', no_room: 'No room here', removed: 'Taken down', fire_start: p => `FIRE! The ${t.k[p.k] ? t.k[p.k].toLowerCase() : 'wood'} is burning`, rain_out: 'The rain puts out a fire', too_hot: 'Too hot! Step away from the fire', doused: 'Fire out', trap_caught: 'Something rustles in a trap!', caught_hen: 'Got the chicken!', hen_fled: 'Bok! It flaps away', hens_in: p => `${p.n} chicken${p.n > 1 ? 's' : ''} in the coop`, baited_trap: 'Trap baited',
+        cooked: p => `+${p.n} ${name(p.id)}`, need_grass: 'That goes on grass', no_room: 'No room here', removed: 'Taken down', fire_start: p => `FIRE! The ${t.k[p.k] ? t.k[p.k].toLowerCase() : 'wood'} is burning`, rain_out: 'The rain puts out a fire', lightning: 'CRACK! Lightning hit a tree', forecast: p => ({ cloudy: 'The sky looks grey for tomorrow', rain: 'Smells like rain tomorrow', storm: 'A storm is coming tomorrow' })[p.k], too_hot: 'Too hot! Step away from the fire', doused: 'Fire out', trap_caught: 'Something rustles in a trap!', caught_hen: 'Got the chicken!', hen_fled: 'Bok! It flaps away', hens_in: p => `${p.n} chicken${p.n > 1 ? 's' : ''} in the coop`, baited_trap: 'Trap baited',
       },
     },
     es: {
       title: 'PUEBLO CALLADO', food: 'COMIDA', water: 'AGUA', health: 'SALUD', bag: 'Mochila', craft: 'Armar', skills: 'Saberes', day: 'DÍA',
       story: 'Te despiertas. La calle está en silencio, el teléfono no anda y nadie contesta. La canilla todavía corre y la heladera zumba... por ahora.',
       cont: 'Continuar', new: 'Nueva vida', deadT: 'No lo lograste', survived: d => `Sobreviviste ${d} día${d === 1 ? '' : 's'} solo.`,
-      rain: 'LLUVIA', take: 'Tomar', takeAll: 'Tomar todo', store: 'Guardar', empty: 'Vacío.', bagT: 'Mochila', slots: (n, m) => `${n}/${m} lugares`,
+      sky: { cloudy: 'NUBES', rain: 'LLUVIA', storm: 'TORMENTA' }, rain: 'LLUVIA', take: 'Tomar', takeAll: 'Tomar todo', store: 'Guardar', empty: 'Vacío.', bagT: 'Mochila', slots: (n, m) => `${n}/${m} lugares`,
       craftT: 'Armar', skillsT: 'Saberes', cookT: 'Cocinar', books: 'Libros leídos', none: 'ninguno', lv: 'NV', make: 'Hacer', cookB: 'Cocinar',
       spoils: d => `bueno hasta el día ${d}`, spoiledL: 'PODRIDO', needs: 'necesita', tools: 'herramientas', fuel: 'usa 1 rama (fogata) o luz (cocina)',
       unreach: 'No puedes llegar', yourBag: 'Tu mochila', placeTip: 'Toca un cuadro amarillo para construir. Toca otro lado para parar',
@@ -94,7 +94,7 @@
         stored: p => `Guardaste ${name(p.id)}`, bag_full: 'La mochila está llena', crate_full: 'El cajón está lleno', dropped: p => `Tiraste ${name(p.id)}`,
         know_book: 'Ya lo sabes', read: p => `Aprendiste: ${T.es.bk[p.book]}`, yuck: '¡Puaj! Estaba podrido',
         ate: p => `${name(p.id)}. Mejor.`, ate_bad: 'Mala idea', crafted: p => `Construiste: ${T.es.r[p.r]}`,
-        cooked: p => `+${p.n} ${name(p.id)}`, need_grass: 'Eso va en el pasto', no_room: 'No hay lugar aquí', removed: 'Desarmado', fire_start: p => `¡FUEGO! Se quema: ${t.k[p.k] ? t.k[p.k].toLowerCase() : 'madera'}`, rain_out: 'La lluvia apaga un fuego', too_hot: '¡Quema! Aléjate del fuego', doused: 'Fuego apagado', trap_caught: '¡Algo se mueve en una trampa!', caught_hen: '¡Atrapaste la gallina!', hen_fled: '¡Cocoró! Se escapa', hens_in: p => `${p.n} gallina${p.n > 1 ? 's' : ''} en el gallinero`, baited_trap: 'Carnada puesta',
+        cooked: p => `+${p.n} ${name(p.id)}`, need_grass: 'Eso va en el pasto', no_room: 'No hay lugar aquí', removed: 'Desarmado', fire_start: p => `¡FUEGO! Se quema: ${t.k[p.k] ? t.k[p.k].toLowerCase() : 'madera'}`, rain_out: 'La lluvia apaga un fuego', lightning: '¡CRAC! Un rayo le dio a un árbol', forecast: p => ({ cloudy: 'Mañana parece nublado', rain: 'Huele a lluvia para mañana', storm: 'Mañana viene una tormenta' })[p.k], too_hot: '¡Quema! Aléjate del fuego', doused: 'Fuego apagado', trap_caught: '¡Algo se mueve en una trampa!', caught_hen: '¡Atrapaste la gallina!', hen_fled: '¡Cocoró! Se escapa', hens_in: p => `${p.n} gallina${p.n > 1 ? 's' : ''} en el gallinero`, baited_trap: 'Carnada puesta',
       },
     },
   };
@@ -218,7 +218,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 
   // ---------- messages ----------
-  const BIG = ['fire_start', 'sputter', 'water_off', 'flicker', 'power_off', 'new_day', 'levelup', 'dead', 'read'];
+  const BIG = ['lightning', 'forecast', 'fire_start', 'sputter', 'water_off', 'flicker', 'power_off', 'new_day', 'levelup', 'dead', 'read'];
   const SFX = { fire_start: 'hit', too_hot: 'error', doused: 'whoosh', rain_out: 'whoosh', levelup: 'win', caught: 'coin', crafted: 'win', read: 'key', water_off: 'lose', power_off: 'lose', yuck: 'error',
     bag_full: 'error', got: 'pop', took: 'pop', cooked: 'coin', filled: 'pop', filled_dirty: 'pop', no_bite: 'tap', rain: 'whoosh', sputter: 'error', flicker: 'beep' };
   function say(list) {
@@ -230,6 +230,7 @@
       if (m.k === 'levelup' || m.k === 'crafted') { Juice.haptic('success'); fx.burst(view.w / 2, view.h / 2, [C.lime, C.gold, C.white], 20, 50); }
       if (m.k === 'power_off' || m.k === 'water_off') { Juice.haptic('heavy'); Juice.shake(cv, 4); }
       if (m.k === 'dead') setTimeout(die, 900);
+      if (m.k === 'lightning') { flash = performance.now(); Juice.shake(cv, 5); audio('hit', { pitch: 0.4 }); Juice.haptic('heavy'); }
     }
     hud(); save();
   }
@@ -249,7 +250,7 @@
     const sw = $('sw'), sp = $('sp');
     sw.className = 'svc' + (L.waterOn(s) ? L.sputter(s) ? ' warn' : '' : ' off');
     sp.className = 'svc' + (L.powerOn(s) ? L.flicker(s) ? ' warn' : '' : ' off');
-    $('wx').hidden = !L.raining(s); $('wx').textContent = t.rain;
+    const k = L.sky(s); $('wx').hidden = k === 'clear'; $('wx').textContent = t.sky[k] || '';
     for (const [id, v] of [['bh', s.hunger], ['bt', s.thirst], ['bl', s.health]]) {
       $(id).querySelector('i').style.width = Math.round(v) + '%';
       $(id).classList.toggle('low', v < 20);
@@ -447,7 +448,7 @@
   const lerp = (a, b, f) => a + (b - a) * f;
   const dk = canvas(1, 1), dg = dk.getContext('2d');
   function hole(b, cx, cy, r) { for (let y = -r; y <= r; y++) { const h = Math.floor(Math.sqrt(r * r - y * y)); b.fillRect(cx - h, cy + y, h * 2 + 1, 1); } }
-  let last = performance.now();
+  let last = performance.now(), flash = -1e9;
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (s && !paused && !s.dead) {
@@ -494,12 +495,26 @@
     }
     if (placing && (now / 250 | 0) % 2 === 0) { g.strokeStyle = C.gold; g.lineWidth = 1; for (const p of L.placeSpots(s, placing)) g.strokeRect(p.x * TS - cam.x + 0.5, p.y * TS - cam.y + 0.5, 7, 7); }
     if (marker && (now / 200 | 0) % 2 === 0) { const X = marker.x * TS - cam.x, Y = marker.y * TS - cam.y; g.strokeStyle = C.white; g.lineWidth = 1; g.strokeRect(X + 0.5, Y + 0.5, 7, 7); }
-    // Rain.
-    if (L.raining(s)) {
-      g.fillStyle = 'rgba(0,40,90,.18)'; g.fillRect(0, 0, w, h);
-      g.fillStyle = 'rgba(164,228,252,.7)';
-      for (let i = 0; i < 50; i++) { const rx = (i * 37 + now * 0.11 + i * i) % (w + 20) - 10, ry = (i * 53 + now * 0.25) % (h + 10) - 5; g.fillRect(rx | 0, ry | 0, 1, 3); }
+    // Weather: drifting cloud shadows, rain (slanted and heavier in a storm), lightning flashes.
+    const k = L.sky(s);
+    if (k !== 'clear') {
+      g.fillStyle = k === 'storm' ? 'rgba(0,10,30,.42)' : k === 'rain' ? 'rgba(0,30,70,.26)' : 'rgba(0,0,30,.12)'; g.fillRect(0, 0, w, h);
+      g.fillStyle = 'rgba(0,0,20,.14)';
+      for (let i = 0; i < 4; i++) {
+        const cx = ((i * 97 + now * 0.004 * (1 + i % 2)) % (w + 120)) - 60, cy = (i * 61) % h, r2 = 26 + i * 6;
+        hole(g, Math.round(cx), Math.round(cy), r2);
+      }
     }
+    if (k === 'rain' || k === 'storm') {
+      const n = k === 'storm' ? 110 : 50, slant = k === 'storm' ? 0.09 : 0.03;
+      g.fillStyle = 'rgba(164,228,252,.7)';
+      for (let i = 0; i < n; i++) {
+        const ry = (i * 53 + now * 0.25) % (h + 10) - 5, rx = ((i * 37 + i * i + now * slant) % (w + 20)) - 10;
+        g.fillRect(rx | 0, ry | 0, 1, 3); if (k === 'storm') g.fillRect((rx | 0) - 1, (ry | 0) + 3, 1, 1);
+      }
+      if (k === 'storm' && Math.random() < 0.004) flash = now;
+    }
+    if (now - flash < 160) { g.fillStyle = `rgba(252,252,252,${0.55 * (1 - (now - flash) / 160)})`; g.fillRect(0, 0, w, h); }
     // Night: a dark layer with holes for the player's glow, lit houses (while power lasts) and fires.
     const dark = L.darkness(s.t);
     if (dark > 0) {
