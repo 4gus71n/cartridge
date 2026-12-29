@@ -1,0 +1,15 @@
+{
+  "slug": "hide-and-sneak",
+  "version": 1,
+  "title": "Hide & Sneak",
+  "title_es": "Ladrón Escondido",
+  "description": "A robber hides in the furniture. Spot his eyes and chase him out!",
+  "description_es": "Un ladrón se esconde en los muebles. ¡Busca sus ojos y sácalo!",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["kids", "hide-and-seek", "casual"],
+  "poster_style": "TAP",
+  "accent_top": "#0000a8",
+  "accent_bottom": "#e45c10"
+}

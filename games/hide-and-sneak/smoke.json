@@ -1,0 +1,9 @@
+{
+  "boot_wait_ms": 2500,
+  "steps": [
+    {"wait": 200, "shot": "1-hidden"},
+    {"tap": [0.3, 0.45], "wait": 2500, "shot": "2-walked"},
+    {"tap": [0.75, 0.35], "wait": 3000, "shot": "3-search"},
+    {"tap": [0.3, 0.2], "wait": 3000, "shot": "4-living"}
+  ]
+}

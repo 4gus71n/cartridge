@@ -64,6 +64,7 @@ Android app on the emulator (feed poster renders, game boots, real play works):
 | `seek` | Seek (ES: Busca) | HTML/JS (pixel kit) | 2026-12-26: daily themed word search 10×10, 8 directions, drag or tap-tap; 32 own themes per language (EN + ES content) |
 | `patchwork` | Patchwork (ES: Retazos) | HTML/JS (pixel kit) | 2026-12-26: daily pixel-art jigsaw (20 pcs) + 12/20/48 practice; 7 procedural scene kinds, real knob cuts, peek/spread |
 | `scavenger` | Scavenger Protocol (ES: Protocolo Carroñero) | HTML/JS (pixel kit) | 2026-12-27: bunker survival programming game; own Python-subset interpreter (`web/py.js`), procedural dungeons (4 tiers: rad, patrol bots, locked vaults), modules unlock API functions, decor, starve = full restart (script kept) |
+| `hide-and-sneak` | Hide & Sneak (ES: Ladrón Escondido) | HTML/JS (pixel kit) | 2026-12-29: endless cop-and-robber hide and seek in an 80s top-down house (user's reference map, portrait); tap to walk, robber hides in furniture (eyes only), flushed when the cop stands next to him; `tools/bot.py` plays 5 rounds |
 
 Each game's README lists features, tests and open review points. Common gaps:
 no sound effects (except Babel Ear audio), no tablet screenshots.
