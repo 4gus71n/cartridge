@@ -192,3 +192,29 @@ test('traps: need foraging 1, go on grass, catch game over time (bait helps), me
   L.cook(s, s.objs[s.objs.length - 1], 'meat_c');
   assert.strictEqual(L.count(s.inv, 'meat_c'), 1);
 });
+
+test('chickens wander, can be caught, live in a coop and lay an egg per hen per day', () => {
+  const s = fresh(9);
+  const hens = s.objs.filter(o => o.k === 'chicken');
+  assert.ok(hens.length >= 5);
+  const before = hens.map(o => o.x + ',' + o.y).join();
+  s.hunger = s.thirst = 100; L.tick(s, 120);
+  assert.notStrictEqual(hens.map(o => o.x + ',' + o.y).join(), before, 'they move');
+  const hen = hens[0]; s.x = hen.x - 1; s.y = hen.y;
+  if (!L.free(s, s.x, s.y)) { s.x = hen.x + 1; }
+  const r = L.rng(3); let tries = 0;
+  while (L.count(s.inv, 'chicken') === 0 && tries++ < 30) {
+    if (Math.abs(hen.x - s.x) + Math.abs(hen.y - s.y) !== 1) { const p = L.path(s, (a, b) => Math.abs(a - hen.x) + Math.abs(b - hen.y) === 1); const e = p[p.length - 1] || s; s.x = e.x; s.y = e.y; }
+    L.act(s, hen, 'catch', r);
+  }
+  assert.strictEqual(L.count(s.inv, 'chicken'), 1); assert.strictEqual(hen.k, 'gone');
+  s.x = 13; s.y = 15; s.xp.carp = 10;
+  L.give(s, 'log', 4); L.give(s, 'nails', 4); L.give(s, 'stick', 2); L.give(s, 'hammer', 1);
+  L.craft(s, 'coop', { x: 14, y: 15 });
+  const coop = L.objAt(s, 14, 15); assert.strictEqual(coop.k, 'coop');
+  assert.strictEqual(L.actions(s, coop)[1].why, 'no_hens');
+  L.act(s, coop, 'add_hen'); assert.strictEqual(coop.hens, 1);
+  s.t = Math.ceil(s.t / L.DAY) * L.DAY + 60; L.tick(s, 2 * L.DAY);
+  L.act(s, coop, 'eggs');
+  assert.ok(L.count(s.inv, 'eggs') >= 2);
+});

@@ -26,7 +26,9 @@
     bottle: I('Empty bottle', 'Botella vacía'),
     milk: I('Milk', 'Leche', { food: 8, drink: 20, rot: 1 }),
     cheese: I('Cheese', 'Queso', { food: 20, rot: 1 }),
-    eggs: I('Eggs', 'Huevos', { food: 18, rot: 1 }),
+    eggs: I('Eggs', 'Huevos', { food: 18, rot: 5 }),
+    eggs_c: I('Fried eggs', 'Huevos fritos', { food: 30, rot: 1, cooked: 1 }),
+    chicken: I('Live chicken', 'Gallina viva'),
     ham: I('Ham', 'Jamón', { food: 25, rot: 1 }),
     bread: I('Bread', 'Pan', { food: 20, rot: 1 }),
     yogurt: I('Yogurt', 'Yogur', { food: 12, drink: 6, rot: 1 }),
@@ -77,13 +79,15 @@
     barrel: { need: { log: 3, nails: 4 }, tools: ['hammer'], book: 'rain', carp: 2, mins: 90, place: 'barrel', xp: 10 },
     wall: { need: { log: 2 }, mins: 20, place: 'wall', xp: 2 },
     trap: { need: { stick: 4, rope: 1 }, skill: ['forage', 1], mins: 30, place: 'trap', xp: 4 },
+    coop: { need: { log: 4, nails: 4, stick: 2 }, tools: ['hammer'], carp: 1, mins: 90, place: 'coop', xp: 10 },
   };
-  const PLACED = { campfire: I('Campfire', 'Fogata'), plot: I('Garden plot', 'Huerta'), crate: I('Storage crate', 'Cajón'), barrel: I('Rain barrel', 'Barril de lluvia'), wall: I('Log wall', 'Pared de troncos'), trap: I('Snare trap', 'Trampa') };
+  const PLACED = { campfire: I('Campfire', 'Fogata'), plot: I('Garden plot', 'Huerta'), crate: I('Storage crate', 'Cajón'), barrel: I('Rain barrel', 'Barril de lluvia'), wall: I('Log wall', 'Pared de troncos'), trap: I('Snare trap', 'Trampa'), coop: I('Chicken coop', 'Gallinero') };
   // Cooking at a campfire (1 stick of fuel) or the stove (needs power). 'veg' = any vegetable.
   const COOK = {
     boil: { need: { dirty: 1 }, all: true, give: 'water' },
     fish_c: { need: { fish: 1 }, give: 'fish_c', xp: 5 },
     meat_c: { need: { game: 1 }, give: 'meat_c', xp: 5 },
+    eggs_c: { need: { eggs: 2 }, give: 'eggs_c', xp: 3 },
     rice_c: { need: { rice: 1, water: 1 }, give: 'rice_c', ret: 'bottle', xp: 4 },
     stew: { need: { veg: 2, water: 1 }, give: 'stew', ret: 'bottle', book: 'cook', xp: 8 },
   };
@@ -168,6 +172,8 @@
     for (const [k, x, y] of [['bush', 12, 14], ['rock', 13, 17], ['tree', 13, 20], ['tree', 4, 2], ['rock', 7, 5]])
       if (!taken.has(x + ',' + y)) { add(k, x, y); taken.add(x + ',' + y); }
     for (const [x, y] of [[33, 25], [35, 28], [31, 29]]) if (!taken.has(x + ',' + y)) add('bench', x, y, { deco: 1 });
+    // Runaway chickens: a few in the park, a couple in back yards.
+    for (const [x, y] of [[32, 24], [36, 26], [34, 30], [38, 23], [12, 49], [29, 52]]) if (!taken.has(x + ',' + y)) { add('chicken', x, y); taken.add(x + ',' + y); }
 
     const tiles = t.map(row => row.join(''));
     // Drop nature objects nobody can reach (boxed in by trees).
@@ -348,9 +354,11 @@
       if (rn && !raining(s, t0)) out.push(msg('rain'));
       if (rn && Math.floor(t0 / 60) !== Math.floor(s.t / 60))
         for (const o of s.objs) { if (o.k === 'barrel') o.w = Math.min(10, (o.w || 0) + 1); if (o.k === 'plot' && o.crop) o.wet = 1; }
+      wander(s);
       if (Math.floor(t0 / 60) !== Math.floor(s.t / 60)) hourly(s, Math.floor(s.t / 60), out);
       if (dayOf(t0) !== dayOf(s.t)) {
         for (const o of s.objs) if (o.k === 'plot' && o.crop) { if (o.wet) o.g = (o.g || 0) + 1; o.wet = 0; }
+        for (const o of s.objs) if (o.k === 'coop' && o.hens) o.eggs = Math.min(12, (o.eggs || 0) + o.hens);
         out.push(msg('new_day', { d: dayOf(s.t) }));
       }
     }
@@ -365,6 +373,17 @@
       for (const q of s.objs) if ((q.k === 'tree' || q.k === 'bush') && Math.abs(q.x - o.x) <= 2 && Math.abs(q.y - o.y) <= 2) trees++;
       const p = (0.01 + 0.012 * Math.min(5, trees)) * (o.bait ? 2.5 : 1);
       if (r() < p) { o.catch = r() < 0.55 ? 'rabbit' : 'squirrel'; o.bait = 0; out.push(msg('trap_caught')); }
+    }
+  }
+  // Loose chickens peck around: every 10 game minutes each may step to a free grass tile (never onto you).
+  function wander(s) {
+    for (const o of s.objs) {
+      if (o.k !== 'chicken') continue;
+      const r = rng(s.seed ^ (s.t * 7 + o.id * 13));
+      if (r() > 0.35) continue;
+      const [dx, dy] = [[1, 0], [-1, 0], [0, 1], [0, -1]][Math.floor(r() * 4)];
+      const x = o.x + dx, y = o.y + dy;
+      if (free(s, x, y) && tile(s, x, y) === 'g' && (x !== s.x || y !== s.y)) { o.x = x; o.y = y; s.rev++; }
     }
   }
   function gain(s, k, n, out) {
@@ -387,6 +406,8 @@
       case 'tree': return [A('sticks', s.t >= (o.cd || 0), 'later'), A('chop', hasTool(s, 'axe'), 'no_axe')];
       case 'stump': return [];
       case 'wall': return [A('remove')];
+      case 'chicken': return [A('catch', adj(o.x, o.y, s.x, s.y), 'too_far')];
+      case 'coop': return [A('add_hen', count(s.inv, 'chicken') > 0, 'no_hen'), A('eggs', (o.eggs || 0) > 0, o.hens ? 'no_eggs' : 'no_hens')];
       case 'trap': {
         if (o.catch) return [A('collect')];
         const bait = count(s.inv, 'berries') + count(s.inv, 'carrot') > 0;
@@ -477,6 +498,27 @@
         out.push(msg('removed', { k: o.k })); o.k = 'gone'; s.rev++; spend(10); break;
       }
       case 'bait': take(s, count(s.inv, 'berries') ? 'berries' : 'carrot', 1); o.bait = 1; out.push(msg('baited_trap')); spend(5); break;
+      case 'catch': {
+        spend(5);
+        if (r() < 0.4 + 0.1 * lvl(s, 'forage')) {
+          if (!give(s, 'chicken', 1)) return [msg('bag_full')];
+          o.k = 'gone'; s.rev++; out.push(msg('caught_hen')); gain(s, 'forage', 4, out);
+        } else {
+          for (let i = 0; i < 2; i++) { // flap away from you
+            const best = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => ({ x: o.x + dx, y: o.y + dy }))
+              .filter(p => free(s, p.x, p.y) && 'gr'.includes(tile(s, p.x, p.y)) && (p.x !== s.x || p.y !== s.y))
+              .sort((a, b) => Math.abs(b.x - s.x) + Math.abs(b.y - s.y) - Math.abs(a.x - s.x) - Math.abs(a.y - s.y))[0];
+            if (best) { o.x = best.x; o.y = best.y; s.rev++; }
+          }
+          out.push(msg('hen_fled')); gain(s, 'forage', 1, out);
+        }
+        break;
+      }
+      case 'add_hen': { const n = count(s.inv, 'chicken'); take(s, 'chicken', n); o.hens = (o.hens || 0) + n; out.push(msg('hens_in', { n: o.hens })); spend(5); break; }
+      case 'eggs': {
+        if (!give(s, 'eggs', o.eggs)) return [msg('bag_full')];
+        out.push(msg('got', { id: 'eggs', n: o.eggs })); o.eggs = 0; gain(s, 'farm', 2, out); spend(5); break;
+      }
       case 'collect': {
         if (!give(s, o.catch, 1)) return [msg('bag_full')];
         out.push(msg('got', { id: o.catch, n: 1 })); o.catch = null; gain(s, 'forage', 5, out); spend(10); break;

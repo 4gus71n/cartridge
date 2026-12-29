@@ -64,6 +64,21 @@ with sync_playwright() as p:
     place("trap")
     assert ev("__qt.s.objs.some(o => o.k === 'trap')"), "trap not built"
     ev("__qt.s.objs.find(o => o.k === 'trap').catch = 'rabbit'"); pg.wait_for_timeout(300); shot("08b-trap")
+    # Chickens: walk to the park, grab one (retry if it flaps off), build a coop at home and put it in.
+    ev("const s = __qt.s; const h = s.objs.find(o => o.k === 'chicken' && o.x > 28); s.x = h.x; s.y = h.y + 2; __qt.set(s)")
+    for i in range(12):
+        if ev("__qt.L.count(__qt.s.inv, 'chicken')"): break
+        go("chicken"); shot("08c-chicken") if i == 0 else None
+        btn = pg.locator("#sheet button", has_text="Grab" if lang == "en" else "Agarrar").first
+        if btn.is_enabled(): btn.click(); pg.wait_for_timeout(250)
+        pg.click("#sclose")
+    assert ev("__qt.L.count(__qt.s.inv, 'chicken')") == 1, "no chicken caught"
+    ev("const s = __qt.s; s.x = 14; s.y = 16; s.xp.carp = 12; ['log','log','log','log','nails','nails','nails','nails','stick','stick','hammer'].forEach(i => __qt.L.give(s, i, 1)); __qt.set(s)")
+    pg.click("#bCraft"); pg.wait_for_timeout(300)
+    pg.locator("#sheet .row", has_text="Chicken coop" if lang == "en" else "Gallinero").locator("button").click(); pg.wait_for_timeout(300)
+    place("coop")
+    go("coop"); press("Put" if lang == "en" else "Meter"); shot("08d-coop"); pg.click("#sclose")
+    assert ev("__qt.s.objs.find(o => o.k === 'coop').hens") == 1, "hen not in coop"
     assert ev("__qt.s.objs.some(o => o.k === 'campfire')"), "campfire not built"
     shot("08-campfire")
     pg.click("#bSkills"); pg.wait_for_timeout(300); shot("09-skills"); pg.click("#sclose")
