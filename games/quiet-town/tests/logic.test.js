@@ -158,3 +158,18 @@ test('sleep at night skips to 7:00; save round-trips', () => {
   assert.deepStrictEqual(back, JSON.parse(JSON.stringify(s)));
   assert.strictEqual(L.load('nope'), null);
 });
+
+test('log walls: place on a chosen tile next to you, block walking, take down for a log back', () => {
+  const s = fresh(); s.x = 13; s.y = 15;
+  L.give(s, 'log', 4);
+  assert.strictEqual(L.craft(s, 'wall', { x: 13, y: 13 })[0].k, 'no_room', 'too far');
+  L.craft(s, 'wall', { x: 14, y: 15 });
+  L.craft(s, 'wall', { x: 14, y: 16 });
+  assert.strictEqual(L.count(s.inv, 'log'), 0);
+  const w = L.objAt(s, 14, 15);
+  assert.ok(w && w.k === 'wall' && !L.free(s, 14, 15));
+  assert.strictEqual(L.canCraft(s, 'wall').why, 'need_items');
+  L.act(s, w, 'remove');
+  assert.ok(L.free(s, 14, 15) && L.count(s.inv, 'log') === 1);
+  assert.strictEqual(L.objAt(s, 14, 15), null);
+});

@@ -48,7 +48,16 @@ with sync_playwright() as p:
     # Top up materials and build a campfire through the UI.
     ev("__qt.L.give(__qt.s, 'stick', 5); __qt.L.give(__qt.s, 'stone', 3)")
     pg.click("#bCraft"); pg.wait_for_timeout(300); shot("07-craft")
+    def place(rid):
+        sp = ev(f"__qt.L.placeSpots(__qt.s, '{rid}')[0]")
+        x, y = ev(f"__qt.tap({sp['x']}, {sp['y']})"); pg.mouse.click(x, y); pg.wait_for_timeout(300)
     pg.locator("#sheet .row", has_text="Campfire" if lang == "en" else "Fogata").locator("button").click(); pg.wait_for_timeout(400)
+    shot("08a-placing"); place("campfire")
+    ev("__qt.L.give(__qt.s, 'log', 6)")
+    pg.click("#bCraft"); pg.wait_for_timeout(300)
+    pg.locator("#sheet .row", has_text="Log wall" if lang == "en" else "Pared de troncos").locator("button").click(); pg.wait_for_timeout(300)
+    for _ in range(3): place("wall")
+    assert ev("__qt.s.objs.filter(o => o.k === 'wall').length") == 3, "walls not built"
     assert ev("__qt.s.objs.some(o => o.k === 'campfire')"), "campfire not built"
     shot("08-campfire")
     pg.click("#bSkills"); pg.wait_for_timeout(300); shot("09-skills"); pg.click("#sclose")

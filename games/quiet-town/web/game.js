@@ -10,21 +10,21 @@
       rain: 'RAIN', take: 'Take', takeAll: 'Take all', store: 'Store', empty: 'Empty.', bagT: 'Bag', slots: (n, m) => `${n}/${m} slots`,
       craftT: 'Build', skillsT: 'Skills', cookT: 'Cook', books: 'Books read', none: 'none yet', lv: 'LV', make: 'Make', cookB: 'Cook',
       spoils: d => `good until day ${d}`, spoiledL: 'SPOILED', needs: 'needs', tools: 'tools', fuel: 'uses 1 stick (fire) or power (stove)',
-      unreach: 'Can\'t get there', yourBag: 'Your bag',
+      unreach: 'Can\'t get there', yourBag: 'Your bag', placeTip: 'Tap a yellow tile to build. Tap elsewhere to stop',
       verbs: { eat: 'Eat', drink: 'Drink', read: 'Read', drop: 'Drop' },
       a: { open: 'Look inside', drink: 'Drink', fill: 'Fill bottles', fish: 'Fish (30m)', cook: 'Cook', sleep: 'Sleep', sticks: 'Gather sticks',
-        chop: 'Chop down (1h)', stone: 'Take stones', pick: 'Pick berries', water: 'Water it', harvest: 'Harvest', plant: 'Plant' },
+        remove: 'Take down', chop: 'Chop down (1h)', stone: 'Take stones', pick: 'Pick berries', water: 'Water it', harvest: 'Harvest', plant: 'Plant' },
       plantA: id => `Plant ${name(id)}`,
       why: { no_bottle: 'no empty bottles', no_rod: 'needs a fishing rod', no_water: 'the water is off', no_power: 'no power',
         no_fuel: 'needs a stick', later: 'try again later', no_axe: 'needs an axe', not_ripe: 'not ripe yet', empty: 'empty',
         no_seeds: 'no seeds', watered: 'already watered today', no_water_bottle: 'needs a water bottle', need_book: 'learn it from a book',
         need_carp: 'needs more carpentry', need_items: 'missing materials', need_tool: 'missing a tool', cant: 'can\'t' },
       k: { water: 'Creek', sink: 'Sink', stove: 'Stove', campfire: 'Campfire', bed: 'Bed', tree: 'Tree', stump: 'Stump', rock: 'Rocks',
-        bush: 'Berry bush', barrel: 'Rain barrel', plot: 'Garden plot', fridge: 'Fridge', pantry: 'Pantry', shelf: 'Shelf',
+        wall: 'Log wall', bush: 'Berry bush', barrel: 'Rain barrel', plot: 'Garden plot', fridge: 'Fridge', pantry: 'Pantry', shelf: 'Shelf',
         cooler: 'Cooler', toolbox: 'Toolbox', bookshelf: 'Bookshelf', rack: 'Hardware rack', crate: 'Storage crate' },
-      r: { campfire: 'Campfire', rod: 'Fishing rod', axe: 'Stone axe', plot: 'Garden plot', crate: 'Storage crate', barrel: 'Rain barrel' },
+      r: { campfire: 'Campfire', rod: 'Fishing rod', axe: 'Stone axe', plot: 'Garden plot', crate: 'Storage crate', barrel: 'Rain barrel', wall: 'Log wall' },
       rd: { campfire: 'Cook food and boil creek water.', rod: 'Catch fish in the creek.', axe: 'Chop trees into logs.',
-        plot: 'Grow vegetables from seeds. Water daily.', crate: 'Store 24 stacks of stuff.', barrel: 'Collects rain to drink.' },
+        plot: 'Grow vegetables from seeds. Water daily.', crate: 'Store 24 stacks of stuff.', barrel: 'Collects rain to drink.', wall: 'Fence in your base. Place several.' },
       c: { boil: 'Boil water', fish_c: 'Grill fish', rice_c: 'Cook rice', stew: 'Veggie stew' },
       bk: { fish: 'Fishing Basics', farm: 'Home Gardening', rain: 'Catching Rain', wood: 'Woodworking 101', cook: 'Campfire Recipes' },
       crop: { carrot: 'carrots', potato: 'potatoes', tomato: 'tomatoes' },
@@ -47,7 +47,7 @@
         stored: p => `Stored ${name(p.id)}`, bag_full: 'Your bag is full', crate_full: 'The crate is full', dropped: p => `Dropped ${name(p.id)}`,
         know_book: 'You already know this', read: p => `Learned: ${T.en.bk[p.book]}`, yuck: 'Yuck! It was spoiled',
         ate: p => `${name(p.id)}. Better.`, ate_bad: 'That was a bad idea', crafted: p => `Built: ${T.en.r[p.r]}`,
-        cooked: p => `+${p.n} ${name(p.id)}`, need_grass: 'Stand on grass to dig a plot', no_room: 'No room here',
+        cooked: p => `+${p.n} ${name(p.id)}`, need_grass: 'Stand on grass to dig a plot', no_room: 'No room here', removed: '+1 Log',
       },
     },
     es: {
@@ -57,21 +57,21 @@
       rain: 'LLUVIA', take: 'Tomar', takeAll: 'Tomar todo', store: 'Guardar', empty: 'Vacío.', bagT: 'Mochila', slots: (n, m) => `${n}/${m} lugares`,
       craftT: 'Armar', skillsT: 'Saberes', cookT: 'Cocinar', books: 'Libros leídos', none: 'ninguno', lv: 'NV', make: 'Hacer', cookB: 'Cocinar',
       spoils: d => `bueno hasta el día ${d}`, spoiledL: 'PODRIDO', needs: 'necesita', tools: 'herramientas', fuel: 'usa 1 rama (fogata) o luz (cocina)',
-      unreach: 'No puedes llegar', yourBag: 'Tu mochila',
+      unreach: 'No puedes llegar', yourBag: 'Tu mochila', placeTip: 'Toca un cuadro amarillo para construir. Toca otro lado para parar',
       verbs: { eat: 'Comer', drink: 'Beber', read: 'Leer', drop: 'Tirar' },
       a: { open: 'Mirar adentro', drink: 'Beber', fill: 'Llenar botellas', fish: 'Pescar (30m)', cook: 'Cocinar', sleep: 'Dormir', sticks: 'Juntar ramas',
-        chop: 'Talar (1h)', stone: 'Juntar piedras', pick: 'Juntar moras', water: 'Regar', harvest: 'Cosechar', plant: 'Plantar' },
+        remove: 'Desarmar', chop: 'Talar (1h)', stone: 'Juntar piedras', pick: 'Juntar moras', water: 'Regar', harvest: 'Cosechar', plant: 'Plantar' },
       plantA: id => `Plantar ${name(id)}`,
       why: { no_bottle: 'sin botellas vacías', no_rod: 'necesitas una caña', no_water: 'no hay agua', no_power: 'no hay luz',
         no_fuel: 'necesita una rama', later: 'más tarde', no_axe: 'necesitas un hacha', not_ripe: 'todavía no', empty: 'vacío',
         no_seeds: 'sin semillas', watered: 'ya regada hoy', no_water_bottle: 'necesitas agua', need_book: 'apréndelo de un libro',
         need_carp: 'necesitas más carpintería', need_items: 'faltan materiales', need_tool: 'falta una herramienta', cant: 'no se puede' },
       k: { water: 'Arroyo', sink: 'Pileta', stove: 'Cocina', campfire: 'Fogata', bed: 'Cama', tree: 'Árbol', stump: 'Tocón', rock: 'Piedras',
-        bush: 'Arbusto de moras', barrel: 'Barril de lluvia', plot: 'Huerta', fridge: 'Heladera', pantry: 'Alacena', shelf: 'Estante',
+        wall: 'Pared de troncos', bush: 'Arbusto de moras', barrel: 'Barril de lluvia', plot: 'Huerta', fridge: 'Heladera', pantry: 'Alacena', shelf: 'Estante',
         cooler: 'Heladera de súper', toolbox: 'Caja de herramientas', bookshelf: 'Biblioteca', rack: 'Estante de ferretería', crate: 'Cajón' },
-      r: { campfire: 'Fogata', rod: 'Caña de pescar', axe: 'Hacha de piedra', plot: 'Huerta', crate: 'Cajón', barrel: 'Barril de lluvia' },
+      r: { campfire: 'Fogata', rod: 'Caña de pescar', axe: 'Hacha de piedra', plot: 'Huerta', crate: 'Cajón', barrel: 'Barril de lluvia', wall: 'Pared de troncos' },
       rd: { campfire: 'Cocina comida y hierve agua del arroyo.', rod: 'Pesca en el arroyo.', axe: 'Tala árboles para sacar troncos.',
-        plot: 'Cultiva verduras. Riégala cada día.', crate: 'Guarda 24 pilas de cosas.', barrel: 'Junta lluvia para beber.' },
+        plot: 'Cultiva verduras. Riégala cada día.', crate: 'Guarda 24 pilas de cosas.', barrel: 'Junta lluvia para beber.', wall: 'Cerca tu base. Pon varias.' },
       c: { boil: 'Hervir agua', fish_c: 'Asar pescado', rice_c: 'Cocinar arroz', stew: 'Guiso de verduras' },
       bk: { fish: 'Pesca básica', farm: 'Huerta en casa', rain: 'Juntar la lluvia', wood: 'Carpintería 101', cook: 'Recetas de fogón' },
       crop: { carrot: 'zanahorias', potato: 'papas', tomato: 'tomates' },
@@ -94,7 +94,7 @@
         stored: p => `Guardaste ${name(p.id)}`, bag_full: 'La mochila está llena', crate_full: 'El cajón está lleno', dropped: p => `Tiraste ${name(p.id)}`,
         know_book: 'Ya lo sabes', read: p => `Aprendiste: ${T.es.bk[p.book]}`, yuck: '¡Puaj! Estaba podrido',
         ate: p => `${name(p.id)}. Mejor.`, ate_bad: 'Mala idea', crafted: p => `Construiste: ${T.es.r[p.r]}`,
-        cooked: p => `+${p.n} ${name(p.id)}`, need_grass: 'Párate en el pasto para cavar', no_room: 'No hay lugar aquí',
+        cooked: p => `+${p.n} ${name(p.id)}`, need_grass: 'Párate en el pasto para cavar', no_room: 'No hay lugar aquí', removed: '+1 Tronco',
       },
     },
   };
@@ -141,6 +141,7 @@
     rack(b) { box(b, 0, 0, 8, 8, R.gold); for (let y = 1; y < 7; y += 2) for (let x = 1; x < 7; x += 2) px(b, x, y, 1, 1, C.tan);
       px(b, 2, 2, 1, 4, C.silver); px(b, 1, 2, 3, 1, C.gray); px(b, 5, 2, 1, 4, C.brown); px(b, 4, 2, 3, 1, C.red); },
     bench(b) { box(b, 0, 2, 8, 2, WOOD); box(b, 0, 5, 8, 2, WOOD); px(b, 1, 7, 1, 1, C.ink); px(b, 6, 7, 1, 1, C.ink); },
+    wall(b) { for (const y of [0, 3, 6]) { box(b, 0, y, 8, 3, R.brown, '#2c1800'); px(b, 0, y + 1, 1, 1, C.peach); px(b, 7, y + 1, 1, 1, C.peach); } px(b, 0, 7, 8, 1, 'rgba(0,0,0,.35)'); },
     crate(b) { box(b, 0, 0, 8, 8, R.orange); for (let i = 1; i < 7; i++) { px(b, i, i, 1, 1, C.brown); px(b, 7 - i, i, 1, 1, C.brown); } },
     rock(b) { blob(b, 3, 5, 2, METAL); blob(b, 5, 4, 2, METAL); px(b, 2, 7, 5, 1, 'rgba(0,0,0,.3)'); },
     stump(b) { px(b, 2, 4, 4, 3, C.brown); px(b, 2, 3, 4, 2, C.tan); px(b, 3, 3, 2, 1, C.peach); px(b, 2, 7, 4, 1, 'rgba(0,0,0,.3)'); },
@@ -252,7 +253,7 @@
       $(id).querySelector('i').style.width = Math.round(v) + '%';
       $(id).classList.toggle('low', v < 20);
     }
-    $('hint').textContent = tip();
+    $('hint').textContent = placing ? t.placeTip : tip();
   }
   function tip() {
     const fridge = s.objs.find(o => o.k === 'fridge'), tp = t.tips;
@@ -330,7 +331,7 @@
         n.appendChild(el('small', c.ok ? 'ok' : '', `${t.needs}: ${req}`));
         if (!c.ok) n.appendChild(el('small', 'bad', t.why[c.why] + (c.why === 'need_carp' ? ` (${t.lv} ${R2.carp})` : '')));
         r.appendChild(n);
-        r.appendChild(btn(cooking ? t.cookB : t.make, () => { say(cooking ? L.cook(s, o, id) : L.craft(s, id)); if (!cooking && L.RECIPES[id].place) close(); else render(); }, c.ok));
+        r.appendChild(btn(cooking ? t.cookB : t.make, () => { if (!cooking && L.RECIPES[id].place) { close(); startPlacing(id); } else { say(cooking ? L.cook(s, o, id) : L.craft(s, id)); render(); } }, c.ok));
         body.appendChild(r);
       }
     } else if (kind === 'skills') {
@@ -357,12 +358,27 @@
 
   // ---------- input ----------
   const cam = { x: 0, y: 0 };
+  // Placing a build: highlighted tiles around the player; walls keep placing while logs last.
+  let placing = null;
+  function startPlacing(rid) {
+    if (!L.placeSpots(s, rid).length) { say([{ k: rid === 'plot' ? 'need_grass' : 'no_room' }]); return; }
+    placing = rid; walk = null; target = null; hud();
+  }
   cv.addEventListener('pointerdown', e => {
     if (!s || s.dead || !$('intro').hidden) return;
     if (sheet) close();
     const r = cv.getBoundingClientRect();
     const wx = (e.clientX - r.left) / r.width * view.w + cam.x, wy = (e.clientY - r.top) / r.height * view.h + cam.y;
     const tx = Math.floor(wx / TS), ty = Math.floor(wy / TS);
+    if (placing) {
+      const rid = placing;
+      if (L.canPlace(s, rid, tx, ty)) {
+        say(L.craft(s, rid, { x: tx, y: ty })); audio('hit', { volume: 0.4 });
+        fx.burst(tx * TS - cam.x + 4, ty * TS - cam.y + 4, [C.tan, C.brown, C.white], 10, 30);
+        placing = rid === 'wall' && L.canCraft(s, rid).ok && L.placeSpots(s, rid).length ? rid : null;
+      } else placing = null;
+      hud(); return;
+    }
     // Trees are drawn taller than their tile: a tap on the canopy above counts.
     let res = L.tapTarget(s, tx, ty);
     if (!res.target && !res.path) { const o = L.objAt(s, tx, ty + 1); if (o && o.k === 'tree') res = L.tapTarget(s, tx, ty + 1); }
@@ -439,6 +455,7 @@
       }
       drawObj(d.o, d.o.x * TS - cam.x, d.o.y * TS - cam.y, now);
     }
+    if (placing && (now / 250 | 0) % 2 === 0) { g.strokeStyle = C.gold; g.lineWidth = 1; for (const p of L.placeSpots(s, placing)) g.strokeRect(p.x * TS - cam.x + 0.5, p.y * TS - cam.y + 0.5, 7, 7); }
     if (marker && (now / 200 | 0) % 2 === 0) { const X = marker.x * TS - cam.x, Y = marker.y * TS - cam.y; g.strokeStyle = C.white; g.lineWidth = 1; g.strokeRect(X + 0.5, Y + 0.5, 7, 7); }
     // Rain.
     if (L.raining(s)) {

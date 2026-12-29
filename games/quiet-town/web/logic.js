@@ -72,8 +72,9 @@
     plot: { need: { stick: 4 }, tools: ['shovel'], book: 'farm', mins: 60, place: 'plot', xp: 6 },
     crate: { need: { log: 4, nails: 6 }, tools: ['hammer'], book: 'wood', carp: 1, mins: 90, place: 'crate', xp: 10 },
     barrel: { need: { log: 3, nails: 4 }, tools: ['hammer'], book: 'rain', carp: 2, mins: 90, place: 'barrel', xp: 10 },
+    wall: { need: { log: 2 }, mins: 20, place: 'wall', xp: 2 },
   };
-  const PLACED = { campfire: I('Campfire', 'Fogata'), plot: I('Garden plot', 'Huerta'), crate: I('Storage crate', 'Cajón'), barrel: I('Rain barrel', 'Barril de lluvia') };
+  const PLACED = { campfire: I('Campfire', 'Fogata'), plot: I('Garden plot', 'Huerta'), crate: I('Storage crate', 'Cajón'), barrel: I('Rain barrel', 'Barril de lluvia'), wall: I('Log wall', 'Pared de troncos') };
   // Cooking at a campfire (1 stick of fuel) or the stove (needs power). 'veg' = any vegetable.
   const COOK = {
     boil: { need: { dirty: 1 }, all: true, give: 'water' },
@@ -250,7 +251,7 @@
   function occ(s) {
     if (cache.s === s && cache.rev === s.rev) return cache.grid;
     const grid = new Int32Array(W * H).fill(-1);
-    for (const o of s.objs) grid[o.y * W + o.x] = o.id;
+    for (const o of s.objs) if (o.k !== 'gone') grid[o.y * W + o.x] = o.id;
     cache = { s, rev: s.rev, grid };
     return grid;
   }
@@ -364,6 +365,7 @@
       case 'bed': return [A('sleep')];
       case 'tree': return [A('sticks', s.t >= (o.cd || 0), 'later'), A('chop', hasTool(s, 'axe'), 'no_axe')];
       case 'stump': return [];
+      case 'wall': return [A('remove')];
       case 'rock': return [A('stone', s.t >= (o.cd || 0), 'later')];
       case 'bush': return [A('pick', s.t >= (o.ready || 0), 'not_ripe')];
       case 'barrel': return [A('drink', (o.w || 0) > 0, 'empty'), A('fill', (o.w || 0) > 0 && bottles, (o.w || 0) > 0 ? 'no_bottle' : 'empty')];
@@ -444,6 +446,7 @@
         o.crop = null; o.g = 0; o.wet = 0;
         out.push(msg('got', { id: crop, n })); gain(s, 'farm', 8, out); spend(15); break;
       }
+      case 'remove': o.k = 'gone'; s.rev++; give(s, 'log', 1); out.push(msg('removed')); spend(10); break;
       case 'cook': break; // game opens the cook list
     }
     return out;
@@ -512,19 +515,21 @@
     if ((R.tools || []).some(tl => !hasTool(s, tl))) return { ok: false, why: 'need_tool' };
     return { ok: true };
   }
-  // Placed builds go on a free tile next to the player (plots only on grass).
-  function placeSpot(s, ground) {
-    for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
-      const x = s.x + dx, y = s.y + dy, ch = tile(s, x, y);
-      if (free(s, x, y) && ch !== 'd' && ch !== 'b' && (!ground || ch === ground)) return { x, y };
-    }
-    return null;
+  // Placed builds go on a free tile around the player (plots only on grass, never on doors or bridges).
+  const AROUND = [[0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
+  function canPlace(s, rid, x, y) {
+    const ch = tile(s, x, y);
+    return Math.max(Math.abs(x - s.x), Math.abs(y - s.y)) === 1 && free(s, x, y) && ch !== 'd' && ch !== 'b' && (rid !== 'plot' || ch === 'g');
   }
-  function craft(s, rid) {
+  const placeSpots = (s, rid) => AROUND.map(([dx, dy]) => ({ x: s.x + dx, y: s.y + dy })).filter(p => canPlace(s, rid, p.x, p.y));
+  function craft(s, rid, at) {
     const R = RECIPES[rid], c = canCraft(s, rid), out = [];
     if (!c.ok) return [msg(c.why)];
     let spot = null;
-    if (R.place) { spot = placeSpot(s, rid === 'plot' ? 'g' : null); if (!spot) return [msg(rid === 'plot' ? 'need_grass' : 'no_room')]; }
+    if (R.place) {
+      spot = at ? (canPlace(s, rid, at.x, at.y) ? at : null) : placeSpots(s, rid)[0];
+      if (!spot) return [msg(rid === 'plot' ? 'need_grass' : 'no_room')];
+    }
     else if (s.inv.length >= SLOTS && !count(s.inv, R.give)) return [msg('bag_full')];
     for (const [id, n] of Object.entries(R.need)) take(s, id, n);
     if (R.place) {
@@ -570,7 +575,7 @@
     rng, buildWorld, world, newGame, tile, objAt, free, path, tapTarget, walkTile,
     dayOf, hourOf, level, lvl, waterOn, powerOn, sputter, flicker, raining, rainOf, darkness, growDays,
     count, give, take, spoiled, tick, actions, act, takeFrom, storeIn, itemVerbs, use,
-    canCraft, craft, canCook, cook, save, load,
+    canCraft, craft, canPlace, placeSpots, canCook, cook, save, load,
   };
   root.Logic = Logic;
   if (typeof module !== 'undefined') module.exports = Logic;
