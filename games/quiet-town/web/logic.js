@@ -79,9 +79,10 @@
     barrel: { need: { log: 3, nails: 4 }, tools: ['hammer'], book: 'rain', carp: 2, mins: 90, place: 'barrel', xp: 10 },
     wall: { need: { log: 2 }, mins: 20, place: 'wall', xp: 2 },
     trap: { need: { stick: 4, rope: 1 }, skill: ['forage', 1], mins: 30, place: 'trap', xp: 4 },
+    door: { need: { log: 2, nails: 2 }, tools: ['hammer'], mins: 30, place: 'door', xp: 3 },
     coop: { need: { log: 4, nails: 4, stick: 2 }, tools: ['hammer'], carp: 1, mins: 90, place: 'coop', xp: 10 },
   };
-  const PLACED = { campfire: I('Campfire', 'Fogata'), plot: I('Garden plot', 'Huerta'), crate: I('Storage crate', 'Cajón'), barrel: I('Rain barrel', 'Barril de lluvia'), wall: I('Log wall', 'Pared de troncos'), trap: I('Snare trap', 'Trampa'), coop: I('Chicken coop', 'Gallinero') };
+  const PLACED = { campfire: I('Campfire', 'Fogata'), plot: I('Garden plot', 'Huerta'), crate: I('Storage crate', 'Cajón'), barrel: I('Rain barrel', 'Barril de lluvia'), wall: I('Log wall', 'Pared de troncos'), trap: I('Snare trap', 'Trampa'), coop: I('Chicken coop', 'Gallinero'), door: I('Door', 'Puerta') };
   // Cooking at a campfire (1 stick of fuel) or the stove (needs power). 'veg' = any vegetable.
   const COOK = {
     boil: { need: { dirty: 1 }, all: true, give: 'water' },
@@ -95,7 +96,7 @@
   const COLD = ['fridge', 'cooler'];
   const SLOTS = 16, CRATE_SLOTS = 24;
   const GRASS = ['plot', 'trap'];
-  const REFUND = { wall: { log: 1 }, trap: { stick: 2, rope: 1 } };
+  const REFUND = { wall: { log: 1 }, door: { log: 1, nails: 1 }, trap: { stick: 2, rope: 1 } };
 
   // ---------- world ----------
   // Tiles: g grass, r road, f wood floor, k shop floor, # wall, d door, w creek, b bridge.
@@ -125,7 +126,7 @@
       for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++)
         t[j][i] = j === y || j === y + h - 1 || i === x || i === x + w - 1 ? '#' : floor;
       const dx = x + (w >> 1), dy = top ? y : y + h - 1;
-      for (let i = 0; i < doorW; i++) t[dy][dx - i] = 'd';
+      for (let i = 0; i < doorW; i++) { t[dy][dx - i] = 'd'; add('door', dx - i, dy); }
       rooms.push({ x, y, w, h, door: { x: dx, y: dy } });
     }
     const home = { x: 1, y: 13 };
@@ -186,7 +187,7 @@
   }
   const walkTile = ch => 'grfkdb'.includes(ch);
   function flood(world, objs, x0, y0) {
-    const occ = new Set(objs.map(o => o.x + ',' + o.y)), seen = new Set([x0 + ',' + y0]), q = [[x0, y0]];
+    const occ = new Set(objs.filter(o => o.k !== 'door').map(o => o.x + ',' + o.y)), seen = new Set([x0 + ',' + y0]), q = [[x0, y0]];
     while (q.length) {
       const [x, y] = q.shift();
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
@@ -273,6 +274,8 @@
   const tile = (s, x, y) => x < 0 || y < 0 || x >= W || y >= H ? '#' : world(s).tiles[y][x];
   const objAt = (s, x, y) => { if (x < 0 || y < 0 || x >= W || y >= H) return null; const id = occ(s)[y * W + x]; return id < 0 ? null : s.objs[id]; };
   const free = (s, x, y) => walkTile(tile(s, x, y)) && !objAt(s, x, y);
+  // Doors (open or closed) don't stop you: you open them as you walk through.
+  const passable = (s, x, y) => { const o = objAt(s, x, y); return walkTile(tile(s, x, y)) && (!o || o.k === 'door'); };
 
   // BFS path (4-dir) from the player to any tile where goal(x, y) holds. Returns steps (start excluded) or null.
   function path(s, goal, from = s) {
@@ -287,7 +290,7 @@
       }
       for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) {
         const nx = x + dx, ny = y + dy, key = nx + ',' + ny;
-        if (prev.has(key) || !free(s, nx, ny)) continue;
+        if (prev.has(key) || !passable(s, nx, ny)) continue;
         prev.set(key, x + ',' + y); q.push([nx, ny]);
       }
     }
@@ -406,6 +409,7 @@
       case 'tree': return [A('sticks', s.t >= (o.cd || 0), 'later'), A('chop', hasTool(s, 'axe'), 'no_axe')];
       case 'stump': return [];
       case 'wall': return [A('remove')];
+      case 'door': return [A(o.open ? 'close' : 'open_door'), ...(o.built ? [A('remove')] : [])];
       case 'chicken': return [A('catch', adj(o.x, o.y, s.x, s.y), 'too_far')];
       case 'coop': return [A('add_hen', count(s.inv, 'chicken') > 0, 'no_hen'), A('eggs', (o.eggs || 0) > 0, o.hens ? 'no_eggs' : 'no_hens')];
       case 'trap': {
@@ -497,6 +501,8 @@
         for (const [k, n] of Object.entries(REFUND[o.k])) give(s, k, n);
         out.push(msg('removed', { k: o.k })); o.k = 'gone'; s.rev++; spend(10); break;
       }
+      case 'open_door': o.open = 1; out.push(msg('door_opened')); break;
+      case 'close': o.open = 0; out.push(msg('door_closed')); break;
       case 'bait': take(s, count(s.inv, 'berries') ? 'berries' : 'carrot', 1); o.bait = 1; out.push(msg('baited_trap')); spend(5); break;
       case 'catch': {
         spend(5);
@@ -613,6 +619,7 @@
       const ob = { id: s.objs.length, k: R.place, x: spot.x, y: spot.y };
       if (rid === 'crate') ob.items = [];
       if (rid === 'barrel') ob.w = 0;
+      if (rid === 'door') ob.built = 1;
       s.objs.push(ob); s.rev++;
     } else give(s, R.give, 1);
     s.flags['built_' + rid] = 1;
@@ -644,12 +651,18 @@
   // ---------- save ----------
   const save = s => JSON.stringify(s);
   function load(str) {
-    try { const s = JSON.parse(str); return s && s.v === 1 && Array.isArray(s.objs) && !s.dead ? s : null; } catch (e) { return null; }
+    let s;
+    try { s = JSON.parse(str); } catch (e) { return null; }
+    if (!s || s.v !== 1 || !Array.isArray(s.objs) || s.dead) return null;
+    // Saves from before doors existed: hang the town's doors.
+    if (!s.objs.some(o => o.k === 'door'))
+      for (const o of buildWorld(s.seed).objs) if (o.k === 'door' && !s.objs.some(q => q.k !== 'gone' && q.x === o.x && q.y === o.y)) s.objs.push({ id: s.objs.length, k: 'door', x: o.x, y: o.y });
+    return s;
   }
 
   const Logic = {
     W, H, DAY, ITEMS, SKILLS, RECIPES, PLACED, COOK, CONTAINERS, SLOTS, LV,
-    rng, buildWorld, world, newGame, tile, objAt, free, path, tapTarget, walkTile,
+    rng, buildWorld, world, newGame, tile, objAt, free, passable, path, tapTarget, walkTile,
     dayOf, hourOf, level, lvl, waterOn, powerOn, sputter, flicker, raining, rainOf, darkness, growDays,
     count, give, take, spoiled, tick, actions, act, takeFrom, storeIn, itemVerbs, use,
     canCraft, craft, canPlace, placeSpots, canCook, cook, save, load,

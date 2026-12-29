@@ -218,3 +218,22 @@ test('chickens wander, can be caught, live in a coop and lay an egg per hen per 
   L.act(s, coop, 'eggs');
   assert.ok(L.count(s.inv, 'eggs') >= 2);
 });
+
+test('doors: every house and shop door has one, closed doors still let you path through, build your own', () => {
+  const s = fresh();
+  const doors = s.objs.filter(o => o.k === 'door');
+  assert.strictEqual(doors.length, 9 + 4, '9 houses + 2 double shop doors');
+  assert.ok(doors.every(d => !d.open && L.tile(s, d.x, d.y) === 'd'));
+  assert.ok(L.passable(s, doors[0].x, doors[0].y) && !L.free(s, doors[0].x, doors[0].y));
+  const wx = [...Array(L.W).keys()].find(x => L.tile(s, x, 12) === 'w');
+  assert.ok(L.tapTarget(s, wx, 12).path, 'leave the house through the closed door');
+  L.act(s, doors[0], 'open_door'); assert.strictEqual(doors[0].open, 1);
+  s.x = 13; s.y = 15; L.give(s, 'log', 2); L.give(s, 'nails', 2); L.give(s, 'hammer', 1);
+  L.craft(s, 'door', { x: 14, y: 15 });
+  const mine = L.objAt(s, 14, 15);
+  assert.ok(mine.k === 'door' && mine.built && L.actions(s, mine).some(a => a.id === 'remove'));
+  // An old save without doors gets them on load.
+  const old = fresh(); old.objs = old.objs.filter(o => o.k !== 'door').map((o, i) => ({ ...o, id: i }));
+  const back = L.load(JSON.stringify(old));
+  assert.strictEqual(back.objs.filter(o => o.k === 'door').length, 13);
+});

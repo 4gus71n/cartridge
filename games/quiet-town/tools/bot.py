@@ -25,12 +25,14 @@ with sync_playwright() as p:
 
     def go(kind, nth=0):
         o = ev(f"(() => {{ const s = __qt.s; return s.objs.filter(o => o.k === '{kind}').sort((a, b) => Math.abs(a.x - s.x) + Math.abs(a.y - s.y) - Math.abs(b.x - s.x) - Math.abs(b.y - s.y))[{nth}]; }})()")
-        x, y = ev(f"__qt.tap({o['x']}, {o['y']})")
-        pg.mouse.click(x, y)
-        for _ in range(200):
-            if ev("__qt.sheet") == "act": return o
-            pg.wait_for_timeout(100)
-        raise SystemExit(f"never reached {kind} {o}")
+        for attempt in range(3):  # chickens can step away between reading their spot and the tap: retry
+            o = ev(f"__qt.s.objs.find(o => o.id === {o['id']})")
+            x, y = ev(f"__qt.tap({o['x']}, {o['y']})")
+            pg.mouse.click(x, y)
+            for _ in range(70):
+                if ev("__qt.sheet") == "act": return o
+                pg.wait_for_timeout(100)
+        shot("fail"); raise SystemExit(f"never reached {kind} {o} now at {ev('[__qt.s.x, __qt.s.y, __qt.walking]')}")
 
     def press(text):
         pg.locator("#sheet button", has_text=text).first.click(); pg.wait_for_timeout(250)
@@ -79,6 +81,13 @@ with sync_playwright() as p:
     place("coop")
     go("coop"); press("Put" if lang == "en" else "Meter"); shot("08d-coop"); pg.click("#sclose")
     assert ev("__qt.s.objs.find(o => o.k === 'coop').hens") == 1, "hen not in coop"
+    ev("['log','log','nails','nails'].forEach(i => __qt.L.give(__qt.s, i, 1))")
+    pg.click("#bCraft"); pg.wait_for_timeout(300)
+    pg.locator("#sheet .row", has_text="Door" if lang == "en" else "Puerta").first.locator("button").click(); pg.wait_for_timeout(300)
+    place("door")
+    assert ev("__qt.s.objs.some(o => o.k === 'door' && o.built)"), "door not built"
+    assert ev("__qt.s.objs.filter(o => o.k === 'door' && o.open).length") >= 1, "home door never opened on the way out"
+    shot("08e-door")
     assert ev("__qt.s.objs.some(o => o.k === 'campfire')"), "campfire not built"
     shot("08-campfire")
     pg.click("#bSkills"); pg.wait_for_timeout(300); shot("09-skills"); pg.click("#sclose")
