@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Ring Rumble</title>
+<link rel="stylesheet" href="juice.css">
+<link rel="stylesheet" href="pixel.css">
+<style>
+  :root { --accent: #e45c10; }
+  html, body { overflow: hidden; touch-action: none; }
+  #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #top { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top); display: flex; align-items: flex-start; gap: 14px; padding: 10px 12px; pointer-events: none; }
+  #top .hud { text-shadow: 2px 2px 0 #000; }
+  #top .grow { flex: 1; }
+  #top button { pointer-events: auto; }
+  #ring b.warn { color: var(--bad); }
+  #feed { position: fixed; left: 12px; top: calc(env(safe-area-inset-top) + 76px); font-size: 8px; line-height: 14px; color: #fcfcfc; text-shadow: 1px 1px 0 #000; pointer-events: none; }
+  #feed div { white-space: nowrap; } #feed .me { color: #f8b800; }
+  #bottom { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 12px); padding: 0 12px; display: flex; align-items: flex-end; gap: 10px; pointer-events: none; }
+  #stats { flex: 1; }
+  #gun { font-size: 16px; text-shadow: 2px 2px 0 #000; margin-bottom: 6px; } #gun span { color: #bcbcbc; }
+  #bar { height: 16px; border: 3px solid #fcfcfc; background: #000; box-shadow: 3px 3px 0 var(--accent); position: relative; max-width: 220px; }
+  #hp { position: absolute; left: 0; top: 0; bottom: 0; background: #58d854; }
+  #hp.low { background: #f83800; }
+  #heal-bar { position: absolute; left: 0; top: 0; bottom: 0; background: #fcfcfc; opacity: .5; width: 0; }
+  #armor { font-size: 8px; margin-top: 6px; color: #3cbcfc; text-shadow: 1px 1px 0 #000; min-height: 8px; }
+  #bottom .btn { pointer-events: auto; min-width: 72px; height: 56px; padding: 0 10px; font-size: 16px; }
+  #take { background: #f8b800; }
+  .stick { position: fixed; width: 96px; height: 96px; margin: -48px 0 0 -48px; border: 3px solid rgba(252,252,252,.5); pointer-events: none; }
+  .stick i { position: absolute; left: 50%; top: 50%; width: 32px; height: 32px; margin: -16px 0 0 -16px; background: rgba(252,252,252,.6); }
+  .stick.aim { border-color: rgba(228,92,16,.7); } .stick.aim i { background: rgba(228,92,16,.8); }
+  #hint { position: fixed; left: 0; right: 0; bottom: 38%; text-align: center; font-size: 16px; color: #fcfcfc; text-shadow: 2px 2px 0 #000; pointer-events: none; text-transform: uppercase; }
+  #hint span { display: inline-block; width: 45%; }
+  .overlay .big { font-size: 48px; color: #fcfcfc; text-shadow: 5px 5px 0 var(--accent); line-height: 1.1; }
+  .overlay .small { font-size: 8px; color: #bcbcbc; }
+  .overlay .row { display: flex; gap: 16px; }
+  #menu { background: rgba(0,0,0,.55); }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="top">
+  <div class="hud"><span data-i18n="alive"></span><b id="alive">12</b></div>
+  <div class="hud"><span data-i18n="kills"></span><b id="kills">0</b></div>
+  <div class="hud grow" id="ring"><span id="ringLabel" data-i18n="ring"></span><b id="ringTime">0:30</b></div>
+  <button id="mute" class="btn ghost icon" aria-label="Sound">&#xE000;</button>
+</div>
+<div id="feed"></div>
+<div id="bottom" hidden>
+  <div id="stats">
+    <div id="gun"></div>
+    <div id="bar"><div id="hp"></div><div id="heal-bar"></div></div>
+    <div id="armor"></div>
+  </div>
+  <button id="take" class="btn" hidden></button>
+  <button id="heal" class="btn ghost"></button>
+</div>
+<div id="hint" hidden><span data-i18n="hintMove"></span><span data-i18n="hintAim"></span></div>
+<div class="stick" id="stickMove" hidden><i></i></div>
+<div class="stick aim" id="stickAim" hidden><i></i></div>
+<section id="menu" class="overlay">
+  <div class="big" data-i18n="title"></div>
+  <p data-i18n="howto"></p>
+  <p class="small" id="record"></p>
+  <button id="play" class="btn" data-i18n="play"></button>
+</section>
+<section id="over" class="overlay" hidden>
+  <h2 id="overTitle"></h2>
+  <div class="big" id="overPlace"></div>
+  <p id="overText"></p>
+  <div class="row"><button id="again" class="btn" data-i18n="again"></button><button id="home" class="btn ghost icon" aria-label="Menu">&#xE00B;</button></div>
+</section>
+<script src="juice.js"></script>
+<script src="pixel.js"></script>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

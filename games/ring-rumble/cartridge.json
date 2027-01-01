@@ -1,0 +1,15 @@
+{
+  "slug": "ring-rumble",
+  "version": 1,
+  "title": "Ring Rumble",
+  "title_es": "Ring Rumble",
+  "description": "12 drop in, 1 walks out. Loot, fight and outrun the closing ring.",
+  "description_es": "Caen 12, sale 1. Junta armas, pelea y escapa del anillo que se cierra.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["action", "shooter", "battle-royale"],
+  "poster_style": "TAP",
+  "accent_top": "#005800",
+  "accent_bottom": "#e45c10"
+}
