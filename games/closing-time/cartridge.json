@@ -1,0 +1,15 @@
+{
+  "slug": "closing-time",
+  "version": 1,
+  "title": "Closing Time",
+  "title_es": "Hora de Cierre",
+  "description": "You fell asleep in a mall massage chair. Now it's locked. Point, click, get out.",
+  "description_es": "Te dormiste en un sillón masajeador del mall. Ahora está cerrado. Apuntá, tocá y escapá.",
+  "author": "Cartridge Studio",
+  "license": "All rights reserved",
+  "orientation": "portrait",
+  "tags": ["adventure", "point-and-click", "puzzle", "story"],
+  "poster_style": "TAP",
+  "accent_top": "#200058",
+  "accent_bottom": "#a8006c"
+}
